@@ -1,1 +1,120 @@
-.section-card{position: relative;height: auto;min-height: 0;padding: 0 var(--ds-gutter);overflow: hidden;background-color: var(--ds-black)}.section-card .wrapper-hero-background-card{inset: 0;width: 100%;height: 100%}.wrapper-hero-background-card::after{content: "";position: absolute;inset: 0;background: linear-gradient(0deg,rgb(0 0 0 / .9) 0,rgb(0 0 0 / .45) 45%,rgb(0 0 0 / .6) 100%)}.section-card .container-hero{position: static;width: 100%;height: auto}.section-card .container-hero-text.hidden-m{z-index: 1}.container-hero-text.hidden-m{display: flex;flex-direction: column;justify-content: space-between;min-height: 100svh;padding: 8rem 0 var(--ds-space-12);box-sizing: border-box}.wrapper-club-main-text{display: flex;flex-direction: column;align-items: flex-start;gap: var(--ds-space-3)}.section-card h1.s-h1,.section-card h2.s-h1{margin: 0;font-size: clamp(4rem,11vw,10rem);line-height: .9;font-weight: 700;letter-spacing: -.04em}.wrapper-main-paragraph-club{width: auto;max-width: 20rem;margin: 0;color: var(--inner-muted);font-size: var(--ds-fs-body);line-height: var(--ds-lh-body);text-align: left}.part-2-card{display: flex;align-items: flex-end;justify-content: space-between;gap: var(--ds-space-6)}.wrapper-paragraphs-club{display: grid;grid-template-columns: repeat(2,minmax(0,18rem));gap: var(--ds-space-4);width: auto;margin: 0}.wrapper-paragraph-club{width: auto;margin: 0}.wrapper-paragraph-club .text-size-18{color: var(--inner-muted);font-size: var(--ds-fs-sm);line-height: var(--ds-lh-sm)}.section-club{padding: var(--inner-block) 0;background-color: var(--ds-black);color: var(--ds-white)}.section-club .container-club{box-sizing: border-box;width: 100%;max-width: none;margin: 0;padding: 0;flex-direction: column;align-items: stretch;gap: var(--ds-space-4)}.section-club .wrapper-name-club{position: static;width: auto;padding: 0 var(--ds-gutter)}.section-club .wrapper-name-club .capptalize-aa{color: var(--ds-white);font-size: var(--ds-fs-xs);line-height: var(--ds-lh-xs);font-weight: 600;letter-spacing: .02em}.section-club .wrapper-club-text{width: auto;margin: 0;padding: 0 var(--ds-gutter)}.section-club .text-size-84{margin: 0;color: var(--ds-white);font-family: Ppneuemontreal,Arial,sans-serif;font-size: var(--ds-fs-h2);line-height: var(--ds-lh-h2);font-weight: 600;letter-spacing: -.02em;text-transform: uppercase}.section-club .wrapper-stroke{margin-top: var(--ds-space-4)}.section-club .stroke{gap: var(--ds-space-2);width: auto}.section-club .stroke>.card-stroke{flex: 0 0 22rem;width: 22rem;margin: 0}.section-club .card-stroke,.section-club .card-stroke.red{box-sizing: border-box;min-height: 20rem;padding: var(--ds-space-4);background-color: var(--ds-surface);border-radius: var(--ds-radius);color: var(--ds-white)}.card-stroke .wrapper-name-card{display: flex;flex-direction: column-reverse;gap: var(--ds-space-3)}.card-stroke .wrapper-name-card>div:not(.text-size-64){position: static;color: var(--inner-muted);font-size: var(--ds-fs-xs);line-height: var(--ds-lh-xs);font-weight: 600}.card-stroke .text-size-64{font-family: Ppneuemontreal,Arial,sans-serif;font-size: var(--ds-fs-h3);line-height: var(--ds-lh-h3);font-weight: 600}.card-stroke .text-size-18{color: var(--inner-muted);font-size: var(--ds-fs-sm);line-height: var(--ds-lh-sm)}.section-club.last{background-color: var(--ds-white);color: var(--ds-black)}.section-club.last .wrapper-club-text.club{display: grid;grid-template-columns: minmax(0,1fr);gap: var(--ds-space-4) clamp(2rem,6vw,6rem);width: 100%;box-sizing: border-box}.section-club.last .text-size-84{grid-column: 1;color: var(--ds-black)}.section-club.last .wrapper-paragraph-karte{grid-column: 1;width: auto;max-width: 34rem;margin: 0}.section-club.last .wrapper-paragraph-karte .text-size-24{color: var(--inner-muted-light);font-size: var(--ds-fs-body);line-height: var(--ds-lh-body);font-weight: 400}.section-club.last .wrapper-stroke{grid-column: 1 / -1;width: auto;margin: var(--ds-space-2) 0 0}@media screen and (min-width: 992px){.section-card .container-hero-text:is(.container-hero-text,#ds-x){padding-bottom: 6.5rem}}@media screen and (max-width: 991px){.section-card .container-hero-text.mobile:is(div,#ds-x){display: none}.section-card .container-hero-text.hidden-m:is(div,#ds-x){justify-content: flex-start;gap: 3rem;min-height: 0;padding: 9rem 0 4rem}.section-card .container-hero-text.hidden-m>.wrapper-club-main-text:is(div,#ds-x){margin: 0}.section-card .part-2-card:is(div,#ds-x){display: flex;flex-direction: column;gap: 2rem;width: 100%}.section-card .wrapper-paragraphs-club:is(div,#ds-x){display: flex;flex-direction: column;gap: 1rem;width: 100%}.section-card .wrapper-paragraph-club:is(div,#ds-x),.section-card .wrapper-paragraph-club>div:is(div,#ds-x){width: 100%;margin: 0;text-align: left}.section-card .wrapper-paragraph-club>div:is(div,#ds-x){color: rgb(255 255 255 / .78);font-size: 1rem;line-height: 1.5}.section-card .part-2-card>h2.s-h1:is(h2,#ds-x){align-self: flex-end}}
+/* Club-Karte, on top of inner.css. Composition, size, colour and motion only; text and links stay. */
+
+/* ---------- Hero: the photo darkened, CLUB top-left with its line, the two paragraphs and KARTE at the bottom ---------- */
+.section-card { position: relative; height: auto; min-height: 0; padding: 0 var(--ds-gutter); overflow: hidden; background-color: var(--ds-black); }
+.section-card .wrapper-hero-background-card { inset: 0; width: 100%; height: 100%; }
+.wrapper-hero-background-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(0 0 0 / .9) 0, rgb(0 0 0 / .45) 45%, rgb(0 0 0 / .6) 100%);
+}
+.section-card .container-hero { position: static; width: 100%; height: auto; }
+.section-card .container-hero-text.hidden-m { z-index: 1; }
+.container-hero-text.hidden-m {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding: 8rem 0 var(--ds-space-12);
+  box-sizing: border-box;
+}
+.wrapper-club-main-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-3); }
+.section-card h1.s-h1, .section-card h2.s-h1 {
+  margin: 0;
+  font-size: clamp(4rem, 11vw, 10rem);
+  line-height: .9;
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+.wrapper-main-paragraph-club { width: auto; max-width: 20rem; margin: 0; color: var(--inner-muted); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); text-align: left; }
+.part-2-card { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--ds-space-6); }
+.wrapper-paragraphs-club { display: grid; grid-template-columns: repeat(2, minmax(0, 18rem)); gap: var(--ds-space-4); width: auto; margin: 0; }
+.wrapper-paragraph-club { width: auto; margin: 0; }
+.wrapper-paragraph-club .text-size-18 { color: var(--inner-muted); font-size: var(--ds-fs-sm); line-height: var(--ds-lh-sm); }
+
+/* ---------- Benefits: black, one heading at the left edge, the running cards all the same dark tile ---------- */
+.section-club { padding: var(--inner-block) 0; background-color: var(--ds-black); color: var(--ds-white); }
+.section-club .container-club { box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 0; flex-direction: column; align-items: stretch; gap: var(--ds-space-4); }
+.section-club .wrapper-name-club { position: static; width: auto; padding: 0 var(--ds-gutter); }
+.section-club .wrapper-name-club .capptalize-aa { color: var(--ds-white); font-size: var(--ds-fs-xs); line-height: var(--ds-lh-xs); font-weight: 600; letter-spacing: .02em; }
+.section-club .wrapper-club-text { width: auto; margin: 0; padding: 0 var(--ds-gutter); }
+.section-club .text-size-84 {
+  margin: 0;
+  color: var(--ds-white);
+  font-family: Ppneuemontreal, Arial, sans-serif;
+  font-size: var(--ds-fs-h2);
+  line-height: var(--ds-lh-h2);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  text-transform: none; /* one heading case on every page, as on home (client edits 1, 22; 2026-12-02) */
+}
+.section-club .wrapper-stroke { margin-top: var(--ds-space-4); }
+.section-club .stroke { gap: var(--ds-space-2); width: auto; }
+.section-club .stroke > .card-stroke { flex: 0 0 22rem; width: 22rem; margin: 0; }
+.section-club .card-stroke,
+.section-club .card-stroke.red {
+  box-sizing: border-box;
+  min-height: 20rem;
+  padding: var(--ds-space-4);
+  background-color: var(--ds-surface);
+  border-radius: var(--ds-radius);
+  color: var(--ds-white);
+}
+.card-stroke .wrapper-name-card { display: flex; flex-direction: column-reverse; gap: var(--ds-space-3); }
+.card-stroke .wrapper-name-card > div:not(.text-size-64) { position: static; color: var(--inner-muted); font-size: var(--ds-fs-xs); line-height: var(--ds-lh-xs); font-weight: 600; }
+.card-stroke .text-size-64 { font-family: Ppneuemontreal, Arial, sans-serif; font-size: var(--ds-fs-h3); line-height: var(--ds-lh-h3); font-weight: 600; }
+.card-stroke .text-size-18 { color: var(--inner-muted); font-size: var(--ds-fs-sm); line-height: var(--ds-lh-sm); }
+
+/* ---------- Closing: white, heading and line left, the red button underneath ---------- */
+.section-club.last { background-color: var(--ds-white); color: var(--ds-black); }
+.section-club.last .wrapper-club-text.club { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-4) clamp(2rem, 6vw, 6rem); width: 100%; box-sizing: border-box; }
+.section-club.last .text-size-84 { grid-column: 1; color: var(--ds-black); }
+.section-club.last .wrapper-paragraph-karte { grid-column: 1; width: auto; max-width: 34rem; margin: 0; }
+.section-club.last .wrapper-paragraph-karte .text-size-24 { color: var(--inner-muted-light); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); font-weight: 400; }
+.section-club.last .wrapper-stroke { grid-column: 1 / -1; width: auto; margin: var(--ds-space-2) 0 0; }
+
+/* Template pass: the second title word clears the floating contact bar (backup: ../club.before-templates.css) */
+@media screen and (min-width: 992px) {
+  .section-card .container-hero-text:is(.container-hero-text, #ds-x) { padding-bottom: 6.5rem; }
+}
+
+/* Mobile: one hero only. Our desktop hero (with the h1) is shown at all widths, so the site's separate phone copy
+   ("CLUB" ... "CARD") is hidden; the desktop hero reads top to bottom on a phone. */
+@media screen and (max-width: 991px) {
+  .section-card .container-hero-text.mobile:is(div, #ds-x) { display: none; }
+  .section-card .container-hero-text.hidden-m:is(div, #ds-x) { justify-content: flex-start; gap: 3rem; min-height: 0; padding: 9rem 0 4rem; }
+  .section-card .container-hero-text.hidden-m > .wrapper-club-main-text:is(div, #ds-x) { margin: 0; }
+  .section-card .part-2-card:is(div, #ds-x) { display: flex; flex-direction: column; gap: 2rem; width: 100%; }
+  .section-card .wrapper-paragraphs-club:is(div, #ds-x) { display: flex; flex-direction: column; gap: 1rem; width: 100%; }
+  .section-card .wrapper-paragraph-club:is(div, #ds-x), .section-card .wrapper-paragraph-club > div:is(div, #ds-x) { width: 100%; margin: 0; text-align: left; }
+  .section-card .wrapper-paragraph-club > div:is(div, #ds-x) { color: var(--c-white-muted); font-size: 1rem; line-height: 1.5; }
+  .section-card .part-2-card > h2.s-h1:is(h2, #ds-x) { align-self: flex-end; }
+}
+
+/* ---------- Spacing (client edit 9, 2026-12-02): two black sections in a row each kept a full block of padding, which read
+   as an empty gap (~290px) under the hero and under the benefit cards. Half of it now, the same as between home blocks. ---------- */
+.section-club.stroke:is(.stroke, #ds-x) { padding-top: var(--ds-space-12); padding-bottom: var(--ds-space-8); }
+.section-club.last:is(.last, #ds-x) { padding-top: var(--ds-space-8); }
+
+/* Denys 06.12 fluid T11 (round 2): Club-Karte closing block on phones. (a) One gutter: the section's own 14px padding plus
+   the text wrapper's gutter made 30px; the section's side padding goes, the wrapper keeps var(--ds-gutter) = 16px.
+   (b) The CTA shows its whole label (round 1 cut it with an ellipsis; the verifier ruled that out). Below 768 the button
+   runs the full column width; where the 57-character label does not fit one line (under ~600px) it breaks into two
+   balanced lines inside the same square red button: DS padding, the arrow box stretched to the button's full height,
+   label upper case (T16). Where it fits, it stays one line at the normal 40px height. Shorter copy is still the real fix.
+   Webflow: Section Club (last) padding-left/right 0 at Mobile; button width 100%, align stretch; label wrap allowed
+   (text-wrap balance), padding 8px top/bottom; arrow box align-self stretch. */
+@media screen and (max-width: 767px) {
+  .section-club.last:is(section, #ds-x) { padding-left: 0; padding-right: 0; }
+  .section-club.last .wrapper-stroke:is(div, #ds-x) { width: 100%; }
+  .section-club.last .wrapper-stroke > a.button:is(a, #ds-x) { display: flex; align-items: stretch; width: 100%; max-width: 100%; height: auto; }
+  .section-club.last .wrapper-stroke > a.button > .main-button:is(div, #ds-x):is(div, #ds-x) { flex: 1 1 auto; min-width: 0; height: auto; min-height: var(--ds-control-h); padding-block: var(--ds-space-2); }
+  .section-club.last .wrapper-stroke > a.button > [class*="button-arrow"]:is(div, #ds-x):is(div, #ds-x) { align-self: stretch; height: auto; min-height: var(--ds-control-h); }
+  .section-club.last .wrapper-stroke > a.button > .main-button > div:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) {
+    display: block; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; line-height: 1.25; text-align: left; font-size: inherit; }
+  /* round 3: the hover roll splits short (EN) labels into word boxes inside a one-line, overflow-hidden span; let the
+     words wrap and drop the roll's shadow copy (no hover roll on touch anyway) */
+  .section-club.last .wrapper-stroke > a.button .ds-roll:is(span, #ds-x):is(span, #ds-x) { display: inline; white-space: normal; height: auto; overflow: visible; }
+  .section-club.last .wrapper-stroke > a.button :is(.ds-roll__w, .ds-roll__c):is(div, #ds-x):is(div, #ds-x) { height: auto; text-shadow: none; transform: none; }
+}

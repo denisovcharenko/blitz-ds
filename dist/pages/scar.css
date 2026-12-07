@@ -1,0 +1,23 @@
+/* Scar cover-up hero: the photo is the scarred arm, the tattoo (.ds-scar-tat, same frame) wipes in along the forearm.
+   The layer lies under the hero's gradients and takes its size and position from the hero background. */
+@property --sp { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.wrapper-hero-background.serv-sub.cover-scar:is(div, #ds-x):is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_scar_aligned_before.webp"); }
+.ds-scar-tat {
+  --sp: var(--sp0, 0%);
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_scar_img_0248.webp");
+  background-size: inherit; background-position: inherit; background-repeat: inherit;
+  -webkit-mask-image: linear-gradient(143.6deg, #000 calc(var(--sp) - 12%), transparent var(--sp));
+  mask-image: linear-gradient(143.6deg, #000 calc(var(--sp) - 12%), transparent var(--sp));
+}
+.ds-scar-tat.is-ready { transition: --sp var(--dur-in, 1.2s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
+.ds-scar-tat.is-on { --sp: var(--sp1, 112%); }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .ds-scar-tat { -webkit-mask-image: none; mask-image: none; } }
+/* Desktop: the scar sat in the dark foot of the photo. Photo a little higher, the bottom gradients lower and lighter;
+   the text stands left of the photo, on black. Same form as the other service heroes in service.css (--se-gs).
+   Denys 07.12 20:23, panel: photo point 86% down, gradient shift -6. */
+@media (min-width: 992px) {
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.cover-scar:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { --se-gs: -6; background-position: 100% 86%; }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.cover-scar:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background-image: linear-gradient(0deg, #000 -6%, rgb(0 0 0 / .6) 16%, rgb(0 0 0 / .2) 49%, transparent 94%); }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.cover-scar:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::after { background-image: linear-gradient(0deg, rgb(0 0 0 / .8) -6%, rgb(0 0 0 / .3) 39%, rgb(0 0 0 / .1) 94%); }
+}

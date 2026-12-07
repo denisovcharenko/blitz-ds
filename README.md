@@ -5,8 +5,8 @@ The design layer for the Blitz Tattoo Studio website. The site is built in Webfl
 The files are served by jsDelivr. Always load a pinned version tag, never `@latest`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.1.0/dist/blitz-ds.css">
-<script src="https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.1.0/dist/blitz-ds.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/blitz-ds.css">
+<script src="https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/blitz-ds.js" defer></script>
 ```
 
 | File | Where it loads |
@@ -19,3 +19,5 @@ These are build output, so don't edit them here. To release a change:
 1. Rebuild the files from the sources.
 2. Commit the result and tag a new version.
 3. Update the version in the Webflow embeds.
+
+Build (since v0.2.0): `python3 -I tools/build.py <blitz-local/site> <version>`. It drops every preview-only tool and rewrites local paths to pinned jsDelivr URLs.

@@ -1,446 +1,598 @@
-(function(run){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run();})(function(){
-var __dsC=(function(){var s=document.querySelector('script[src*="/blitz-ds@"][src$="/blitz-ds.js"]');return s?s.src.replace(/blitz-ds\.js$/,'client/'):'/_client/';})();
+// Behaviour of the global controls. Meant to move to Webflow's site-wide custom code.
+
+/* A space next to a no-break space (Webflow copy has 588 of them, "Design, \u00a0professionelle"): where the line breaks at
+   the plain space, the next line starts with the no-break space and sits one space further in (Denys 05.12, Über uns,
+   Safari). Runs first, before any script splits the text into lines, words or letters. */
 (function () {
-function isLight(el) {
-for (var e = el; e; e = e.parentElement) {
-var m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
-if (!m) continue;
-var alpha = m.length > 3 ? +m[3] : 1;
-if (alpha === 0) continue;
-return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255 > .5;
-}
-return true; // the page background is white
-}
-function markButtons() {
-document.querySelectorAll('section a.button').forEach(function (a) {
-var overPhoto = a.closest('.section-reviews, .section-case, .section-contact, .hero-about, .hero-serv-sub, .section.go, .section.cust-tattoo, .section.cards');
-a.classList.toggle('ds-on-light', !overPhoto && isLight(a.parentElement));
-});
-}
-function watchCtas() {
-var targets = document.querySelectorAll('section a.button, section a.button-case, .section-book');
-var visible = new Set();
-var io = new IntersectionObserver(function (entries) {
-entries.forEach(function (en) {
-if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target);
-});
-document.body.classList.toggle('ds-cta-quiet', visible.size > 0);
-});
-targets.forEach(function (t) {
-if (!t.closest('.fixed-button')) io.observe(t);
-});
-}
-function clearDock() {
-var dock = document.querySelector('.wrapper-close');
-if (!dock) return;
-var buttons = document.querySelectorAll('section a.button, section a.button-case');
-var io;
-function watch() {
-if (io) io.disconnect();
-var r = dock.getBoundingClientRect();
-var over = new Set();
-io = new IntersectionObserver(function (entries) {
-entries.forEach(function (en) {
-if (en.isIntersecting) over.add(en.target); else over.delete(en.target);
-});
-document.body.classList.toggle('ds-dock-clear', over.size > 0);
-}, { rootMargin: -(innerHeight - 140) + 'px 0px 0px ' + -(innerWidth - Math.max(r.width, 220) - 32) + 'px' });
-buttons.forEach(function (b) {
-if (!b.closest('.fixed-button')) io.observe(b);
-});
-}
-watch();
-addEventListener('resize', watch);
-}
-function dockTips() {
-var dock = document.querySelector('.wrapper-close');
-if (!dock || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-var en = /^\/en(\/|$)/.test(location.pathname);
-var L = { whatsapp: 'WhatsApp', tell: en ? 'Call' : 'Anrufen', mail: 'E-Mail', close: en ? 'Close' : 'Schließen' };
-var tip = document.createElement('div'); tip.className = 'ds-tip'; tip.setAttribute('aria-hidden', 'true');
-document.body.appendChild(tip);
-Object.keys(L).forEach(function (k) {
-var el = dock.querySelector('.' + k);
-if (!el) return;
-el.addEventListener('mouseenter', function () { cur = el; tip.textContent = L[k]; tip.classList.add('is-on'); place(); });
-el.addEventListener('mouseleave', function () { if (cur === el) cur = null; tip.classList.remove('is-on'); });
-});
-var cur = null;
-function place() {
-if (!cur) return;
-var r = cur.getBoundingClientRect(), d = dock.getBoundingClientRect(), w = tip.offsetWidth;
-tip.style.left = Math.min(Math.max(r.left + r.width / 2 - w / 2, 8), innerWidth - w - 8) + 'px';
-tip.style.top = (d.top - tip.offsetHeight - 10) + 'px';
-requestAnimationFrame(place);
-}
-}
-function rememberContact() {
-var closed = false;
-try { closed = sessionStorage.getItem('ds-contact-closed') === '1'; } catch (e) {}
-if (closed) document.body.classList.add('ds-contact-closed');
-var btn = document.querySelector('.wrapper-close .close');
-if (!btn) return;
-btn.addEventListener('click', function () {
-document.body.classList.add('ds-contact-closing');
-setTimeout(function () { document.body.classList.add('ds-contact-closed'); }, 380);
-try { sessionStorage.setItem('ds-contact-closed', '1'); } catch (e) {}
-});
-}
-function drawArrows() {
-document.querySelectorAll('.but-serv .text-size-24').forEach(function (el) {
-var t = el.lastChild;
-if (!t || t.nodeType !== 3 || !/→\s*$/.test(t.data)) return;
-var i = t.data.lastIndexOf('→');
-var arrow = t.splitText(i); arrow.splitText(1);
-var span = document.createElement('span'); span.className = 'ds-arr'; span.setAttribute('aria-hidden', 'true');
-arrow.replaceWith(span); span.appendChild(arrow);
-});
-}
-function linkFollowTiles() {
-document.querySelectorAll('.cont-new.follow').forEach(function (block) {
-var link = block.querySelector('.wp-but-follow a[href]');
-if (!link) return;
-block.querySelectorAll('.cont-galery .wp-im-follow').forEach(function (tile) {
-tile.classList.add('ds-tile-link');
-tile.setAttribute('role', 'link');
-tile.setAttribute('tabindex', '0');
-tile.setAttribute('aria-label', link.textContent.trim());
-function open() { window.open(link.href, '_blank', 'noopener'); }
-tile.addEventListener('click', open);
-tile.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
-});
-});
-}
-function markLandmarks() {
-var main = document.querySelector('.main-wrapper');
-if (main && !main.getAttribute('role')) main.setAttribute('role', 'main');
-var foot = document.querySelector('.section-contact');
-if (foot && !foot.getAttribute('role')) foot.setAttribute('role', 'contentinfo');
-}
-function firstScreenEager() {
-var first = document.querySelector('.main-wrapper > :first-child');
-if (!first) return;
-first.querySelectorAll('img[loading="lazy"]').forEach(function (img, i) {
-if (i > 1) return;
-var r = img.getBoundingClientRect();
-if (r.top > window.innerHeight) return;
-img.loading = 'eager';
-img.setAttribute('fetchpriority', 'high');
-});
-}
-function markLabels() {
-document.querySelectorAll('.capptalize-aa').forEach(function (el) {
-if (!/^\s*\/.*\/\s*$/.test(el.textContent)) return;
-if (el.children.length) {
-if (el.querySelector('*:not(span)')) return;
-el.childNodes.forEach(function (n) {
-if (n.nodeType !== 3 || n.data.indexOf('/') < 0) return;
-var sp = document.createElement('span'); sp.className = 'ds-slash'; sp.setAttribute('aria-hidden', 'true');
-n.replaceWith(sp); sp.appendChild(n);
-});
-el.querySelectorAll('span:not(.ds-slash)').forEach(function (sp) { sp.classList.remove('text-color-black', 'text-color-white', 'text-color-red'); });
-el.classList.add('ds-label');
-if (!isLight(el.parentElement)) el.classList.add('ds-label-dark');
-return;
-}
-var t = el.textContent, a = t.indexOf('/'), b = t.lastIndexOf('/');
-el.textContent = '';
-function slash(s) { var sp = document.createElement('span'); sp.className = 'ds-slash'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = s; return sp; }
-el.appendChild(slash(t.slice(0, a + 1)));
-el.appendChild(document.createTextNode(t.slice(a + 1, b)));
-el.appendChild(slash(t.slice(b)));
-el.classList.add('ds-label');
-if (!isLight(el.parentElement)) el.classList.add('ds-label-dark');
-});
-}
-function markContact() {
-document.querySelectorAll('.section-contact .contact > p, .section-contact .link-contact, .wrapper-link-footer > a').forEach(function (el) {
-if (el.children.length || el.querySelector('.ds-slash')) return;
-var t = el.textContent, m = t.match(/^\s*\/\s*/);
-if (m) {
-el.textContent = '';
-var sp = document.createElement('span'); sp.className = 'ds-slash'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = m[0];
-el.appendChild(sp); el.appendChild(document.createTextNode(t.slice(m[0].length)));
-}
-if (el.tagName === 'P') el.classList.add('ds-label', 'ds-label-dark');
-});
-}
-function markCurrent() {
-var segs = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
-var en = segs[0] === 'en'; if (en) segs.shift();
-var first = segs[0] || '';
-document.querySelectorAll('.header-2026 .link-nav[href], .header-2026 .link-lang[href]').forEach(function (a) {
-var h = a.getAttribute('href'); if (!h || h === '#') return;
-var u; try { u = new URL(h, location.href); } catch (e) { return; }
-if (u.origin !== location.origin) return;
-var hs = u.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
-var hen = hs[0] === 'en'; if (hen) hs.shift();
-var on = a.classList.contains('link-lang') ? hen === en : (hen === en && (a.closest('.w-dropdown-list') ? hs.join('/') === segs.join('/') && u.hash === location.hash : (hs[0] || '') === first));
-a.classList.toggle('ds-current', on);
-if (!on) a.classList.remove('w--current');
-});
-document.querySelectorAll('.header-2026 .drop-nav').forEach(function (d) {
-var t = d.querySelector('.w-dropdown-toggle');
-if (!t) return;
-var inSection = false;
-d.querySelectorAll('a[href]').forEach(function (a) {
-var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
-var hs = u.pathname.replace(/\/+$/, '').split('/').filter(Boolean); var hen = hs[0] === 'en'; if (hen) hs.shift();
-if (u.origin === location.origin && hen === en && hs[0] && hs[0] === first) inSection = true;
-});
-t.classList.toggle('ds-current', inSection);
-});
-}
-function init() {
-markCurrent();
-addEventListener('hashchange', markCurrent);
-markLabels();
-markContact();
-markLandmarks();
-firstScreenEager();
-linkFollowTiles();
-drawArrows();
-markButtons();
-watchCtas();
-clearDock();
-rememberContact();
-dockTips();
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  function run() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { return /\u00a0/.test(n.data) && !n.parentNode.closest('script, style, textarea, pre, code') ? 1 : 3; }
+    }), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (t) { var d = t.data.replace(/[ \u00a0]*(?: \u00a0|\u00a0 )[ \u00a0]*/g, ' '); if (d !== t.data) t.data = d; });
+    // Page titles flow on their own (Denys 05.12, Preise: "transparent<br>und fair" broke before "und fair"; the EN pages
+    // have no such breaks): a hard break in a display title becomes a space
+    [].slice.call(document.querySelectorAll('.hero-about-p br')).forEach(function (br) {
+      var a = br.previousSibling, b = br.nextSibling;
+      var sp = !a || !b || (a.nodeType === 3 && /\s$/.test(a.data)) || (b.nodeType === 3 && /^\s/.test(b.data));
+      if (!sp) br.parentNode.insertBefore(document.createTextNode(' '), br);
+      br.remove();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+/* Denys 07.12 kopetzki T-K5: two colours in a heading, like kopetzki's "Think outside the courtroom": one word of a section
+   heading in the accent red (#ea1010), at most one per section, never on a red background. The heading text is unchanged
+   (the word only gets a span), so SEO is untouched. Runs before any script splits headings into lines.
+   Webflow: wrap the word in a span with class "ds-accent-word" inside the heading. */
+(function () {
+  var MAP = [
+    ['So funktioniert die Terminreservierung', 'Terminreservierung'], ['How appointment booking works', 'booking'],
+    ['Tattoo Preise in Dresden', 'Preise'], ['Tattoo Prices in Dresden', 'Prices'],
+    ['Unser Team – Tätowierer in Dresden', 'Team'], ['Our Team – Tattoo Artists in Dresden', 'Team'],
+    ['Häufige Fragen zu Tattoos – FAQ', 'FAQ'], ['Frequently Asked Questions – FAQ', 'FAQ']
+  ];
+  function run() {
+    var hs = document.querySelectorAll('.main-wrapper h2');
+    for (var i = 0; i < hs.length; i++) {
+      var h = hs[i], t = h.textContent.replace(/\s+/g, ' ').trim();
+      for (var k = 0; k < MAP.length; k++) {
+        if (t !== MAP[k][0] || h.querySelector('.ds-accent-word')) continue;
+        var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), n, word = MAP[k][1];
+        while ((n = w.nextNode())) {
+          var at = n.data.lastIndexOf(word);
+          if (at < 0) continue;
+          var mid = n.splitText(at); mid.splitText(word.length);
+          var sp = document.createElement('span'); sp.className = 'ds-accent-word';
+          mid.parentNode.insertBefore(sp, mid); sp.appendChild(mid);
+          break;
+        }
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 (function () {
-function set() { document.documentElement.style.setProperty('--sbw', (innerWidth - document.documentElement.clientWidth) + 'px'); }
-set();
-addEventListener('resize', set);
+  function isLight(el) {
+    for (var e = el; e; e = e.parentElement) {
+      var m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+      if (!m) continue;
+      var alpha = m.length > 3 ? +m[3] : 1;
+      if (alpha === 0) continue;
+      return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255 > .5;
+    }
+    return true; // the page background is white
+  }
+
+  // Outline buttons take their colour from the background they sit on.
+  // A section with a photo background counts as dark. In Webflow this becomes a combo class.
+  function markButtons() {
+    document.querySelectorAll('section a.button').forEach(function (a) {
+      var overPhoto = a.closest('.section-reviews, .section-case, .section-contact, .hero-about, .hero-serv-sub, .section.go, .section.cust-tattoo, .section.cards');
+      a.classList.toggle('ds-on-light', !overPhoto && isLight(a.parentElement));
+    });
+  }
+
+  // The fixed booking button hides while the page already shows another CTA or the form.
+  function watchCtas() {
+    var targets = document.querySelectorAll('section a.button, section a.button-case, .section-book');
+    var visible = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target);
+      });
+      document.body.classList.toggle('ds-cta-quiet', visible.size > 0);
+    });
+    targets.forEach(function (t) {
+      if (!t.closest('.fixed-button')) io.observe(t);
+    });
+  }
+
+  // The contact dock fades only while a page button actually passes under it.
+  function clearDock() {
+    var dock = document.querySelector('.wrapper-close');
+    if (!dock) return;
+    var buttons = document.querySelectorAll('section a.button, section a.button-case');
+    var io;
+    function watch() {
+      if (io) io.disconnect();
+      var r = dock.getBoundingClientRect();
+      var over = new Set();
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) over.add(en.target); else over.delete(en.target);
+        });
+        document.body.classList.toggle('ds-dock-clear', over.size > 0);
+      }, { rootMargin: -(innerHeight - 140) + 'px 0px 0px ' + -(innerWidth - Math.max(r.width, 220) - 32) + 'px' });
+      buttons.forEach(function (b) {
+        if (!b.closest('.fixed-button')) io.observe(b);
+      });
+    }
+    watch();
+    addEventListener('resize', watch);
+  }
+
+  // Contact dock tooltips, like the settings dock's: the channel name above the dock, over the hovered icon
+  function dockTips() {
+    var dock = document.querySelector('.wrapper-close');
+    if (!dock || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var en = /^\/en(\/|$)/.test(location.pathname);
+    var L = { whatsapp: 'WhatsApp', tell: en ? 'Call' : 'Anrufen', mail: 'E-Mail', close: en ? 'Close' : 'Schließen' };
+    var tip = document.createElement('div'); tip.className = 'ds-tip'; tip.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(tip);
+    Object.keys(L).forEach(function (k) {
+      var el = dock.querySelector('.' + k);
+      if (!el) return;
+      el.addEventListener('mouseenter', function () { cur = el; tip.textContent = L[k]; tip.classList.add('is-on'); place(); });
+      el.addEventListener('mouseleave', function () { if (cur === el) cur = null; tip.classList.remove('is-on'); });
+    });
+    // follows the dock top while the sentence unfolds above the icons
+    var cur = null;
+    function place() {
+      if (!cur) return;
+      var r = cur.getBoundingClientRect(), d = dock.getBoundingClientRect(), w = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(r.left + r.width / 2 - w / 2, 8), innerWidth - w - 8) + 'px';
+      tip.style.top = (d.top - tip.offsetHeight - 10) + 'px';
+      requestAnimationFrame(place);
+    }
+  }
+
+  // A closed contact card stays closed for the rest of the visit.
+  function rememberContact() {
+    var closed = false;
+    try { closed = sessionStorage.getItem('ds-contact-closed') === '1'; } catch (e) {}
+    if (closed) document.body.classList.add('ds-contact-closed');
+    var btn = document.querySelector('.wrapper-close .close');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      document.body.classList.add('ds-contact-closing');
+      setTimeout(function () { document.body.classList.add('ds-contact-closed'); }, 380);
+      try { sessionStorage.setItem('ds-contact-closed', '1'); } catch (e) {}
+    });
+  }
+
+  // "Mehr erfahren →": the typed arrow glyph is wrapped and drawn as a thin line arrow; the text itself stays
+  function drawArrows() {
+    document.querySelectorAll('.but-serv .text-size-24').forEach(function (el) {
+      var t = el.lastChild;
+      if (!t || t.nodeType !== 3 || !/→\s*$/.test(t.data)) return;
+      var i = t.data.lastIndexOf('→');
+      var arrow = t.splitText(i); arrow.splitText(1);
+      var span = document.createElement('span'); span.className = 'ds-arr'; span.setAttribute('aria-hidden', 'true');
+      arrow.replaceWith(span); span.appendChild(arrow);
+    });
+  }
+
+  // Instagram block: each video tile opens the account, same link as the "Instagram ansehen" button
+  function linkFollowTiles() {
+    document.querySelectorAll('.cont-new.follow').forEach(function (block) {
+      var link = block.querySelector('.wp-but-follow a[href]');
+      if (!link) return;
+      block.querySelectorAll('.cont-galery .wp-im-follow').forEach(function (tile) {
+        tile.classList.add('ds-tile-link');
+        tile.setAttribute('role', 'link');
+        tile.setAttribute('tabindex', '0');
+        tile.setAttribute('aria-label', link.textContent.trim());
+        function open() { window.open(link.href, '_blank', 'noopener'); }
+        tile.addEventListener('click', open);
+        tile.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+      });
+    });
+  }
+
+  // Landmarks for screen readers: Webflow ships the page as plain divs and sections
+  function markLandmarks() {
+    var main = document.querySelector('.main-wrapper');
+    if (main && !main.getAttribute('role')) main.setAttribute('role', 'main');
+    var foot = document.querySelector('.section-contact');
+    if (foot && !foot.getAttribute('role')) foot.setAttribute('role', 'contentinfo');
+  }
+
+  // The first screen's picture should not wait in the lazy queue: it is the largest thing the visitor sees first
+  function firstScreenEager() {
+    var first = document.querySelector('.main-wrapper > :first-child');
+    if (!first) return;
+    first.querySelectorAll('img[loading="lazy"]').forEach(function (img, i) {
+      if (i > 1) return;
+      var r = img.getBoundingClientRect();
+      if (r.top > window.innerHeight) return;
+      img.loading = 'eager';
+      img.setAttribute('fetchpriority', 'high');
+    });
+  }
+
+
+  // Section tags "/  Preis  /": the typed slashes are wrapped and hidden; the word stays and gets a small marker
+  function markLabels() {
+    document.querySelectorAll('.capptalize-aa, .ub-eye').forEach(function (el) {
+      if (!/^\s*\/.*\/\s*$/.test(el.textContent)) return;
+      if (el.children.length) {
+        // "/ <span>WORD</span> /": wrap the slashes in the outer text nodes, keep the inner element
+        if (el.querySelector('*:not(span)')) return;
+        Array.prototype.slice.call(el.childNodes).forEach(function (n) {
+          if (n.nodeType !== 3 || n.data.indexOf('/') < 0) return;
+          // only the slashes are hidden: "/ Instagram" in one text node keeps its word (it used to vanish)
+          var frag = document.createDocumentFragment();
+          n.data.split(/(\s*\/\s*)/).forEach(function (part) {
+            if (!part) return;
+            if (part.indexOf('/') < 0) { frag.appendChild(document.createTextNode(part)); return; }
+            var sp = document.createElement('span'); sp.className = 'ds-slash'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = part; frag.appendChild(sp);
+          });
+          n.replaceWith(frag);
+        });
+        el.querySelectorAll('span:not(.ds-slash)').forEach(function (sp) { sp.classList.remove('text-color-black', 'text-color-white', 'text-color-red'); });
+        el.classList.add('ds-label');
+        if (!isLight(el.parentElement)) el.classList.add('ds-label-dark');
+        return;
+      }
+      var t = el.textContent, a = t.indexOf('/'), b = t.lastIndexOf('/');
+      el.textContent = '';
+      function slash(s) { var sp = document.createElement('span'); sp.className = 'ds-slash'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = s; return sp; }
+      el.appendChild(slash(t.slice(0, a + 1)));
+      el.appendChild(document.createTextNode(t.slice(a + 1, b)));
+      el.appendChild(slash(t.slice(b)));
+      el.classList.add('ds-label');
+      if (!isLight(el.parentElement)) el.classList.add('ds-label-dark');
+    });
+  }
+
+  // Contact block: "/ADRESSE", "/ Instagram": the typed leading slash is wrapped and hidden like the section tags
+  function markContact() {
+    document.querySelectorAll('.section-contact .contact > p, .section-contact .link-contact, .wrapper-link-footer > a').forEach(function (el) {
+      if (el.children.length || el.querySelector('.ds-slash')) return;
+      var t = el.textContent, m = t.match(/^\s*\/\s*/);
+      if (m) {
+        el.textContent = '';
+        var sp = document.createElement('span'); sp.className = 'ds-slash'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = m[0];
+        el.appendChild(sp); el.appendChild(document.createTextNode(t.slice(m[0].length)));
+      }
+      if (el.tagName === 'P') el.classList.add('ds-label', 'ds-label-dark');
+    });
+  }
+
+  // Current page in the header: Webflow marks it only on the published page it was built for, so it is set
+  // here from the address: the menu item whose first path segment matches, and DE or ENG by the /en prefix.
+  function markCurrent() {
+    var segs = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+    var en = segs[0] === 'en'; if (en) segs.shift();
+    var first = segs[0] || '';
+    document.querySelectorAll('.header-2026 .link-nav[href], .header-2026 .link-lang[href]').forEach(function (a) {
+      var h = a.getAttribute('href'); if (!h || h === '#') return;
+      var u; try { u = new URL(h, location.href); } catch (e) { return; }
+      if (u.origin !== location.origin) return;
+      var hs = u.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+      var hen = hs[0] === 'en'; if (hen) hs.shift();
+      // inside the Services panel only the page you are on is marked, not every sibling
+      // FAQ panel links all point to /faq#section: only the section in the address counts, none without a hash
+      var on = a.classList.contains('link-lang') ? hen === en : (hen === en && (a.closest('.w-dropdown-list') ? hs.join('/') === segs.join('/') && u.hash === location.hash : (hs[0] || '') === first));
+      a.classList.toggle('ds-current', on);
+      if (!on) a.classList.remove('w--current');
+    });
+    document.querySelectorAll('.header-2026 .drop-nav').forEach(function (d) {
+      var t = d.querySelector('.w-dropdown-toggle');
+      if (!t) return;
+      var inSection = false;
+      d.querySelectorAll('a[href]').forEach(function (a) {
+        var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+        var hs = u.pathname.replace(/\/+$/, '').split('/').filter(Boolean); var hen = hs[0] === 'en'; if (hen) hs.shift();
+        if (u.origin === location.origin && hen === en && hs[0] && hs[0] === first) inSection = true;
+      });
+      t.classList.toggle('ds-current', inSection);
+    });
+  }
+
+  function init() {
+    markCurrent();
+    addEventListener('hashchange', markCurrent);
+    markLabels();
+    markContact();
+    markLandmarks();
+    firstScreenEager();
+    linkFollowTiles();
+    drawArrows();
+    markButtons();
+    watchCtas();
+    clearDock();
+    rememberContact();
+    dockTips();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+// Scrollbar width, so the CSS column grid measures the real content box
 (function () {
-function rgb(c) { var m = c && c.match(/[\d.]+/g); return m ? { r: +m[0], g: +m[1], b: +m[2], a: m[3] === undefined ? 1 : +m[3] } : null; }
-function lum(o) { return (o.r * .299 + o.g * .587 + o.b * .114) / 255; }
-function red(o) { return o.r > 150 && o.g < 90 && o.b < 90; }
-function groundIsDark(el) {
-for (var p = el; p && p.nodeType === 1; p = p.parentElement) {
-if (p.classList.contains('ds-dk-box')) return true; // just turned dark (its colour may still be transitioning)
-var s = getComputedStyle(p), o = rgb(s.backgroundColor);
-if (o && o.a > .5) return lum(o) < .3 || red(o);
-if (s.backgroundImage !== 'none') return true;
-}
-return true;
-}
-function run() {
-var all = document.querySelectorAll('body *');
-var skip = '.header-2026, script, style, svg *, img, video, iframe, .ds-grid';
-for (var i = 0; i < all.length; i++) {
-var e = all[i]; if (e.matches(skip) || e.closest('.header-2026, .ti-widget, .ds-light')) continue;
-if (e.matches('[class*="arrow"], [class*="line-plus"], button, .button, [class*="button"], [class*="checkbox"], .w-slider-dot')) continue;
-var o = rgb(getComputedStyle(e).backgroundColor);
-if (o && o.a > .5 && lum(o) > .55 && !red(o)) e.classList.add('ds-dk-box');
-}
-for (var j = 0; j < all.length; j++) {
-var el = all[j]; if (el.matches(skip) || el.closest('.header-2026, .ti-widget, .ds-light')) continue; // .ds-light = blocks designed light on purpose // the reviews widget keeps its own light cards
-var s = getComputedStyle(el);
-var own = false;
-for (var k = 0; k < el.childNodes.length; k++) { var n = el.childNodes[k]; if (n.nodeType === 3 && n.data.trim()) { own = true; break; } }
-var t = rgb(s.color);
-if ((own || el.matches('input, textarea, select, a, button')) && t && !red(t) && lum(t) < .5 && groundIsDark(el)) {
-el.classList.add(lum(t) < .2 ? 'ds-dk-ink' : 'ds-dk-ink-muted');
-}
-var sides = ['Top', 'Right', 'Bottom', 'Left'];
-for (var q = 0; q < 4; q++) {
-var w = parseFloat(s['border' + sides[q] + 'Width']), bc = rgb(s['border' + sides[q] + 'Color']);
-if (w > 0 && bc && bc.a > .05 && !red(bc) && lum(bc) < .35 && groundIsDark(el)) { el.classList.add('ds-dk-line'); break; }
-}
-}
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  function set() { document.documentElement.style.setProperty('--sbw', (innerWidth - document.documentElement.clientWidth) + 'px'); }
+  set();
+  addEventListener('resize', set);
 })();
+
+// Column grid overlay: 12 empty columns, purely decorative
 (function () {
-function init() {
-var hero = document.querySelector('.main-wrapper > :first-child');
-var bar = document.querySelector('.header-2026 .cont-header');
-if (!hero || !bar) return;
-var queued = false;
-function update() {
-queued = false;
-var overHero = hero.getBoundingClientRect().bottom > bar.getBoundingClientRect().bottom + 8;
-document.documentElement.classList.toggle('ds-over-hero', overHero);
-}
-function onScroll() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-update();
-addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', onScroll);
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  var g = document.createElement('div');
+  g.className = 'ds-grid';
+  g.setAttribute('aria-hidden', 'true');
+  for (var i = 0; i < 12; i++) g.appendChild(document.createElement('span'));
+  document.body.appendChild(g);
 })();
+
+// All-black site: colours drawn for a light ground are switched to their on-dark versions.
+// 1) light cards and fields become dark surfaces; 2) dark text on a dark ground becomes white
+// (greys become muted white); 3) dark hairlines become light hairlines. Red accents are left alone.
+// Only classes are added: no text or markup changes. Remove this block to undo.
 (function () {
-var V = '3.13.0', base = /\/_ds\//.test((document.currentScript || {}).src || '') ? '/_ds/' : 'https://cdnjs.cloudflare.com/ajax/libs/gsap/' + V + '/';
-function load(src) {
-return new Promise(function (ok, fail) {
-var s = document.createElement('script');
-s.src = src; s.async = false; s.onload = ok; s.onerror = fail;
-document.head.appendChild(s);
-});
-}
-window.dsMotion = (window.gsap ? Promise.resolve() : load(base + 'gsap.min.js'))
-.then(function () { return window.CustomEase ? null : load(base + 'CustomEase.min.js'); })
-.then(function () { return window.SplitText ? null : load(base + 'SplitText.min.js').catch(function () {}); }) // hero heading reveal
-.then(function () {
-gsap.registerPlugin(CustomEase);
-CustomEase.create('emphasized', 'M0,0 C0.05,0 0.133333,0.06 0.166666,0.4 C0.208333,0.82 0.25,1 1,1');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.globalTimeline.timeScale(100);
-document.documentElement.classList.add('ds-gsap');
-return gsap;
-})
-.catch(function () { return null; });
+  function rgb(c) { var m = c && c.match(/[\d.]+/g); return m ? { r: +m[0], g: +m[1], b: +m[2], a: m[3] === undefined ? 1 : +m[3] } : null; }
+  function lum(o) { return (o.r * .299 + o.g * .587 + o.b * .114) / 255; }
+  function red(o) { return o.r > 150 && o.g < 90 && o.b < 90; }
+  function groundIsDark(el) {
+    for (var p = el; p && p.nodeType === 1; p = p.parentElement) {
+      if (p.classList.contains('ds-dk-box')) return true; // just turned dark (its colour may still be transitioning)
+      var s = getComputedStyle(p), o = rgb(s.backgroundColor);
+      if (o && o.a > .5) return lum(o) < .3 || red(o);
+      if (s.backgroundImage !== 'none') return true;
+    }
+    return true;
+  }
+  function run() {
+    var all = document.querySelectorAll('body *');
+    var skip = '.header-2026, script, style, svg *, img, video, iframe, .ds-grid';
+    // 1) light boxes
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i]; if (e.matches(skip) || e.closest('.header-2026, .ti-widget, .ds-light')) continue;
+      // icons, plus signs, buttons and checkboxes are white on purpose
+      if (e.matches('[class*="arrow"], [class*="line-plus"], button, .button, [class*="button"], [class*="checkbox"], .w-slider-dot')) continue;
+      var o = rgb(getComputedStyle(e).backgroundColor);
+      if (o && o.a > .5 && lum(o) > .55 && !red(o)) e.classList.add('ds-dk-box');
+    }
+    // 2) text and 3) lines, measured after the boxes turned dark
+    for (var j = 0; j < all.length; j++) {
+      var el = all[j]; if (el.matches(skip) || el.closest('.header-2026, .ti-widget, .ds-light')) continue; // .ds-light = blocks designed light on purpose // the reviews widget keeps its own light cards
+      var s = getComputedStyle(el);
+      var own = false;
+      for (var k = 0; k < el.childNodes.length; k++) { var n = el.childNodes[k]; if (n.nodeType === 3 && n.data.trim()) { own = true; break; } }
+      var t = rgb(s.color);
+      if ((own || el.matches('input, textarea, select, a, button')) && t && !red(t) && lum(t) < .5 && groundIsDark(el)) {
+        el.classList.add(lum(t) < .2 ? 'ds-dk-ink' : 'ds-dk-ink-muted');
+      }
+      var sides = ['Top', 'Right', 'Bottom', 'Left'];
+      for (var q = 0; q < 4; q++) {
+        var w = parseFloat(s['border' + sides[q] + 'Width']), bc = rgb(s['border' + sides[q] + 'Color']);
+        if (w > 0 && bc && bc.a > .05 && !red(bc) && lum(bc) < .35 && groundIsDark(el)) { el.classList.add('ds-dk-line'); break; }
+      }
+      var nb = 0; for (var q2 = 0; q2 < 4; q2++) if (parseFloat(s['border' + sides[q2] + 'Width']) > 0 && s['border' + sides[q2] + 'Style'] !== 'none') nb++;
+      if (nb && nb < 4 && !el.matches('input, textarea, select, button, .w-button, [class*="button"]:not(.wp-drop-nav a)') && !red(rgb(s.borderTopColor) || rgb(s.borderBottomColor) || {r:0,g:0,b:0,a:0})) el.classList.add('ds-hair');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+// Header over the hero: no bar, just the content on the photo. The bar comes back once the hero has scrolled away.
 (function () {
-function init() {
-var root = document.documentElement;
-var bar = document.querySelector('.header-2026 .cont-header');
-var group = bar && bar.querySelector('.cont-but-nav');
-var cta = group && group.querySelector('a.button');
-if (!bar || !group || !cta) return;
-var desk = matchMedia('(min-width: 992px)');
-var en = /^\/en(\/|$)/.test(location.pathname);
-var btn = document.createElement('button');
-btn.type = 'button';
-btn.className = 'ds-menu-btn';
-btn.setAttribute('aria-label', en ? 'Open menu' : 'Menü öffnen');
-btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg>';
-group.insertBefore(btn, cta);
-var logo = bar.querySelector('.cont-logo-links');
-var nav = bar.querySelector('.cont-nav-menu');
-var lang = bar.querySelector('.wp-lang');
-var G = null, tl = null, compactNow = false;
-function shapes() {
-group.style.setProperty('--ds-cta-w', cta.offsetWidth + 'px');
-var b = bar.getBoundingClientRect(), c = cta.getBoundingClientRect(), m = btn.getBoundingClientRect();
-var items = [].filter.call(bar.querySelectorAll('.wp-nav-menu > .wp-link-nav'), function (e) { return e.getBoundingClientRect().width > 0; });
-var full = { left: 0, right: 0, top: c.top - b.top, bottom: b.bottom - c.bottom };
-if (items.length) {
-full.left = (nav ? nav.getBoundingClientRect().left : items[0].getBoundingClientRect().left) - b.left - 16;
-full.right = b.right - items[items.length - 1].getBoundingClientRect().right - 16;
-}
-var small = { left: m.left - b.left, right: b.right - m.right, top: m.top - b.top, bottom: b.bottom - m.bottom };
-return { full: full, small: small };
-}
-function vars(r) {
-return { '--ds-hdr-left': Math.max(0, r.left) + 'px', '--ds-hdr-right': Math.max(0, r.right) + 'px',
-'--ds-hdr-top': Math.max(0, r.top) + 'px', '--ds-hdr-bottom': Math.max(0, r.bottom) + 'px' };
-}
-function setVars(v) { for (var k in v) bar.style.setProperty(k, v[k]); }
-function snap() {
-if (tl) { tl.kill(); tl = null; }
-if (!desk.matches) {
-setVars(vars({ left: 0, right: 0, top: 0, bottom: 0 }));
-if (G) G.set([logo, nav, lang, btn], { clearProps: 'opacity,visibility' });
-return;
-}
-var s = shapes(), v = vars(compactNow ? s.small : s.full);
-if (G) {
-G.set(bar, v);
-G.set([logo, nav, lang], { autoAlpha: compactNow ? 0 : 1 });
-G.set(btn, { autoAlpha: compactNow ? 1 : 0 });
-} else {
-bar.classList.add('ds-hdr-instant'); setVars(v); void bar.offsetWidth;
-requestAnimationFrame(function () { bar.classList.remove('ds-hdr-instant'); });
-}
-}
-function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
-function animate(compact) {
-var s = shapes(), D = T('hdrDur', .75);
-if (!G) { setVars(vars(compact ? s.small : s.full)); return; } // CSS transition
-if (tl) tl.kill();
-tl = G.timeline({ onComplete: function () { tl = null; } });
-var items = nav ? nav.querySelectorAll('.wp-nav-menu > .wp-link-nav') : [];
-if (compact) {
-tl.to([lang, logo, nav], { autoAlpha: 0, duration: 0.22, ease: 'power1.out' }, 0)
-.to(bar, Object.assign(vars(s.small), { duration: D, ease: 'emphasized' }), 0.04)
-.to(btn, { autoAlpha: 1, duration: 0.3, ease: 'power2.out' }, 0.38);
-} else {
-tl.to(btn, { autoAlpha: 0, duration: 0.14, ease: 'power1.out' }, 0)
-.to(bar, Object.assign(vars(s.full), { duration: D, ease: 'emphasized' }), 0)
-.to(logo, { autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, 0.18)
-.set(nav, { autoAlpha: 1 }, 0.22)
-.fromTo(items, { autoAlpha: 0, y: 4 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.022, ease: 'power2.out', clearProps: 'transform' }, 0.22)
-.to(lang, { autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, 0.36);
-}
-}
-function set(compact, instant) {
-compact = !!compact;
-if (compact === compactNow && !instant) return;
-compactNow = compact;
-root.classList.toggle('ds-hdr-compact', compact);
-if (instant || !desk.matches) snap(); else animate(compact);
-}
-var openedAt = null, queued = false, leaveTimer = 0;
-var anchorY = scrollY, goingUp = false;
-function want() {
-var y = scrollY;
-if (y > anchorY + 8) { goingUp = false; anchorY = y; }
-else if (y < anchorY - 8) { goingUp = true; anchorY = y; }
-if (openedAt !== null && Math.abs(y - openedAt) > 160) openedAt = null;
-return desk.matches && y > 80 && !goingUp && openedAt === null;
-}
-function update() { queued = false; set(want()); }
-function onScroll() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-function open() { clearTimeout(leaveTimer); openedAt = scrollY; set(false); }
-btn.addEventListener('click', open);
-btn.addEventListener('mouseenter', open);
-bar.addEventListener('mouseenter', function () { clearTimeout(leaveTimer); });
-bar.addEventListener('mouseleave', function () {
-if (openedAt === null) return;
-leaveTimer = setTimeout(function () { openedAt = null; update(); }, 350);
-});
-set(want(), true);
-addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', function () { set(want(), true); });
-if (document.fonts) document.fonts.ready.then(function () { snap(); });
-(window.dsMotion || Promise.resolve(null)).then(function (g) { if (g) { G = g; snap(); } });
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  function init() {
+    var hero = document.querySelector('.main-wrapper > :first-child');
+    var bar = document.querySelector('.header-2026 .cont-header');
+    if (!hero || !bar) return;
+    var queued = false;
+    function update() {
+      queued = false;
+      var overHero = hero.getBoundingClientRect().bottom > bar.getBoundingClientRect().bottom + 8;
+      document.documentElement.classList.toggle('ds-over-hero', overHero);
+    }
+    function onScroll() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    update();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+// GSAP for the site's motion: loaded once, with the "emphasized" ease from the design file.
+// window.dsMotion resolves to gsap (or null if it could not load, then CSS transitions take over).
 (function () {
-function init() {
-(window.dsMotion || Promise.resolve(null)).then(function (G) {
-if (!G) return;
-document.querySelectorAll('.header-2026 .drop-nav').forEach(function (d) {
-var list = d.querySelector('.w-dropdown-list');
-if (!list) return;
-new MutationObserver(function () {
-if (list.classList.contains('w--open')) {
-G.fromTo(list, { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'emphasized', clearProps: 'transform,opacity,visibility' });
-}
-}).observe(list, { attributes: true, attributeFilter: ['class'] });
-});
-});
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  // Local copy next to this file (works offline); in Webflow the same two files come from cdnjs.
+  var V = '3.13.0', base = /\/_ds\//.test((document.currentScript || {}).src || '') ? '/_ds/' : 'https://cdnjs.cloudflare.com/ajax/libs/gsap/' + V + '/';
+  function load(src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement('script');
+      s.src = src; s.async = false; s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  }
+  window.dsMotion = (window.gsap ? Promise.resolve() : load(base + 'gsap.min.js'))
+    .then(function () { return window.CustomEase ? null : load(base + 'CustomEase.min.js'); })
+    .then(function () { return window.SplitText ? null : load(base + 'SplitText.min.js').catch(function () {}); }) // hero heading reveal
+    .then(function () {
+      gsap.registerPlugin(CustomEase);
+      CustomEase.create('emphasized', 'M0,0 C0.05,0 0.133333,0.06 0.166666,0.4 C0.208333,0.82 0.25,1 1,1');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.globalTimeline.timeScale(100);
+      document.documentElement.classList.add('ds-gsap');
+      return gsap;
+    })
+    .catch(function () { return null; });
 })();
+
+// Header shrinks on scroll (desktop). Scrolling down past 80px: logo, menu and language fade out and the menu's glass
+// flows into the small menu button; the CTA stays outside the glass and never moves. Scrolling up, hovering or clicking
+// the menu button opens the full bar again. With GSAP the glass and the fades run as one timeline on the "emphasized"
+// ease; without it the CSS transitions do the same, simpler.
 (function () {
-function init() {
-var items = [].slice.call(document.querySelectorAll('.qestion[data-w-id]'));
-if (!items.length) return;
-var open = new Set();
-items.forEach(function (q) {
-var a = q.querySelector('.wrapper-qestion-answer');
-if (a && a.offsetHeight > 0) open.add(q);
-q.addEventListener('click', function (e) {
-if (!e.isTrusted) return; // our own clicks below
-if (open.has(q)) { open.delete(q); return; }
-open.forEach(function (o) {
-if (o !== q) { open.delete(o); o.click(); }
-});
-open.add(q);
-});
-});
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  function init() {
+    var root = document.documentElement;
+    var bar = document.querySelector('.header-2026 .cont-header');
+    var group = bar && bar.querySelector('.cont-but-nav');
+    var cta = group && group.querySelector('a.button');
+    if (!bar || !group || !cta) return;
+    var desk = matchMedia('(min-width: 992px)');
+    var en = /^\/en(\/|$)/.test(location.pathname);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ds-menu-btn';
+    btn.setAttribute('aria-label', en ? 'Open menu' : 'Menü öffnen');
+    btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg>';
+    group.insertBefore(btn, cta);
+    var logo = bar.querySelector('.cont-logo-links');
+    var nav = bar.querySelector('.cont-nav-menu');
+    var lang = bar.querySelector('.wp-lang');
+    var G = null, tl = null, compactNow = false;
+
+    // Both shapes of the glass, measured from parts that never move (menu and button are placed absolutely)
+    function shapes() {
+      group.style.setProperty('--ds-cta-w', cta.offsetWidth + 'px');
+      var b = bar.getBoundingClientRect(), c = cta.getBoundingClientRect(), m = btn.getBoundingClientRect();
+      var items = [].filter.call(bar.querySelectorAll('.wp-nav-menu > .wp-link-nav'), function (e) { return e.getBoundingClientRect().width > 0; });
+      var full = { left: 0, right: 0, top: c.top - b.top, bottom: b.bottom - c.bottom };
+      if (items.length) {
+        var pad = parseFloat(getComputedStyle(root).fontSize) || 16; // 1rem, as the dropdown panel and the column offset (18px at 1920)
+        full.left = (nav ? nav.getBoundingClientRect().left : items[0].getBoundingClientRect().left) - b.left - pad;
+        full.right = b.right - items[items.length - 1].getBoundingClientRect().right - pad;
+      }
+      var small = { left: m.left - b.left, right: b.right - m.right, top: m.top - b.top, bottom: b.bottom - m.bottom };
+      return { full: full, small: small };
+    }
+    function vars(r) {
+      return { '--ds-hdr-left': Math.max(0, r.left) + 'px', '--ds-hdr-right': Math.max(0, r.right) + 'px',
+               '--ds-hdr-top': Math.max(0, r.top) + 'px', '--ds-hdr-bottom': Math.max(0, r.bottom) + 'px' };
+    }
+    function setVars(v) { for (var k in v) bar.style.setProperty(k, v[k]); }
+
+    // Instant placement: load, language switch, resize, fonts
+    function snap() {
+      if (tl) { tl.kill(); tl = null; }
+      if (!desk.matches) {
+        setVars(vars({ left: 0, right: 0, top: 0, bottom: 0 }));
+        if (G) G.set([logo, nav, lang, btn].concat(links()), { clearProps: 'opacity,visibility,transform' });
+        return;
+      }
+      var s = shapes(), v = vars(compactNow ? s.small : s.full);
+      if (G) {
+        G.set(bar, v);
+        G.set([logo, nav, lang], { autoAlpha: compactNow ? 0 : 1 });
+        G.set(links(), { clearProps: 'opacity,visibility,transform' }); // an open cut short never leaves the links hidden (Safari 04.12)
+        G.set(btn, { autoAlpha: compactNow ? 1 : 0 });
+      } else {
+        bar.classList.add('ds-hdr-instant'); setVars(v); void bar.offsetWidth;
+        requestAnimationFrame(function () { bar.classList.remove('ds-hdr-instant'); });
+      }
+    }
+
+    function links() { return nav ? [].slice.call(nav.querySelectorAll('.wp-nav-menu > .wp-link-nav')) : []; }
+    function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
+    function animate(compact) {
+      var s = shapes(), D = T('hdrDur', .75);
+      if (!G) { setVars(vars(compact ? s.small : s.full)); return; } // CSS transition
+      if (tl) tl.kill();
+      var items = links();
+      // the links are only ever hidden while an open is running: any interrupted run is reset first, and every run ends
+      // with them back to their own CSS (Safari showed an empty menu after a quick scroll up/down, Denys 04.12)
+      G.set(items, { clearProps: 'opacity,visibility,transform' });
+      tl = G.timeline({ onComplete: function () { tl = null; G.set(items, { clearProps: 'opacity,visibility,transform' }); } });
+      if (compact) {
+        tl.to([lang, logo, nav], { autoAlpha: 0, duration: 0.22, ease: 'power1.out' }, 0)
+          .to(bar, Object.assign(vars(s.small), { duration: D, ease: 'emphasized' }), 0.04)
+          .to(btn, { autoAlpha: 1, duration: 0.3, ease: 'power2.out' }, 0.38);
+      } else {
+        // opening (Denys 04.12: "the expand is abrupt"): the glass opens on an in-out curve, a little longer than the close,
+        // and the links fade in right to left only as the glass edge passes them, never ahead of it
+        var DO = T('hdrOpenDur', .9);
+        tl.to(btn, { autoAlpha: 0, duration: 0.2, ease: 'power1.out' }, 0)
+          .to(bar, Object.assign(vars(s.full), { duration: DO, ease: 'power3.inOut' }), 0)
+          .set(nav, { autoAlpha: 1 }, 0)
+          .fromTo(items.slice().reverse(), { autoAlpha: 0, y: 4 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.045, ease: 'power2.out', clearProps: 'opacity,visibility,transform' }, DO * 0.3)
+          .to(logo, { autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, DO * 0.5)
+          .to(lang, { autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, DO * 0.55);
+      }
+    }
+
+    function set(compact, instant) {
+      compact = !!compact;
+      if (compact === compactNow && !instant) return;
+      compactNow = compact;
+      root.classList.toggle('ds-hdr-compact', compact);
+      if (instant || !desk.matches) snap(); else animate(compact);
+    }
+
+    var openedAt = null, queued = false, leaveTimer = 0;
+    var anchorY = scrollY, goingUp = false;
+    function want() {
+      var y = scrollY;
+      if (y > anchorY + 8) { goingUp = false; anchorY = y; }
+      else if (y < anchorY - 8) { goingUp = true; anchorY = y; }
+      if (openedAt !== null && Math.abs(y - openedAt) > 160) openedAt = null;
+      return desk.matches && y > 80 && !goingUp && openedAt === null;
+    }
+    function update() { queued = false; set(want()); }
+    function onScroll() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    function open() { clearTimeout(leaveTimer); openedAt = scrollY; set(false); }
+    btn.addEventListener('click', open);
+    btn.addEventListener('mouseenter', open);
+    bar.addEventListener('mouseenter', function () { clearTimeout(leaveTimer); });
+    bar.addEventListener('mouseleave', function () {
+      if (openedAt === null) return;
+      leaveTimer = setTimeout(function () { openedAt = null; update(); }, 350);
+    });
+
+    set(want(), true);
+    bar.classList.add('ds-hdr-ready'); // from here the measured glass replaces the menu's own (global.css, 07.12)
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', function () { set(want(), true); });
+    if (document.fonts) document.fonts.ready.then(function () { snap(); });
+    // the menu or the CTA changed width after the measure (late font, letter split): place the glass again, never mid-motion
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { if (tl) tl.eventCallback('onComplete', function () { tl = null; snap(); }); else snap(); });
+      [bar.querySelector('.wp-nav-menu'), cta].forEach(function (e) { if (e) ro.observe(e); });
+    }
+    (window.dsMotion || Promise.resolve(null)).then(function (g) { if (g) { G = g; snap(); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+// Dropdowns in the header: the panel eases in under the menu instead of popping
 (function () {
-function init() {
-var t = [].slice.call(document.querySelectorAll('.section-contact, .page-wrapper > .footer'));
-if (!t.length || !('IntersectionObserver' in window)) return;
-var seen = new Set();
+  function init() {
+    (window.dsMotion || Promise.resolve(null)).then(function (G) {
+      if (!G) return;
+      document.querySelectorAll('.header-2026 .drop-nav').forEach(function (d) {
+        var list = d.querySelector('.w-dropdown-list');
+        if (!list) return;
+        new MutationObserver(function () {
+          if (list.classList.contains('w--open')) {
+            G.fromTo(list, { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'emphasized', clearProps: 'transform,opacity,visibility' });
+          }
+        }).observe(list, { attributes: true, attributeFilter: ['class'] });
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+// FAQ accordion: opening one question closes the one that was open (Webflow's own toggle does the motion)
+(function () {
+  function init() {
+    var items = [].slice.call(document.querySelectorAll('.qestion[data-w-id]'));
+    if (!items.length) return;
+    var open = new Set();
+    items.forEach(function (q) {
+      var a = q.querySelector('.wrapper-qestion-answer');
+      if (a && a.offsetHeight > 0) open.add(q);
+      q.addEventListener('click', function (e) {
+        if (!e.isTrusted) return; // our own clicks below
+        if (open.has(q)) { open.delete(q); return; }
+        open.forEach(function (o) {
+          if (o !== q) { open.delete(o); o.click(); }
+        });
+        open.add(q);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+// The floating contact bar steps aside while the footer (contact block or legal row) is on screen
+(function () {
+  function init() {
+    var t = [].slice.call(document.querySelectorAll('.section-contact, .page-wrapper > .footer'));
+    if (!t.length || !('IntersectionObserver' in window)) return;
+    var seen = new Set();
 var io = new IntersectionObserver(function (es) {
 es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
 document.documentElement.classList.toggle('ds-at-footer', seen.size > 0);
@@ -453,6 +605,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 var html = document.documentElement;
 var framed = false;
 try { framed = window.self !== window.top && window.top.location.origin === location.origin; } catch (e) {}
+// the local edit-log admin (/_review/) shows whole pages in its frame: header and footer stay (Denys, 2026-12-04)
+try { if (framed && /^\/_review\//.test(window.top.location.pathname)) framed = false; } catch (e) {}
 if (framed) {
 html.classList.add('ds-in-panel');
 var base = document.createElement('base'); base.target = '_top'; document.head.appendChild(base);
@@ -481,6 +635,7 @@ root.querySelector('.ds-panel__veil').addEventListener('click', function () { cl
 root.querySelector('.ds-panel__close').addEventListener('click', function () { close(true); });
 return root;
 }
+// Blog: arrows step through the articles in the order of the cards (user, 2026-11-13, after Noho's journal)
 function steps(root, href) {
 var list = [].map.call(document.querySelectorAll('.page-bl .card-blog a.button-case[href]'), function (a) { return a.getAttribute('href'); });
 var at = list.indexOf(href);
@@ -554,6 +709,14 @@ window.addEventListener('popstate', function () { if (panel) close(false); });
 function run() {
 if (document.querySelector('.section-hero') || ![].some.call(document.querySelectorAll('link[href*="inner.css"], style'), function (n) { return n.tagName === 'LINK' || n.textContent.indexOf('inner.css') > -1; })) return; // home has the scale already
 if (!window.matchMedia('(min-width: 992px)').matches) return;
+/* Denys 06.12 fluid V1 (round 2): the thresholds were fixed px (44 / 24 / 19.5), measured on a 1440 window. Section headings
+   are set in vw (4.38vw, the artist heading 4vw), so below ~1100 they fell under 44px and were styled as card titles
+   (Tattoo-Stile tip block broke at 992-1004, "Tätowierer, die diesen Service anbieten" was 26px at 992-1099); and the
+   root grows above 1440 (18px at 1920), so 33px card titles became 44px "h2s" there. Now the heading threshold follows
+   the window below 1128 (3.9vw: a 4vw heading stays a heading down to 992) and all three follow the root size above it,
+   so an element gets the class it has at 1440 at every desktop width. At 1440 nothing changes. */
+var RS = (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
+var T_H2 = Math.min(44, .039 * window.innerWidth) * RS, T_CARD = 24 * RS, T_SUB = 19.5 * RS;
 var els = document.querySelectorAll('.main-wrapper *');
 var picks = [];
 for (var i = 0; i < els.length; i++) {
@@ -563,9 +726,9 @@ var own = false;
 for (var k = 0; k < e.childNodes.length; k++) { var n = e.childNodes[k]; if (n.nodeType === 3 && n.data.trim()) { own = true; break; } }
 if (!own) continue;
 var s = getComputedStyle(e), fs = parseFloat(s.fontSize), cls = [];
-if (fs >= 44) cls.push('ds-t-h2');
-else if (fs >= 24) { cls.push('ds-t-card'); if (e.textContent.trim().length > 110) cls.push('ds-t-long'); } // a paragraph set large is a statement, not a title
-else if (fs >= 19.5) cls.push('ds-t-sub');
+if (fs >= T_H2) cls.push('ds-t-h2');
+else if (fs >= T_CARD) { cls.push('ds-t-card'); if (e.textContent.trim().length > 110) cls.push('ds-t-long'); } // a paragraph set large is a statement, not a title
+else if (fs >= T_SUB) cls.push('ds-t-sub');
 else if (parseInt(s.fontWeight, 10) >= 600) cls.push('ds-t-w');
 if (s.fontStyle === 'italic') cls.push('ds-t-roman');
 if (cls.length) picks.push([e, cls]);
@@ -579,9 +742,11 @@ function run() {
 if (document.querySelector('.section-hero') || ![].some.call(document.querySelectorAll('link[href*="inner.css"], style'), function (n) { return n.tagName === 'LINK' || n.textContent.indexOf('inner.css') > -1; })) return;
 if (!window.matchMedia('(min-width: 992px)').matches) return;
 var secs = document.querySelectorAll('.main-wrapper > section, .main-wrapper > .section');
+var later = [];
 for (var i = 0; i < secs.length; i++) {
 var s = secs[i];
 if (i === 0 || /hero|section-contact/.test(s.className)) continue; // page heroes keep their own composition
+if (s.querySelector('.wp-h-more')) continue; // SEO "more" block: tag stays above its heading (Denys, 04.12), see about.css
 var label = s.querySelector('.ds-label'), head = null, hs = s.querySelectorAll('.ds-t-h2');
 for (var j = 0; j < hs.length; j++) { var q = hs[j].getBoundingClientRect(); if (q.width > 0 && q.height > 0 && q.left >= 0 && q.top >= s.getBoundingClientRect().top - 1 && (getComputedStyle(hs[j]).visibility !== 'hidden' || hs[j].matches('html.ds-hx .main-wrapper :is(h1, .hero-about-p)'))) { head = hs[j]; break; } } // hidden only until the heading reveal still counts
 if (!label || !head) continue;
@@ -597,6 +762,9 @@ while (b.parentElement !== lca) b = b.parentElement;
 if (a === b) continue;
 while (getComputedStyle(b).display === 'contents' && b !== head) { var nb = null; for (var c = 0; c < b.children.length; c++) if (b.children[c].contains(head)) nb = b.children[c]; if (!nb) break; b = nb; }
 lca.classList.add('ds-sec-head');
+var hb = head; while (hb !== b && getComputedStyle(hb).display === 'inline') hb = hb.parentElement; // an inline heading span: measure its line box
+var hcs = getComputedStyle(hb), hfs = parseFloat(hcs.fontSize), hlh = parseFloat(hcs.lineHeight) || hfs * 1.2;
+lca.style.setProperty('--ds-capline', (hlh / 2 - .36 * hfs).toFixed(2) + 'px'); // cap line of this heading (edit 54), see global.css
 a.classList.add('ds-sec-tag');
 b.classList.add('ds-sec-title');
 var prev = b, whole = '';
@@ -612,8 +780,17 @@ prev = n;
 }
 var sl = head.getBoundingClientRect().left - (parseFloat(getComputedStyle(b).marginLeft) || 0) - lca.getBoundingClientRect().left;
 if (sl > 1) a.style.setProperty('--sec-left', sl + 'px');
-a.style.setProperty('--sec-top', (head.getBoundingClientRect().top - lca.getBoundingClientRect().top - (label.getBoundingClientRect().top - a.getBoundingClientRect().top)) + 'px');
+// layout positions (offsetTop), not the drawn ones: a heading still sliding in on its reveal would shift the tag (edit 54)
+(function (a, head, lca, label) {
+  var oy = function (el) { var y = 0; for (var n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
+  var fix = function () { a.style.setProperty('--sec-top', (oy(head) - oy(lca) - (oy(label) - oy(a))) + 'px'); };
+  fix(); later.push(fix); // measured again once fonts and late wrappers have settled
+})(a, hb, lca, label);
 }
+var again = function () { later.forEach(function (f) { f(); }); };
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+window.addEventListener('load', function () { again(); setTimeout(again, 600); });
+window.addEventListener('resize', again);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
 })();
@@ -720,14 +897,14 @@ document.querySelectorAll('.card-team').forEach(function (c) {
 var a = c.querySelector('a[href$="/natali"]'), img = c.querySelector('.bg-card-team img');
 if (!a || !img) return;
 img.removeAttribute('srcset'); img.removeAttribute('sizes');
-img.src = 'https://cdn.prod.website-files.com/67ab1cdc35957b3f4f5c5836/684844f927af4cd648624827_nataly.avif';
+img.src = 'https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc05006-2.webp'; // client edit 29 (2026-12-02): the new photo of Natali; on Webflow the uploaded asset
 });
 });
 (function () {
 var EASE = 'cubic-bezier(.22, 1, .36, 1)', veil = null, clone = null, src = null, busy = false, openY = 0;
 function ok(img) {
 if (!img || img.tagName !== 'IMG' || !img.complete || !img.naturalWidth) return false;
-if (!img.closest('.main-wrapper') || img.closest('a[href], button, .cont-new.follow, .example-wp, .section-contact, .ti-widget, .ds-faces, .slider.two-slides, .ub, .ds-lb-cell, .w-embed, [class*="hero-background"], [class*="hero-bg"], .header-2026')) return false;
+if (!img.closest('.main-wrapper') || img.closest('a[href], button, .card-team, .ds-ap-card, .ds-ap-pic, .ub, .cont-new.follow, .example-wp, .section-contact, .ti-widget, .ds-faces, .slider.two-slides, .ub, .ds-lb-cell, .w-embed, [class*="hero-background"], [class*="hero-bg"], .header-2026')) return false;
 if (/\.svg(\?|$)/i.test(img.currentSrc || img.src)) return false;
 var r = img.getBoundingClientRect();
 return r.width >= 160 && r.height >= 160;
@@ -827,10 +1004,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 (function () {
 var GROUPS = [
 { cell: '.ub-w', grid: true },
-{ cell: '.cont-new.studio .grid-studio img', grid: true },
+{ cell: '.cont-new.studio .grid-studio > .wp-im-studio', grid: true },
 { cell: '.ds-mos > figure', grid: true },
 { cell: '.section-case:is(.home, .eng) .slider-case .w-slide img', grid: false },
 { cell: '.slider.about.w-slider .w-slide img', grid: false },
+{ cell: '.cont-new.exmpl .slider-case .w-slide img', grid: false }, // Echte Projekte: a tap opens the project photos to page through (Denys 04.12)
 { cell: '.ds-masonry > .wp-im-exmp', grid: true },
 { cell: '.cont-galery .wp-im-gal', grid: true },
 { cell: '.section.over-hide .card-serv.shop .bg-card-studio', grid: true },
@@ -865,12 +1043,16 @@ lb.innerHTML =
 '</div>';
 document.body.appendChild(lb);
 var im = lb.querySelector('.ds-lb__img');
+im.addEventListener('load', function () { if (open && !busy && G) place(target(idx)); }); // real size known: fit the whole photo
 var cur = lb.querySelector('[data-lb-cur]'), tot = lb.querySelector('[data-lb-tot]');
 var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 var G = null, open = false, busy = false, idx = 0, start = 0, hidden = null;
 function srcOf(i) { return G.imgs[i].currentSrc || G.imgs[i].src; }
 function target(i) {
-var nw = G.imgs[i].naturalWidth || 4, nh = G.imgs[i].naturalHeight || 5;
+// a lazy photo that has not loaded yet has no size: then take the size of the opened copy (or its own ratio once it loads),
+// never a guessed 4:5 frame, which cropped landscape photos (client edit 2, 2026-12-02)
+var ok = im.complete && im.naturalWidth && (im.currentSrc || im.src) === srcOf(i);
+var nw = G.imgs[i].naturalWidth || (ok ? im.naturalWidth : 0) || 4, nh = G.imgs[i].naturalHeight || (ok ? im.naturalHeight : 0) || 5;
 var top = 80, bottom = 96, side = 32;
 var bw = innerWidth - 2 * side, bh = innerHeight - top - bottom;
 var s = Math.min(bw / nw, bh / nh), w = nw * s, h = nh * s;
@@ -901,7 +1083,7 @@ hidden = cell; cell.style.visibility = 'hidden';
 if (G.grid) G.cells.forEach(function (c) { if (c !== cell) c.classList.add('ds-lb-dim'); });
 void lb.offsetWidth;
 lb.classList.add('is-open');
-var done = function () { busy = false; };
+var done = function () { busy = false; if (im.complete && im.naturalWidth) place(target(idx)); };
 if (reduce) { done(); return; }
 im.animate([frame(from, rad), frame(to, '4.762px')], { duration: DUR, easing: EASE }).onfinish = done;
 }
@@ -978,12 +1160,13 @@ return (card.__dsLabel = t);
 function find(el) {
 for (var i = 0; i < SETS.length; i++) {
 var c = el.closest && el.closest(SETS[i].card);
+if (c && c.closest('.section.offer')) return null; // Leistungen list: no hover label (client edit 32, 2026-12-02), the photos move on scroll instead
 if (c && c.closest('.main-wrapper')) return { card: c, set: SETS[i] };
 }
 return null;
 }
 function tick() {
-cx += (x - cx) * .25; cy += (y - cy) * .25;
+cx += (x - cx) * .14; cy += (y - cy) * .14; // softer follow (Denys 2026-12-04: no abrupt motion)
 tag.style.transform = 'translate3d(' + (cx + 18) + 'px,' + (cy + 18) + 'px,0)';
 raf = (on || Math.abs(x - cx) + Math.abs(y - cy) > .5) ? requestAnimationFrame(tick) : 0;
 }
@@ -1045,6 +1228,8 @@ wrap.className = 'ds-fpar';
 sec.parentNode.insertBefore(wrap, sec);
 wrap.appendChild(sec);
 sec.classList.add('ds-fpar__inner');
+// moving the section aborts the map iframe's first load (some browsers then show a broken page): start it again
+[].forEach.call(sec.querySelectorAll('iframe[src]'), function (f) { var u = f.getAttribute('src'); f.removeAttribute('loading'); f.setAttribute('src', 'about:blank'); requestAnimationFrame(function () { f.setAttribute('src', u); }); });
 var dark = document.createElement('div');
 dark.className = 'ds-fpar__dark';
 wrap.appendChild(dark);
@@ -1134,7 +1319,7 @@ if (e.target !== form) return;
 if (!validate()) { e.preventDefault(); e.stopImmediatePropagation(); }
 }, true);
 /* Webflow keeps the submit button disabled until the Turnstile check has loaded, and a disabled
-button gets no click or submit, so the errors never showed. Pointer events still reach it. */
+   button gets no click or submit, so the errors never showed. Pointer events still reach it. */
 var sub = form.querySelector('[type=submit]');
 if (sub) document.addEventListener('pointerup', function (e) { if (e.target === sub && sub.disabled) validate(); }, true);
 form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && sub && sub.disabled && e.target.matches('input')) { e.preventDefault(); validate(); } });
@@ -1227,6 +1412,8 @@ g.set(bands, { yPercent: 0, clipPath: OPEN });
 wrap.classList.add('is-on');
 root.classList.remove('ds-shutter-in');
 var tl = g.timeline({ onComplete: function () { wrap.classList.remove('is-on'); g.set(page(), { clearProps: 'transform' }); } });
+// Safari draws a band clipped to (almost) nothing as a 1px red line, and expo.out spends its long tail there:
+// each band is hidden as soon as its clip has passed its top edge (98% of the way = 56% of the time on expo.out)
 g.set(bands, { visibility: 'visible' });
 tl.to(bands, { duration: T('shInDur', .75), ease: 'expo.out', yPercent: -50, clipPath: 'polygon(0% 0%, 100% 0%, 100% -2%, 0% -2%)', stagger: { amount: T('shStagger', .3), from: 'end', onUpdate: function () { if (this.progress() > .58) this.targets()[0].style.visibility = 'hidden'; } } }, 0);
 if (page()) tl.from(page(), { y: T('shPageIn', 20) + 'vh', duration: T('shInDur', .75) + .05, ease: 'expo.out' }, 0);
@@ -1238,6 +1425,7 @@ store(true);
 wrap.classList.add('is-on');
 g.set(bands, { yPercent: 50, clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)' });
 var tl = g.timeline({ onComplete: function () { location.href = href; } });
+// same on the way in: a band shows only once it has grown, not as a hairline while it waits for its turn
 g.set(bands, { visibility: 'hidden' });
 tl.to(bands, { duration: T('shOutDur', .5), ease: 'power3.in', yPercent: 0, clipPath: OPEN, stagger: { amount: T('shStagger', .3), from: 'end', onUpdate: function () { if (this.progress() > .15) this.targets()[0].style.visibility = 'visible'; } } }, 0);
 if (page()) tl.to(page(), { y: -T('shPageOut', 15) + 'vh', duration: T('shOutDur', .5) + .25, ease: 'power3.in' }, 0);
@@ -1272,234 +1460,284 @@ for (var j = 0; j < bands.length; j++) bands[j].style.visibility = ''; // inline
 if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
 });
 })();
+// Preloader (first page of a visit): the style photos turn in as a wheel, burst across the screen and gather into
+// one deck. The card left on top is this page's own hero photo: it grows into exactly the place the hero photo has
+// on the page, and the page appears around it. Pages without a hero photo end on the deck clearing away.
+// Once per session; the early head snippet adds html.ds-pre before first paint (never together with the shutter).
+// ?preloader replays it, ?preloader=hold keeps it for inspection (window.dsPre is the timeline).
 (function () {
-function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
-var root = document.documentElement;
-if (!root.classList.contains('ds-pre')) return;
-function done() { try { sessionStorage.setItem('ds-pre', '1'); } catch (e) {} }
-var quick = root.classList.contains('ds-pre-quick'); // reload in the same visit: the last frame only, 1 s
-var dir = 'https://cdn.prod.website-files.com/67ab1cdc35957b3f4f5c5836/';
-var files = ['6a5df6c54c16d0eedf07e3ba_Frame 2072750302 (2)', '6a36778d99c7e95731dbb352_Frame 2072750303', '6a5df6c58b206768fa16ad9b_Frame 2072750463 (1)',
-'6a5df6c5a1bc2e0e5273d34c_Frame 2072750464 (1)', '6a36778d461b70ebca28a698_Frame 2072750306', '6a5df6c5891ff56ef567d613_Frame 2072750466 (1)',
-'6a5df6c67f9c26a5e000d65e_Frame 2072750467 (1)', '6a5df6c54db14d9418918d51_Frame 2072750468 (1)', '6a36778e99c333882d5555a4_Frame 2072750310',
-'6a5df6c7d035020513ec727f_Frame 2072750470 (1)', '6a36778e040dcc1b9f37a4f0_Frame 2072750312', '6a36778eeee401aaf119a6e3_Frame 2072750313',
-'6a5df7605ac4b1774d8b1729_Frame 2072750473', '6a5df76270aaa092e09dc71b_Frame 2072750474', '6a36778e59c3fcd384ead7dc_Frame 2072750316'];
-var heroEl = null, heroCs = null;
-[].slice.call(document.querySelectorAll('.main-wrapper .wrapper-hero-background')).some(function (el) {
-var cs = getComputedStyle(el);
-if (/url\(/.test(cs.backgroundImage) && cs.display !== 'none' && el.getBoundingClientRect().height > 0) { heroEl = el; heroCs = cs; return true; }
-});
-var wrap = document.createElement('div'); wrap.className = 'ds-pre'; wrap.setAttribute('aria-hidden', 'true');
-function tile() { var t = document.createElement('div'); t.className = 'ds-pre__tile'; wrap.appendChild(t); return t; }
-var tiles = files.map(function (f) {
-var t = tile(), im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.src = encodeURI(dir + f + '-p-500.webp');
-t.appendChild(im); return t;
-});
-var hero = null, heroReady = Promise.resolve();
-if (heroEl) {
-hero = tile(); hero.classList.add('is-hero');
-var heroImg = document.createElement('div'); heroImg.className = 'ds-pre__hero'; hero.appendChild(heroImg);
-var hr = heroEl.getBoundingClientRect();
-var url = (heroCs.backgroundImage.match(/url\((["']?)(.*?)\1\)/) || [])[2]; // file names can hold ( )
-heroImg.style.cssText = 'width:' + hr.width + 'px;height:' + hr.height + 'px;background-image:url("' + url + '");background-position:' + heroCs.backgroundPosition;
-var bp = heroCs.backgroundPosition.split(' ').map(function (v) { return /%$/.test(v) ? parseFloat(v) / 100 : .5; });
-var fx = hr.width * (.25 + .5 * bp[0]), fy = hr.height * (.25 + .5 * (bp[1] == null ? .5 : bp[1]));
-var hi = new Image(); hi.src = url;
-heroReady = hi.decode ? hi.decode().catch(function () {}) : Promise.resolve();
-}
-var deck = hero ? tiles.concat(hero) : tiles; // the hero card is the last one: on top of the deck
-var N = deck.length;
-var full = null;
-if (hero) {
-full = document.createElement('div'); full.className = 'ds-pre__full';
-full.style.cssText = 'left:' + hr.left + 'px;top:' + hr.top + 'px;width:' + hr.width + 'px;height:' + hr.height + 'px';
-var fullImg = document.createElement('div'); fullImg.className = 'ds-pre__fullimg';
-fullImg.style.cssText = 'background-image:url("' + url + '");background-position:' + heroCs.backgroundPosition;
-full.appendChild(fullImg); wrap.appendChild(full);
-}
-document.body.appendChild(wrap);
-function finish() { window.dsPreEnd = Math.round(performance.now()); done(); root.classList.remove('ds-pre', 'ds-pre-quick'); if (wrap.parentNode) wrap.parentNode.removeChild(wrap); document.dispatchEvent(new Event('ds-page-in')); }
-var safety = /[?&]preloader=hold/.test(location.search) ? 0 : setTimeout(finish, Math.max(300, (quick ? 1400 : 3800) - performance.now())); // never trap the page behind it: 4 s from the start of the page load at most
-(function paper() {
-return; // (2026-11-19) no paper on the preloader cards: user, and it kept the page busy past the 4 s budget
-var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-var src = local ? '/_ds/paper-shaders.js' : 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.82/+esm';
-import(src).then(function (P) {
-var noise = P.getShaderNoiseTexture();
-return (noise.decode ? noise.decode() : Promise.resolve()).then(function () {
-var box = document.createElement('div');
-box.style.cssText = 'position:fixed;left:-2000px;top:0;width:480px;height:640px;pointer-events:none';
-document.body.appendChild(box);
-var C = P.getShaderColorFromString;
-var m = new P.ShaderMount(box, P.paperTextureFragmentShader, {
-u_isImage: false, u_imageAspectRatio: .75, u_blending: 0, u_distortion: 0, u_clip: false,
-u_colorBack: C('#00000000'), u_colorPaper: C('#ffffff03'), u_colorShadow: C('#b3b3b3b3'), u_noiseTexture: noise,
-u_fit: P.ShaderFitOptions.cover, u_rotation: 0, u_offsetX: 0, u_offsetY: 0, u_originX: .5, u_originY: .5, u_worldWidth: 0, u_worldHeight: 0,
-u_scale: 1.6, u_angle: 360, u_seed: 806, u_roughness: .9, u_roughnessSize: .13, u_roughnessRows: .25, u_fiber: .72, u_fiberSize: .93,
-u_folds: .72, u_foldSizeX: .39, u_foldSizeY: .7, u_foldOffsetX: .4, u_foldOffsetY: .78, u_wrinkles: .76, u_wrinkleSize: .36,
-u_crumples: 0, u_crumpleCount: 11, u_drops: .68
-}, { preserveDrawingBuffer: true, premultipliedAlpha: false }, 0, 0);
-return new Promise(function (r) { setTimeout(r, 120); }).then(function () {
-var cv = box.querySelector('canvas'), data = cv && cv.toDataURL('image/png');
-try { m.dispose && m.dispose(); } catch (e) {}
-box.remove();
-if (!data || data.length < 2000) return;
-wrap.style.setProperty('--pre-paper', 'url("' + data + '")'); wrap.classList.add('has-paper'); // the hero card's overlay
-var pi = new Image(); pi.src = data;
-return (pi.decode ? pi.decode() : Promise.resolve()).then(function () { tiles.forEach(function (t) { bake(t, pi); }); });
-});
-});
-}).catch(function () {});
+  function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
+  var root = document.documentElement;
+  if (!root.classList.contains('ds-pre')) return;
+  function done() { try { sessionStorage.setItem('ds-pre', '1'); } catch (e) {} }
+  var quick = root.classList.contains('ds-pre-quick'); // reload in the same visit: the last frame only, 1 s
+  var dir = 'https://cdn.prod.website-files.com/67ab1cdc35957b3f4f5c5836/';
+  var files = ['6a5df6c54c16d0eedf07e3ba_Frame 2072750302 (2)', '6a36778d99c7e95731dbb352_Frame 2072750303', '6a5df6c58b206768fa16ad9b_Frame 2072750463 (1)',
+    '6a5df6c5a1bc2e0e5273d34c_Frame 2072750464 (1)', '6a36778d461b70ebca28a698_Frame 2072750306', '6a5df6c5891ff56ef567d613_Frame 2072750466 (1)',
+    '6a5df6c67f9c26a5e000d65e_Frame 2072750467 (1)', '6a5df6c54db14d9418918d51_Frame 2072750468 (1)', '6a36778e99c333882d5555a4_Frame 2072750310',
+    '6a5df6c7d035020513ec727f_Frame 2072750470 (1)', '6a36778e040dcc1b9f37a4f0_Frame 2072750312', '6a36778eeee401aaf119a6e3_Frame 2072750313',
+    '6a5df7605ac4b1774d8b1729_Frame 2072750473', '6a5df76270aaa092e09dc71b_Frame 2072750474', '6a36778e59c3fcd384ead7dc_Frame 2072750316'];
+
+  // this page's hero photo: the first hero background that carries an image
+  // (Denys 07.12) or, as on the desktop home, its ::before (the still with faded edges): then the photo's box and mask are the ::before's
+  var heroEl = null, heroCs = null, heroBox = null, heroMask = '';
+  [].slice.call(document.querySelectorAll('.main-wrapper .wrapper-hero-background')).some(function (el) {
+    var cs = getComputedStyle(el);
+    if (/url\(/.test(cs.backgroundImage) && cs.display !== 'none' && el.getBoundingClientRect().height > 0) { heroEl = el; heroCs = cs; heroBox = el.getBoundingClientRect(); return true; }
+    var b = getComputedStyle(el, '::before'), r = el.getBoundingClientRect(), w = parseFloat(b.width), h = parseFloat(b.height);
+    if (/url\(/.test(b.backgroundImage) && cs.display !== 'none' && w > 0 && h > 0) {
+      heroEl = el; heroCs = b;
+      heroBox = { left: r.left + (parseFloat(b.left) || 0), top: r.top + (parseFloat(b.top) || 0), width: w, height: h };
+      var mi = b.maskImage || b.webkitMaskImage;
+      if (mi && mi !== 'none') heroMask = ';-webkit-mask-image:' + mi + ';-webkit-mask-composite:source-in;mask-image:' + mi + ';mask-composite:intersect';
+      return true;
+    }
+  });
+
+  var wrap = document.createElement('div'); wrap.className = 'ds-pre'; wrap.setAttribute('aria-hidden', 'true');
+  function tile() { var t = document.createElement('div'); t.className = 'ds-pre__tile'; wrap.appendChild(t); return t; }
+  var tiles = files.map(function (f) {
+    var t = tile(), im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.src = encodeURI(dir + f + '-p-500.webp');
+    t.appendChild(im); return t;
+  });
+  var hero = null, heroReady = Promise.resolve();
+  if (heroEl) {
+    // the card is a window onto the hero photo at its final size: it opens up around the photo's subject
+    hero = tile(); hero.classList.add('is-hero');
+    var heroImg = document.createElement('div'); heroImg.className = 'ds-pre__hero'; hero.appendChild(heroImg);
+    var hr = heroBox;
+    var url = (heroCs.backgroundImage.match(/url\((["']?)(.*?)\1\)/) || [])[2]; // file names can hold ( )
+    heroImg.style.cssText = 'width:' + hr.width + 'px;height:' + hr.height + 'px;background-image:url("' + url + '");background-position:' + heroCs.backgroundPosition + heroMask;
+    // subject guess from the photo's own alignment: 100% 30% (pushed right, a bit up) puts it right of centre, upper half
+    var bp = heroCs.backgroundPosition.split(' ').map(function (v) { return /%$/.test(v) ? parseFloat(v) / 100 : .5; });
+    var fx = hr.width * (.25 + .5 * bp[0]), fy = hr.height * (.25 + .5 * (bp[1] == null ? .5 : bp[1]));
+    var hi = new Image(); hi.src = url;
+    heroReady = hi.decode ? hi.decode().catch(function () {}) : Promise.resolve();
+  }
+  var deck = hero ? tiles.concat(hero) : tiles; // the hero card is the last one: on top of the deck
+  var N = deck.length;
+  // the same hero photo at its real size and place, shown through a card-sized window that opens to the full photo
+  var full = null;
+  if (hero) {
+    full = document.createElement('div'); full.className = 'ds-pre__full';
+    full.style.cssText = 'left:' + hr.left + 'px;top:' + hr.top + 'px;width:' + hr.width + 'px;height:' + hr.height + 'px';
+    var fullImg = document.createElement('div'); fullImg.className = 'ds-pre__fullimg';
+    fullImg.style.cssText = 'background-image:url("' + url + '");background-position:' + heroCs.backgroundPosition + heroMask;
+    full.appendChild(fullImg); wrap.appendChild(full);
+  }
+  document.body.appendChild(wrap);
+  function finish() { window.dsPreEnd = Math.round(performance.now()); done(); root.classList.remove('ds-pre', 'ds-pre-quick'); if (wrap.parentNode) wrap.parentNode.removeChild(wrap); document.dispatchEvent(new Event('ds-page-in')); }
+  var safety = /[?&]preloader=hold/.test(location.search) ? 0 : setTimeout(finish, Math.max(300, (quick ? 1400 : 3800) - performance.now())); // never trap the page behind it: 4 s from the start of the page load at most
+
+  // Paper: one static paper-shader frame (the red offer card's look) becomes an image every photo is "printed" on.
+  // Made in the background; the photos take it on as soon as it exists (a soft fade), never wait for it.
+  (function paper() {
+    return; // (2026-11-19) no paper on the preloader cards: user, and it kept the page busy past the 4 s budget
+    var local = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
+    var src = local ? '/_ds/paper-shaders.js' : 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.82/+esm';
+    import(src).then(function (P) {
+      var noise = P.getShaderNoiseTexture();
+      return (noise.decode ? noise.decode() : Promise.resolve()).then(function () {
+        var box = document.createElement('div');
+        box.style.cssText = 'position:fixed;left:-2000px;top:0;width:480px;height:640px;pointer-events:none';
+        document.body.appendChild(box);
+        var C = P.getShaderColorFromString;
+        var m = new P.ShaderMount(box, P.paperTextureFragmentShader, {
+          u_isImage: false, u_imageAspectRatio: .75, u_blending: 0, u_distortion: 0, u_clip: false,
+          u_colorBack: C('#00000000'), u_colorPaper: C('#ffffff03'), u_colorShadow: C('#b3b3b3b3'), u_noiseTexture: noise,
+          u_fit: P.ShaderFitOptions.cover, u_rotation: 0, u_offsetX: 0, u_offsetY: 0, u_originX: .5, u_originY: .5, u_worldWidth: 0, u_worldHeight: 0,
+          u_scale: 1.6, u_angle: 360, u_seed: 806, u_roughness: .9, u_roughnessSize: .13, u_roughnessRows: .25, u_fiber: .72, u_fiberSize: .93,
+          u_folds: .72, u_foldSizeX: .39, u_foldSizeY: .7, u_foldOffsetX: .4, u_foldOffsetY: .78, u_wrinkles: .76, u_wrinkleSize: .36,
+          u_crumples: 0, u_crumpleCount: 11, u_drops: .68
+        }, { preserveDrawingBuffer: true, premultipliedAlpha: false }, 0, 0);
+        return new Promise(function (r) { setTimeout(r, 120); }).then(function () {
+          var cv = box.querySelector('canvas'), data = cv && cv.toDataURL('image/png');
+          try { m.dispose && m.dispose(); } catch (e) {}
+          box.remove();
+          if (!data || data.length < 2000) return;
+          wrap.style.setProperty('--pre-paper', 'url("' + data + '")'); wrap.classList.add('has-paper'); // the hero card's overlay
+          var pi = new Image(); pi.src = data;
+          return (pi.decode ? pi.decode() : Promise.resolve()).then(function () { tiles.forEach(function (t) { bake(t, pi); }); });
+        });
+      });
+    }).catch(function () {});
+  })();
+
+  // one photo + the paper, multiplied once into a canvas that takes the photo's place: the same look as a blend,
+  // but nothing is mixed while the cards move
+  function bake(t, paperImg) {
+    var im = t.firstChild;
+    if (!im || im.tagName !== 'IMG' || !im.complete || !im.naturalWidth) return;
+    var W = 480, H = 640, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var cx = cv.getContext('2d'), k = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+    var dw = im.naturalWidth * k, dh = im.naturalHeight * k;
+    try {
+      cx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      cx.globalCompositeOperation = 'multiply'; cx.globalAlpha = .9;
+      cx.drawImage(paperImg, 0, 0, W, H);
+    } catch (e) { return; }
+    t.replaceChild(cv, im);
+  }
+
+  var loaded = Promise.all(tiles.map(function (t) {
+    var im = t.firstChild; return im.decode ? im.decode().catch(function () {}) : Promise.resolve();
+  }).concat(heroReady));
+  if (quick) {
+    // the final frame, standing still: the deck squared up in the middle, this page's photo on top; then it fades
+    var qw = Math.max(110, Math.min(Math.min(innerWidth, innerHeight) * .22, 240)), qh = qw * 4 / 3;
+    wrap.classList.add('is-quick');
+    deck.forEach(function (t, i) {
+      t.style.cssText = 'opacity:1;width:' + qw + 'px;height:' + qh + 'px;z-index:' + (i + 1) +
+        ';transform:translate(-50%,-50%) rotate(' + (i === deck.length - 1 ? 0 : (Math.random() * 14 - 7).toFixed(2)) + 'deg)';
+    });
+    if (hero) heroImg.style.transform = 'translate(' + (qw / 2 - fx).toFixed(1) + 'px,' + (qh / 2 - fy).toFixed(1) + 'px)';
+    root.classList.remove('ds-pre');
+    setTimeout(function () { wrap.classList.add('is-out'); document.dispatchEvent(new Event('ds-page-in')); }, 600);
+    setTimeout(function () { window.dsPreEnd = Math.round(performance.now()); clearTimeout(safety); done(); root.classList.remove('ds-pre-quick'); if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 1000);
+    return;
+  }
+  var wait = new Promise(function (r) { setTimeout(r, 800); }); // slow network: start with what has arrived
+  // (Denys 07.12) but never without the hero photo the show ends on: wait for it as long as a full show still fits
+  var heroWait = Promise.race([heroReady, new Promise(function (r) { setTimeout(r, Math.max(0, 2300 - performance.now())); })]);
+  Promise.all([window.dsMotion || Promise.resolve(null), Promise.race([loaded, wait]), heroWait]).then(function (res) {
+    var g = res[0];
+    if (!g || performance.now() > 2400) { clearTimeout(safety); finish(); return; } // too late for a full show: just open the page
+    var vw = innerWidth, vh = innerHeight;
+    var w0 = Math.max(110, Math.min(Math.min(vw, vh) * .22, 240)), h0 = w0 * 4 / 3;
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    g.set(deck, { xPercent: -50, yPercent: -50, width: w0, height: h0, x: 0, y: 0, opacity: 0, force3D: true, zIndex: function (i) { return i + 1; } });
+    root.classList.remove('ds-pre'); // the overlay itself covers from here
+    var tl = g.timeline({ onComplete: function () { clearTimeout(safety); finish(); } });
+    tl.timeScale(T('preSpeed', 1));
+    var CAP = Math.min(3.6, (3650 - performance.now()) / 1000); // what is left of the 4 s budget (with a margin for a busy main thread)
+    window.dsPre = tl; // inspection handle
+    // Every phase starts before the last one has settled, so the motion never stops: one long breath, not steps.
+
+    // 1-3 as ONE motion per card (no hand-overs between tweens, so no speed jumps): a wheel that keeps turning,
+    // blended smoothly into the burst, blended into the deck. Every blend has zero speed at its ends.
+    var R = w0 * .95, inOut = g.parseEase('expo.inOut'), p2 = g.parseEase('power2.inOut'), p3 = g.parseEase('power3.out');
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    var span = function (t, a, d) { return clamp((t - a) / d); };
+    var lerp = function (a, b, k) { return a + (b - a) * k; };
+    var wrapDeg = function (d) { return ((d + 180) % 360 + 360) % 360 - 180; };
+    var cards = deck.map(function (t, i) {
+      return { t: t, i: i, jit: rnd(-8, 8), bx: rnd(-.42, .42) * vw, by: rnd(-.36, .36) * vh, br: rnd(-18, 18),
+        b0: 1.15 + Math.random() * .1, g0: 1.85 + i * .028, sr: i === N - 1 ? 0 : rnd(-7, 7) };
+    });
+    var END = 1.85 + (N - 1) * .028 + .9; // the hero card (last) lands
+    var clock = { t: 0 };
+    function frame() {
+      var T0 = clock.t;
+      cards.forEach(function (c) {
+        var i = c.i;
+        var op = p3(span(T0, (N - 1 - i) * .012, .5)); // appear: all together, rising a little
+        var p = inOut(span(T0, .15, 1.3));            // wheel opening
+        var a = (i / N) * Math.PI * 2 - (1 - p) * 1.4 + T0 * .35; // keeps turning slowly: the cards never stand still
+        var wx = Math.cos(a) * R * p, wy = Math.sin(a) * R * p + (1 - op) * h0 * .12;
+        var wr = lerp(c.jit, wrapDeg(a * 180 / Math.PI + 90), p), ws = .78 + .22 * p;
+        var k1 = p2(span(T0, c.b0, .75));              // into the burst
+        var k2 = inOut(span(T0, c.g0, .9));            // into the deck
+        var k3 = p2(span(T0, c.g0 + .65, .45));        // squaring up as it lands
+        var x = lerp(lerp(wx, c.bx, k1), 0, k2), y = lerp(lerp(wy, c.by, k1), 0, k2);
+        var rot = lerp(lerp(wr, c.br, k1), c.sr * (1 - k3), k2), sc = lerp(lerp(ws, .55, k1), 1, k2);
+        c.t.style.opacity = op;
+        c.t.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+      });
+    }
+    frame();
+    tl.to(clock, { t: END, duration: END, ease: 'none', onUpdate: frame });
+
+    if (hero) {
+      // 4. the window opens: the hero card hands over to the full photo (same pixels, same place) and its window
+      //    grows to the photo's whole box; the deck below fades, the paper comes off as it lands
+      // The window (outer box) is scaled, the photo inside counter-scaled: only transforms, no clip-path repaints.
+      var r = hr, rad = parseFloat(getComputedStyle(hero).borderTopLeftRadius) || 4;
+      var S0 = { x: vw / 2 - w0 / 2, y: vh / 2 - h0 / 2, w: w0, h: h0 }; // the card's place on screen
+      var I0 = { x: vw / 2 - fx, y: vh / 2 - fy };                     // where the photo sits behind the card
+      g.set(heroImg, { x: w0 / 2 - fx, y: h0 / 2 - fy });
+      var open = { p: 0 };
+      var reveal = function () {
+        var e = open.p;
+        var ox = lerp(S0.x, r.left, e), oy = lerp(S0.y, r.top, e), sx = lerp(S0.w, r.width, e) / r.width, sy = lerp(S0.h, r.height, e) / r.height;
+        var ix = lerp(I0.x, r.left, e), iy = lerp(I0.y, r.top, e), rr = rad * (1 - e);
+        full.style.transform = 'translate3d(' + (ox - r.left).toFixed(2) + 'px,' + (oy - r.top).toFixed(2) + 'px,0) scale(' + sx.toFixed(5) + ',' + sy.toFixed(5) + ')';
+        full.style.borderRadius = (rr / sx).toFixed(2) + 'px / ' + (rr / sy).toFixed(2) + 'px'; // stays round, not stretched
+        fullImg.style.transform = 'translate3d(' + ((ix - ox) / sx).toFixed(2) + 'px,' + ((iy - oy) / sy).toFixed(2) + 'px,0) scale(' + (1 / sx).toFixed(5) + ',' + (1 / sy).toFixed(5) + ')';
+      };
+      reveal();
+      full.style.visibility = 'visible'; full.style.opacity = '.001'; // painted now at card size (LCP), shown at the hand-over
+      tl.add(function () { hero.classList.add('is-clean'); }, '-=.5'); // the paper comes off while the deck settles
+      tl.add(function () { full.style.opacity = '1'; hero.style.visibility = 'hidden'; }, '-=.05');
+      tl.to(tiles, { duration: .35, opacity: 0, ease: 'power1.in' }, '<');
+      tl.to(open, { p: 1, duration: 1.1, ease: 'expo.inOut', onUpdate: reveal }, '<');
+      // 5. the page appears around it: the overlay clears, the real hero (gradients, text) fades in over the photo
+      tl.add(function () { wrap.classList.add('is-out'); document.dispatchEvent(new Event('ds-page-in')); }, '-=.15');
+      tl.to(full, { duration: .55, opacity: 0, ease: 'power1.inOut' });
+    } else {
+      // no hero photo here: the deck lifts away and the overlay fades
+      tl.to(deck, { duration: .7, ease: 'expo.in', y: -vh * .6, opacity: 0, stagger: .015 }, '-=.1');
+      tl.add(function () { wrap.classList.add('is-out'); document.dispatchEvent(new Event('ds-page-in')); }, '-=.35');
+      tl.to({}, { duration: .5 }); // let the overlay's fade (CSS) finish before it is removed
+    }
+    // SEO rule: the whole first-visit preloader never runs longer than CAP seconds
+    if (tl.duration() / tl.timeScale() > CAP) tl.timeScale(tl.duration() / CAP);
+  });
 })();
-function bake(t, paperImg) {
-var im = t.firstChild;
-if (!im || im.tagName !== 'IMG' || !im.complete || !im.naturalWidth) return;
-var W = 480, H = 640, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-var cx = cv.getContext('2d'), k = Math.max(W / im.naturalWidth, H / im.naturalHeight);
-var dw = im.naturalWidth * k, dh = im.naturalHeight * k;
-try {
-cx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
-cx.globalCompositeOperation = 'multiply'; cx.globalAlpha = .9;
-cx.drawImage(paperImg, 0, 0, W, H);
-} catch (e) { return; }
-t.replaceChild(cv, im);
-}
-var loaded = Promise.all(tiles.map(function (t) {
-var im = t.firstChild; return im.decode ? im.decode().catch(function () {}) : Promise.resolve();
-}).concat(heroReady));
-if (quick) {
-var qw = Math.max(110, Math.min(Math.min(innerWidth, innerHeight) * .22, 240)), qh = qw * 4 / 3;
-wrap.classList.add('is-quick');
-deck.forEach(function (t, i) {
-t.style.cssText = 'opacity:1;width:' + qw + 'px;height:' + qh + 'px;z-index:' + (i + 1) +
-';transform:translate(-50%,-50%) rotate(' + (i === deck.length - 1 ? 0 : (Math.random() * 14 - 7).toFixed(2)) + 'deg)';
-});
-if (hero) heroImg.style.transform = 'translate(' + (qw / 2 - fx).toFixed(1) + 'px,' + (qh / 2 - fy).toFixed(1) + 'px)';
-root.classList.remove('ds-pre');
-setTimeout(function () { wrap.classList.add('is-out'); document.dispatchEvent(new Event('ds-page-in')); }, 600);
-setTimeout(function () { window.dsPreEnd = Math.round(performance.now()); clearTimeout(safety); done(); root.classList.remove('ds-pre-quick'); if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 1000);
-return;
-}
-var wait = new Promise(function (r) { setTimeout(r, 800); }); // slow network: start with what has arrived
-Promise.all([window.dsMotion || Promise.resolve(null), Promise.race([loaded, wait])]).then(function (res) {
-var g = res[0];
-if (!g || performance.now() > 2400) { clearTimeout(safety); finish(); return; } // too late for a full show: just open the page
-var vw = innerWidth, vh = innerHeight;
-var w0 = Math.max(110, Math.min(Math.min(vw, vh) * .22, 240)), h0 = w0 * 4 / 3;
-var rnd = function (a, b) { return a + Math.random() * (b - a); };
-g.set(deck, { xPercent: -50, yPercent: -50, width: w0, height: h0, x: 0, y: 0, opacity: 0, force3D: true, zIndex: function (i) { return i + 1; } });
-root.classList.remove('ds-pre'); // the overlay itself covers from here
-var tl = g.timeline({ onComplete: function () { clearTimeout(safety); finish(); } });
-tl.timeScale(T('preSpeed', 1));
-var CAP = Math.min(3.6, (3650 - performance.now()) / 1000); // what is left of the 4 s budget (with a margin for a busy main thread)
-window.dsPre = tl; // inspection handle
-var R = w0 * .95, inOut = g.parseEase('expo.inOut'), p2 = g.parseEase('power2.inOut'), p3 = g.parseEase('power3.out');
-var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-var span = function (t, a, d) { return clamp((t - a) / d); };
-var lerp = function (a, b, k) { return a + (b - a) * k; };
-var wrapDeg = function (d) { return ((d + 180) % 360 + 360) % 360 - 180; };
-var cards = deck.map(function (t, i) {
-return { t: t, i: i, jit: rnd(-8, 8), bx: rnd(-.42, .42) * vw, by: rnd(-.36, .36) * vh, br: rnd(-18, 18),
-b0: 1.15 + Math.random() * .1, g0: 1.85 + i * .028, sr: i === N - 1 ? 0 : rnd(-7, 7) };
-});
-var END = 1.85 + (N - 1) * .028 + .9; // the hero card (last) lands
-var clock = { t: 0 };
-function frame() {
-var T0 = clock.t;
-cards.forEach(function (c) {
-var i = c.i;
-var op = p3(span(T0, (N - 1 - i) * .012, .5)); // appear: all together, rising a little
-var p = inOut(span(T0, .15, 1.3));            // wheel opening
-var a = (i / N) * Math.PI * 2 - (1 - p) * 1.4 + T0 * .35; // keeps turning slowly: the cards never stand still
-var wx = Math.cos(a) * R * p, wy = Math.sin(a) * R * p + (1 - op) * h0 * .12;
-var wr = lerp(c.jit, wrapDeg(a * 180 / Math.PI + 90), p), ws = .78 + .22 * p;
-var k1 = p2(span(T0, c.b0, .75));              // into the burst
-var k2 = inOut(span(T0, c.g0, .9));            // into the deck
-var k3 = p2(span(T0, c.g0 + .65, .45));        // squaring up as it lands
-var x = lerp(lerp(wx, c.bx, k1), 0, k2), y = lerp(lerp(wy, c.by, k1), 0, k2);
-var rot = lerp(lerp(wr, c.br, k1), c.sr * (1 - k3), k2), sc = lerp(lerp(ws, .55, k1), 1, k2);
-c.t.style.opacity = op;
-c.t.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
-});
-}
-frame();
-tl.to(clock, { t: END, duration: END, ease: 'none', onUpdate: frame });
-if (hero) {
-var r = hr, rad = parseFloat(getComputedStyle(hero).borderTopLeftRadius) || 4;
-var S0 = { x: vw / 2 - w0 / 2, y: vh / 2 - h0 / 2, w: w0, h: h0 }; // the card's place on screen
-var I0 = { x: vw / 2 - fx, y: vh / 2 - fy };                     // where the photo sits behind the card
-g.set(heroImg, { x: w0 / 2 - fx, y: h0 / 2 - fy });
-var open = { p: 0 };
-var reveal = function () {
-var e = open.p;
-var ox = lerp(S0.x, r.left, e), oy = lerp(S0.y, r.top, e), sx = lerp(S0.w, r.width, e) / r.width, sy = lerp(S0.h, r.height, e) / r.height;
-var ix = lerp(I0.x, r.left, e), iy = lerp(I0.y, r.top, e), rr = rad * (1 - e);
-full.style.transform = 'translate3d(' + (ox - r.left).toFixed(2) + 'px,' + (oy - r.top).toFixed(2) + 'px,0) scale(' + sx.toFixed(5) + ',' + sy.toFixed(5) + ')';
-full.style.borderRadius = (rr / sx).toFixed(2) + 'px / ' + (rr / sy).toFixed(2) + 'px'; // stays round, not stretched
-fullImg.style.transform = 'translate3d(' + ((ix - ox) / sx).toFixed(2) + 'px,' + ((iy - oy) / sy).toFixed(2) + 'px,0) scale(' + (1 / sx).toFixed(5) + ',' + (1 / sy).toFixed(5) + ')';
-};
-reveal();
-full.style.visibility = 'visible'; full.style.opacity = '.001'; // painted now at card size (LCP), shown at the hand-over
-tl.add(function () { hero.classList.add('is-clean'); }, '-=.5'); // the paper comes off while the deck settles
-tl.add(function () { full.style.opacity = '1'; hero.style.visibility = 'hidden'; }, '-=.05');
-tl.to(tiles, { duration: .35, opacity: 0, ease: 'power1.in' }, '<');
-tl.to(open, { p: 1, duration: 1.1, ease: 'expo.inOut', onUpdate: reveal }, '<');
-tl.add(function () { wrap.classList.add('is-out'); document.dispatchEvent(new Event('ds-page-in')); }, '-=.15');
-tl.to(full, { duration: .55, opacity: 0, ease: 'power1.inOut' });
-} else {
-tl.to(deck, { duration: .7, ease: 'expo.in', y: -vh * .6, opacity: 0, stagger: .015 }, '-=.1');
-tl.add(function () { wrap.classList.add('is-out'); document.dispatchEvent(new Event('ds-page-in')); }, '-=.35');
-tl.to({}, { duration: .5 }); // let the overlay's fade (CSS) finish before it is removed
-}
-if (tl.duration() / tl.timeScale() > CAP) tl.timeScale(tl.duration() / CAP);
-});
+
+// Hero heading: masked line reveal (Osmo "Masked Text Reveal", GSAP SplitText: lines slide up out of their own mask).
+// Plays once the page shows: after the preloader hands over, after the shutter opens, or straight away.
+// The heading's text stays as it is for SEO; SplitText keeps it readable for screen readers (aria-label on the h1).
+(function () {
+  var root = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('ds-hx'); return; }
+  // the hero title: the big h1, or on most inner pages the .hero-about-p parts (white + red line) of one title
+  var hs = [].slice.call(document.querySelectorAll('.main-wrapper :is(h1, .hero-about-p)')).filter(function (el) {
+    if (el.closest('.hero-shop, .card-trust')) return false; // the shop's heading runs as a marquee; stat numbers are not titles
+    var r = el.getBoundingClientRect();
+    // top of the PAGE, not of the screen: a reload restores the scroll position, and the numbers further down must not count
+    return r.height && r.top + scrollY < innerHeight && parseFloat(getComputedStyle(el).fontSize) >= 36;
+  }).filter(function (el, i, a) { return !a.some(function (o) { return o !== el && o.contains(el); }); }).slice(0, 3);
+  function show() { root.classList.remove('ds-hx'); }
+  if (!hs.length) { show(); return; }
+  hs.forEach(function (el) {
+    el.setAttribute('data-split', 'heading');
+    // a <br> the CSS hides (EN artist names) would still become a line break once split: make it a space
+    [].slice.call(el.querySelectorAll('br')).forEach(function (br) { if (getComputedStyle(br).display === 'none') br.replaceWith(' '); });
+  });
+  // the page is still covered: wait for the hand-over (the preloader / shutter dispatch 'ds-page-in')
+  var covered = root.classList.contains('ds-pre') || root.classList.contains('ds-shutter-in');
+  var go = new Promise(function (r) {
+    if (!covered) return r();
+    document.addEventListener('ds-page-in', r, { once: true });
+    setTimeout(r, 8000);
+  });
+  var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.all([window.dsMotion || Promise.resolve(null), fonts]).then(function (res) {
+    var g = res[0];
+    if (!g || !window.SplitText) { show(); return; }
+    g.registerPlugin(SplitText);
+    go.then(function () {
+      var offset = 0; // the parts of one title continue the same line stagger
+      hs.forEach(function (h) {
+        var played = false, delay = offset;
+        var split = SplitText.create(h, {
+          type: 'lines', mask: 'lines', autoSplit: true, linesClass: 'ds-split-line', // not 'line': the site has a 1px .line divider
+          onSplit: function (instance) {
+            show();
+            if (played) return; // a re-split on resize keeps the text in place
+            played = true;
+            return g.from(instance.lines, { yPercent: 125, duration: .8, stagger: .08, ease: 'expo.out', delay: delay });
+          }
+        });
+        offset += split.lines.length * .08;
+      });
+    });
+  });
 })();
 (function () {
-var root = document.documentElement;
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('ds-hx'); return; }
-var hs = [].slice.call(document.querySelectorAll('.main-wrapper :is(h1, .hero-about-p)')).filter(function (el) {
-if (el.closest('.hero-shop, .card-trust')) return false; // the shop's heading runs as a marquee; stat numbers are not titles
-var r = el.getBoundingClientRect();
-return r.height && r.top + scrollY < innerHeight && parseFloat(getComputedStyle(el).fontSize) >= 36;
-}).filter(function (el, i, a) { return !a.some(function (o) { return o !== el && o.contains(el); }); }).slice(0, 3);
-function show() { root.classList.remove('ds-hx'); }
-if (!hs.length) { show(); return; }
-hs.forEach(function (el) {
-el.setAttribute('data-split', 'heading');
-[].slice.call(el.querySelectorAll('br')).forEach(function (br) { if (getComputedStyle(br).display === 'none') br.replaceWith(' '); });
-});
-var covered = root.classList.contains('ds-pre') || root.classList.contains('ds-shutter-in');
-var go = new Promise(function (r) {
-if (!covered) return r();
-document.addEventListener('ds-page-in', r, { once: true });
-setTimeout(r, 8000);
-});
-var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-Promise.all([window.dsMotion || Promise.resolve(null), fonts]).then(function (res) {
-var g = res[0];
-if (!g || !window.SplitText) { show(); return; }
-g.registerPlugin(SplitText);
-go.then(function () {
-var offset = 0; // the parts of one title continue the same line stagger
-hs.forEach(function (h) {
-var played = false, delay = offset;
-var split = SplitText.create(h, {
-type: 'lines', mask: 'lines', autoSplit: true, linesClass: 'ds-split-line', // not 'line': the site has a 1px .line divider
-onSplit: function (instance) {
-show();
-if (played) return; // a re-split on resize keeps the text in place
-played = true;
-return g.from(instance.lines, { yPercent: 110, duration: .8, stagger: .08, ease: 'expo.out', delay: delay });
-}
-});
-offset += split.lines.length * .08;
-});
-});
-});
-})();
-(function () {
-var sec = document.querySelector('.section-reviews');
-var link = sec && sec.querySelector('.wrapper-button-review > a');
+// Home: .section-reviews; Über uns: the same widget in .cont-card-rev, its "all reviews" link a direct child
+var sec = document.querySelector('.section-reviews') || document.querySelector('.cont-card-rev');
+var link = sec && sec.querySelector('.wrapper-button-review > a, .cont-card-rev > a.button');
 if (!link) return;
 function place() {
 var slot = sec.querySelector('.ti-widget .ti-header-write-btn-container');
@@ -1507,7 +1745,8 @@ if (!slot) return false;
 if (link.parentNode !== slot) {
 slot.classList.add('ds-rev-actions');
 slot.insertBefore(link, slot.firstChild);
-sec.querySelector('.wrapper-button-review').classList.add('ds-moved');
+var wr = sec.querySelector('.wrapper-button-review'); if (wr) wr.classList.add('ds-moved');
+document.dispatchEvent(new CustomEvent('ds-rev-placed'));
 }
 return true;
 }
@@ -1515,1239 +1754,1687 @@ if (place()) return;
 var mo = new MutationObserver(function () { if (place()) mo.disconnect(); });
 mo.observe(sec, { childList: true, subtree: true });
 })();
+
+// Queued scroll reveal (Osmo "Queued Scroll Reveal"): list items fade and rise in one after another as they
+// come in. Groups are found by their existing classes (no Webflow attributes); hero, headings and blocks with
+// their own motion are left out. GSAP animation as given; the "once on enter" trigger is a light scroll check
+// instead of ScrollTrigger (same start: top of the item at the bottom of the screen), so no extra library loads.
 (function () {
-function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; }
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-var ITEMS = ['.grid-studio:not(:has(.card-serv.shop)) > *', '.grid-serv:not(.ds-rv) > .card-serv-new', '.grid-price > *',
-'.cont-process > .card-process', '.wp-im-gal', '.faq > .qestion', '.list-approach > .item-approach', '.card-top',
-'.w-dyn-item:has(> .card-blog)', '.wp-info-contact > .item-info-contact',
-'.container-crew-hero > *', '.wrapper-card-price > *', '.wrapper-card-promotion > *', '.main-contact > .contact', '.section-contact .wrapper-contact-links'].join(', '); // + Home cards
-(window.dsMotion || Promise.resolve(null)).then(function (g) {
-if (!g) return;
-var items = [].slice.call(document.querySelectorAll(ITEMS)).filter(function (el) {
-var r = el.getBoundingClientRect(); return r.width > 0 && r.top > innerHeight;
-});
-if (!items.length) return;
-var queue = [], isRunning = false;
-items.forEach(function (item) { g.set(item, { autoAlpha: 0, y: T('rvY', 4) + 'em' }); }); // Distance (em)
-var pending = items.slice(), raf = 0;
-function check() {
-raf = 0;
-var line = innerHeight * (1 - T('rvOffset', 0) / 100); // Reveal offset (0 = top of the item at the screen bottom)
-pending = pending.filter(function (item) {
-if (item.getBoundingClientRect().top >= line) return true;
-queue.push(item);
-if (queue.length > T('rvMax', 12)) reveal(queue.shift()); // Max queue length
-if (!isRunning) { isRunning = true; g.delayedCall(T('rvDelay', .1), revealNext); } // Delay
-return false;
-});
-if (!pending.length) { removeEventListener('scroll', kick); removeEventListener('resize', kick); }
-}
-function kick() { if (!raf) raf = requestAnimationFrame(check); }
-addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick);
-function reveal(item) {
-var d = T('rvDur', 1.2);
-g.to(item, { autoAlpha: 1, duration: d, ease: 'power1.out', clearProps: 'opacity, visibility' });
-g.to(item, { y: '0em', duration: d, ease: 'expo.out', clearProps: 'transform' });
-}
-function revealNext() {
-var item = queue.shift();
-if (!item) { isRunning = false; return; }
-reveal(item);
-g.delayedCall(T('rvStagger', .075), revealNext); // Stagger
-}
-});
+  function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ITEMS = ['.grid-studio:not(:has(.card-serv.shop)) > *', '.grid-serv:not(.ds-rv) > .card-serv-new', '.grid-price > *',
+    '.cont-process > .card-process', '.wp-im-gal', '.faq > .qestion', '.list-approach > .item-approach', '.card-top',
+    '.w-dyn-item:has(> .card-blog)', '.wp-info-contact > .item-info-contact',
+    '.container-crew-hero > *', '.wrapper-card-price > *', '.wrapper-card-promotion > *', '.main-contact > .contact', '.section-contact .wrapper-contact-links'].join(', '); // + Home cards
+  (window.dsMotion || Promise.resolve(null)).then(function (g) {
+    if (!g) return;
+    // only items still below the screen; whatever is visible on load stays as it is
+    var items = [].slice.call(document.querySelectorAll(ITEMS)).filter(function (el) {
+      var r = el.getBoundingClientRect(); return r.width > 0 && r.top > innerHeight;
+    });
+    if (!items.length) return;
+    var queue = [], isRunning = false;
+    // Denys 07.12 (dark photos on Portfolio): an item's own CSS transition (lightbox photos: opacity .5s) restarted on every GSAP
+    // frame and held the fade back, so it is off until the reveal is done. In Webflow: no opacity transition on revealed items.
+    items.forEach(function (item) { g.set(item, { transition: 'none', autoAlpha: 0, y: T('rvY', 4) + 'em' }); }); // Distance (em)
+    // "Once on enter", like ScrollTrigger's onEnter: an item counts once its top has passed the start line,
+    // also when a jump (anchor link, End key, reload mid-page) skips it past the screen in one go
+    var pending = items.slice(), raf = 0;
+    function check() {
+      raf = 0;
+      var line = innerHeight * (1 - T('rvOffset', 0) / 100); // Reveal offset (0 = top of the item at the screen bottom)
+      pending = pending.filter(function (item) {
+        var r = item.getBoundingClientRect();
+        if (r.top >= line) return true;
+        // jumped past (anchor link, FAQ side menu, End key): shown at once, so the queue does not hold back what is on
+        // screen (edit 49: after a jump to "Cover Up" its questions waited behind every skipped one)
+        if (r.bottom <= 0) { g.set(item, { autoAlpha: 1, y: '0em', clearProps: 'opacity,visibility,transform,transition' }); return false; }
+        queue.push(item);
+        if (queue.length > T('rvMax', 12)) reveal(queue.shift()); // Max queue length
+        if (!isRunning) { isRunning = true; g.delayedCall(T('rvDelay', .1), revealNext); } // Delay
+        return false;
+      });
+      if (!pending.length) { removeEventListener('scroll', kick); removeEventListener('resize', kick); }
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(check); }
+    addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick);
+    function reveal(item) {
+      var d = T('rvDur', 1.2);
+      var fade = item.matches('.wp-im-gal') ? d / 2 : d; // gallery photos on black: half the time, so a quick scroll never shows dark tiles
+      g.to(item, { autoAlpha: 1, duration: fade, ease: 'power1.out', clearProps: 'opacity, visibility' });
+      g.to(item, { y: '0em', duration: d, ease: 'expo.out', clearProps: 'transform,transition' }); // no spaces: GSAP skips names after one
+    }
+    function revealNext() {
+      var item = queue.shift();
+      // items a fast scroll has already carried above the screen are shown at once and cost no stagger step (edit 49)
+      while (item && item.getBoundingClientRect().bottom <= 0) { g.set(item, { autoAlpha: 1, y: '0em', clearProps: 'opacity,visibility,transform,transition' }); item = queue.shift(); }
+      if (!item) { isRunning = false; return; }
+      reveal(item);
+      g.delayedCall(T('rvStagger', .075), revealNext); // Stagger
+    }
+  });
 })();
+
+// Shop, "Find your style": the section's own Buy Now (WhatsApp, at the bottom of the grid) is repeated at the
+// right of the heading, built like the header button (label + arrow tile). Same link and label as the original,
+// which stays where it is.
 (function () {
-var src = document.querySelector('.cont-new .wp-but-buy > a[href]');
-var head = src && src.closest('.cont-new').querySelector('.wp-text-sec');
-if (!head || head.querySelector('.ds-buy')) return;
-var label = src.textContent.replace(/\s+/g, ' ').trim();
-var a = document.createElement('a');
-a.className = 'button w-inline-block ds-buy'; a.href = src.getAttribute('href');
-if (src.target) a.target = src.target; a.rel = 'noopener';
-a.innerHTML = '<div class="wp-text-but"><div></div></div><div class="arrow-but"><div class="arrow"></div></div>';
-a.querySelector('.wp-text-but > div').textContent = label;
-head.appendChild(a); head.classList.add('ds-has-buy');
+  var src = document.querySelector('.cont-new .wp-but-buy > a[href]');
+  var head = src && src.closest('.cont-new').querySelector('.wp-text-sec');
+  if (!head || head.querySelector('.ds-buy')) return;
+  // QA 43: an exact copy of the bottom button (white label + red arrow tile), not a header-style button.
+  var a = src.cloneNode(true);
+  a.classList.add('ds-buy'); a.rel = 'noopener';
+  head.appendChild(a); head.classList.add('ds-has-buy');
 })();
+
+// Shop: the title runs as a marquee (Osmo "CSS marquee": CSS animation, JS sets the speed, duplicates the
+// line and pauses it off screen). The real <h1> stays the first item; the copies are aria-hidden.
 (function () {
-var h = document.querySelector('.section.hero-shop h1');
-if (!h || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
-var PX_PER_S = T('mqSpeed', 75);
-var box = document.createElement('div'); box.className = 'ds-mq';
-h.parentNode.insertBefore(box, h);
-function item(node) {
-var it = document.createElement('div'); it.className = 'ds-mq__item';
-var mark = document.createElement('span'); mark.className = 'ds-mq__mark'; mark.setAttribute('aria-hidden', 'true');
-it.appendChild(node); it.appendChild(mark); return it;
-}
-function copy() {
-var c = document.createElement('div'); c.className = h.className + ' ds-mq__copy';
-c.setAttribute('aria-hidden', 'true'); c.setAttribute('data-nosnippet', ''); c.innerHTML = h.innerHTML; return c;
-}
-var lists = [];
-for (var l = 0; l < 2; l++) {
-var list = document.createElement('div'); list.className = 'ds-mq__list';
-if (l) list.setAttribute('aria-hidden', 'true');
-for (var i = 0; i < 3; i++) list.appendChild(item(l === 0 && i === 0 ? h : copy()));
-box.appendChild(list); lists.push(list);
-}
-function fill() {
-var guard = 0;
-while (lists[0].offsetWidth < box.offsetWidth + lists[0].lastChild.offsetWidth && guard++ < 20) {
-lists.forEach(function (x) { x.appendChild(item(copy())); });
-}
-}
-var lastW = 0;
-function speed() {
-fill();
-var w = lists[0].offsetWidth; if (!w) return;
-if (Math.abs(w - lastW) < 1 && !speed.force) return; lastW = w; speed.force = false;
-lists.forEach(function (x) { x.style.animationDuration = (w / PX_PER_S) + 's'; });
-}
-speed(); window.addEventListener('resize', speed);
-document.addEventListener('ds-tune', function () { PX_PER_S = T('mqSpeed', 75); speed.force = true; speed(); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(speed);
-new IntersectionObserver(function (es) {
-es.forEach(function (e) { lists.forEach(function (x) { x.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'; }); });
-}).observe(box);
-document.documentElement.classList.add('ds-has-mq');
+  var h = document.querySelector('.section.hero-shop h1');
+  if (!h || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
+  var PX_PER_S = T('mqSpeed', 75);
+  var box = document.createElement('div'); box.className = 'ds-mq';
+  h.parentNode.insertBefore(box, h);
+  function item(node) {
+    var it = document.createElement('div'); it.className = 'ds-mq__item';
+    var mark = document.createElement('span'); mark.className = 'ds-mq__mark'; mark.setAttribute('aria-hidden', 'true');
+    it.appendChild(node); it.appendChild(mark); return it;
+  }
+  function copy() {
+    var c = document.createElement('div'); c.className = h.className + ' ds-mq__copy';
+    c.setAttribute('aria-hidden', 'true'); c.setAttribute('data-nosnippet', ''); c.innerHTML = h.innerHTML; return c;
+  }
+  var lists = [];
+  for (var l = 0; l < 2; l++) {
+    var list = document.createElement('div'); list.className = 'ds-mq__list';
+    if (l) list.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 3; i++) list.appendChild(item(l === 0 && i === 0 ? h : copy()));
+    box.appendChild(list); lists.push(list);
+  }
+  // Each list must be at least as wide as the screen, or its end shows before the next one arrives (a gap on
+  // wide screens): copies are added until it is. The two lists stay identical, so the loop has no seam.
+  function fill() {
+    var guard = 0;
+    while (lists[0].offsetWidth < box.offsetWidth + lists[0].lastChild.offsetWidth && guard++ < 20) {
+      lists.forEach(function (x) { x.appendChild(item(copy())); });
+    }
+  }
+  var lastW = 0;
+  function speed() {
+    fill();
+    var w = lists[0].offsetWidth; if (!w) return;
+    // only when the length really changed: resetting the duration mid-run makes the line jump
+    if (Math.abs(w - lastW) < 1 && !speed.force) return; lastW = w; speed.force = false;
+    lists.forEach(function (x) { x.style.animationDuration = (w / PX_PER_S) + 's'; });
+  }
+  speed(); window.addEventListener('resize', speed);
+  document.addEventListener('ds-tune', function () { PX_PER_S = T('mqSpeed', 75); speed.force = true; speed(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(speed);
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { lists.forEach(function (x) { x.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'; }); });
+  }).observe(box);
+  document.documentElement.classList.add('ds-has-mq');
 })();
+
+
+// Shop hero: the merch set is four product photos placed as in the Figma composition. Scrolling down, each
+// piece leaves the set and lands on its own card in "Find your style" (tee, cap, bag, pen), where the card's
+// photo takes over; scrolling back up returns them to the set. Decorative (aria-hidden).
 (function () {
-var host = document.querySelector('.section.hero-shop .cont-hero-text');
-if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // keeps the flat set image
-var P = [
-['6a5fa36a53b86b1305e7d8ee_bfd68d6c-1f2b-4912-9b96-630c90200c89', .7944, .4657, .4164, -80.81, 1536 / 1024],
-['6a5fa36a3d1d44384e59729a_d7c1e2c0-f488-459a-818c-2e16288462f3', .4823, .5, .7355, -23.03, 1],
-['6a5fa36984f25c4ed3f221c6_1109a354-9370-44a4-b11e-f61f1e518be1', .6710, .5515, .6581, 0, 1122 / 1402],
-['6a5fa36a1635bdb3e9f7e65e_a8eae842-6d3f-4139-86c9-fa558a3c0651', .4088, .7551, .3144, 0, 1122 / 1402]
-];
-var tiles = [].slice.call(document.querySelectorAll('.card-serv.shop .bg-card-studio'));
-function tileFor(id) {
-for (var i = 0; i < tiles.length; i++) { var im = tiles[i].querySelector('img'); if (im && (im.getAttribute('src') || '').indexOf(id.split('_')[1]) > -1) return tiles[i]; }
-return null;
-}
-var set = document.createElement('div'); set.className = 'ds-set'; set.setAttribute('aria-hidden', 'true');
-var fly = document.createElement('div'); fly.className = 'ds-fly'; fly.setAttribute('aria-hidden', 'true');
-var pieces = P.map(function (p, i) {
-var tile = tileFor(p[0]), src = tile && tile.querySelector('img');
-if (!src) return null; // the card is gone: the piece stays out
-var im = document.createElement('img'); im.className = 'ds-fly__p'; im.alt = ''; im.decoding = 'async';
-im.src = src.getAttribute('src'); if (src.getAttribute('srcset')) im.srcset = src.getAttribute('srcset');
-im.sizes = '(max-width: 767px) 90vw, 45vw';
-fly.appendChild(im);
-return { el: im, x: p[1], y: p[2], w: p[3], r: p[4], a: p[5], tile: tile, lag: [0, .04, .08, .12][i], arc: i === 0 };
-}).filter(Boolean);
-if (pieces.length < P.length) { fly.innerHTML = ''; return; } // keep the flat set image
-host.appendChild(set); document.body.appendChild(fly); host.classList.add('ds-has-set');
-function TN(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
-var ORDER = [3, 0, 1, 2]; // entrance slot per piece (P is back to front: pen, tee, bag, cap)
-pieces.forEach(function (p, i) { p.slot = ORDER[i]; p.el.style.opacity = '0'; });
-var t0 = 0, introDone = false, OX = .018, OY = -.018;
-function startIntro() { if (!t0) { t0 = performance.now() + 150; kick(); } }
-function ease(t) { return 1 - Math.pow(1 - t, 2.2); }
-function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-var raf = 0;
-function frame() {
-raf = 0;
-var S = set.getBoundingClientRect(), vh = innerHeight, y = window.scrollY;
-var k = TN('shopZoom', innerWidth < 768 ? 1.2 : 1.43);
-var scx = S.left + S.width / 2, scy = S.top + S.height / 2;
-var now = performance.now(), dur = TN('shopInDur', .4) * 1000, gap = TN('shopInStagger', .23) * 1000, pending = false;
-pieces.forEach(function (p) {
-var cx0 = scx + (p.x - .5 + OX) * S.width * k, cy0 = scy + (p.y - .5 + OY) * S.height * k, w0 = p.w * S.width * k;
-var a = introDone ? 1 : t0 ? clamp((now - t0 - p.slot * gap) / dur) : 0;
-if (a < 1) pending = true;
-var ea = 1 - Math.pow(1 - a, 4), lift = (1 - ea) * S.height * .08, grow = .9 + .1 * ea;
-p.el.style.opacity = a >= 1 ? '' : Math.min(1, a * 1.8).toFixed(3);
-var t = 0, lin = 0, cx1 = cx0, cy1 = cy0, w1 = w0;
-if (p.tile) {
-var T = p.tile.getBoundingClientRect();
-cx1 = T.left + T.width / 2; cy1 = T.top + T.height / 2;
-var im = p.tile.querySelector('img'), cs = im && getComputedStyle(im);
-if (cs && cs.objectFit === 'contain') { // as the card shows it: contain inside the image's padding
-var bw = T.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), bh = T.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-w1 = p.a > bw / bh ? bw : bh * p.a;
-} else w1 = p.a > T.width / T.height ? T.height * p.a : T.width; // object-fit: cover
-var end = Math.max(1, cy1 + y - vh * .55); // done when the card's middle is a bit above the screen middle
-lin = clamp((y / end - p.lag) / (1 - p.lag)); t = ease(lin);
-}
-var cx, cy, w, h, r;
-if (p.arc && p.tile) {
-var cyDoc = cy1 + y, aEnd = Math.max(vh * .3, Math.min(end * .5, cyDoc - vh * 1.05));
-var bs = Math.max(aEnd, cyDoc - vh), be = Math.max(bs + vh * .3, cyDoc - vh * .55); // card middle: screen bottom -> 55%
-var ta = clamp(y / aEnd), tb = y <= bs ? 0 : clamp((y - bs) / (be - bs));
-if (tb > 0) {
-var e = 1 - Math.pow(1 - tb, 3); // ease-out: arrives softly
-var bx = -w1 * .55, by = cy1 - T.height * .85;
-cx = bx + (cx1 - bx) * e; cy = by + (cy1 - by) * e; w = w1; r = -55 * (1 - e);
-t = tb;
-} else {
-var ea = ta * ta * ta; // ease-in: picks up speed as it leaves
-var ox = innerWidth + w0 * .4, oy = -w0 * .7;
-cx = cx0 + (ox - cx0) * ea; cy = cy0 + (oy - cy0) * ea; w = w0; r = p.r + 12 * ea;
-t = ta >= 1 ? .5 : ta * .5;
-}
-h = w / p.a;
-p.tile.classList.toggle('ds-await', tb < 1);
-p.el.hidden = tb >= 1 || (ta >= 1 && tb <= 0);
-if (p.el.hidden) return;
-} else {
-var landed = t >= 1;
-if (p.tile) p.tile.classList.toggle('ds-await', !landed);
-p.el.hidden = landed;
-if (landed) return;
-cx = cx0 + (cx1 - cx0) * t; cy = cy0 + (cy1 - cy0) * t; w = w0 + (w1 - w0) * t; h = w / p.a; r = p.r * (1 - t);
-}
-var home = t <= 0;
-p.el.style.width = w.toFixed(1) + 'px';
-p.el.style.setProperty('--t', t.toFixed(3));
-p.el.style.transform = 'translate3d(' + (cx - w / 2).toFixed(1) + 'px,' + (cy - h / 2 + lift).toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg)' + (grow < 1 ? ' scale(' + grow.toFixed(4) + ')' : '');
-if (home) p.el.style.setProperty('--t', '0');
-});
-if (t0 && !pending) introDone = true;
-if (t0 && pending) kick();
-}
-function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-frame();
-Promise.all(pieces.map(function (p) { return p.el.decode ? p.el.decode().catch(function () {}) : null; })).then(startIntro);
-setTimeout(startIntro, 1500);
-document.addEventListener('ds-tune', kick);
-window.addEventListener('scroll', kick, { passive: true });
-window.addEventListener('resize', kick);
-window.addEventListener('load', kick);
+  var host = document.querySelector('.section.hero-shop .cont-hero-text');
+  if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // keeps the flat set image
+  // Photos are matched to the cards by the file name after the asset id (the uuid): asset ids differ per site.
+  // id, centre x/y and width as share of the 1705 x 1645 frame, angle (deg), image aspect; back to front
+  var P = [
+    ['6a5fa36a53b86b1305e7d8ee_bfd68d6c-1f2b-4912-9b96-630c90200c89', .7944, .4657, .4164, -80.81, 1536 / 1024],
+    ['6a5fa36a3d1d44384e59729a_d7c1e2c0-f488-459a-818c-2e16288462f3', .4823, .5, .7355, -23.03, 1],
+    ['6a5fa36984f25c4ed3f221c6_1109a354-9370-44a4-b11e-f61f1e518be1', .6710, .5515, .6581, 0, 1122 / 1402],
+    ['6a5fa36a1635bdb3e9f7e65e_a8eae842-6d3f-4139-86c9-fa558a3c0651', .4088, .7551, .3144, 0, 1122 / 1402]
+  ];
+  var tiles = [].slice.call(document.querySelectorAll('.card-serv.shop .bg-card-studio'));
+  function tileFor(id) {
+    for (var i = 0; i < tiles.length; i++) { var im = tiles[i].querySelector('img'); if (im && (im.getAttribute('src') || '').indexOf(id.split('_')[1]) > -1) return tiles[i]; }
+    return null;
+  }
+  var set = document.createElement('div'); set.className = 'ds-set'; set.setAttribute('aria-hidden', 'true');
+  var fly = document.createElement('div'); fly.className = 'ds-fly'; fly.setAttribute('aria-hidden', 'true');
+  var pieces = P.map(function (p, i) {
+    var tile = tileFor(p[0]), src = tile && tile.querySelector('img');
+    if (!src) return null; // the card is gone: the piece stays out
+    var im = document.createElement('img'); im.className = 'ds-fly__p'; im.alt = ''; im.decoding = 'async';
+    im.src = src.getAttribute('src'); if (src.getAttribute('srcset')) im.srcset = src.getAttribute('srcset');
+    im.sizes = '(max-width: 767px) 90vw, 45vw';
+    fly.appendChild(im);
+    return { el: im, x: p[1], y: p[2], w: p[3], r: p[4], a: p[5], tile: tile, lag: [0, .04, .08, .12][i], arc: i === 0 };
+  }).filter(Boolean);
+  if (pieces.length < P.length) { fly.innerHTML = ''; return; } // keep the flat set image
+  host.appendChild(set); document.body.appendChild(fly); host.classList.add('ds-has-set');
+  function TN(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
+  // Entrance: the set opens larger than the Figma frame and the pieces come in one by one (tee, bag, cap, pen).
+  // From the first pixel of scroll each piece heads for its card and shrinks to the card's size on the way.
+  var ORDER = [3, 0, 1, 2]; // entrance slot per piece (P is back to front: pen, tee, bag, cap)
+  pieces.forEach(function (p, i) { p.slot = ORDER[i]; p.el.style.opacity = '0'; });
+  var t0 = 0, introDone = false, OX = .018, OY = -.018;
+  function startIntro() { if (!t0) { t0 = performance.now() + 150; kick(); } }
+  // ease-out: the pieces start moving with the first scroll and settle softly onto their cards
+  function ease(t) { return 1 - Math.pow(1 - t, 2.2); }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  var raf = 0;
+  function frame() {
+    raf = 0;
+    var S = set.getBoundingClientRect(), vh = innerHeight, y = window.scrollY;
+    // the set at rest is drawn larger than its frame (phones less, so it stays inside the screen)
+    var k = TN('shopZoom', innerWidth < 768 ? 1.2 : 1.43);
+    var scx = S.left + S.width / 2, scy = S.top + S.height / 2;
+    var now = performance.now(), dur = TN('shopInDur', .4) * 1000, gap = TN('shopInStagger', .23) * 1000, pending = false;
+    pieces.forEach(function (p) {
+      // OX/OY: the pieces' visible outline (alpha bounds, rotations included) sits a little left and low in the
+      // Figma frame; shifting by that centres what you actually see
+      var cx0 = scx + (p.x - .5 + OX) * S.width * k, cy0 = scy + (p.y - .5 + OY) * S.height * k, w0 = p.w * S.width * k;
+      // entrance: rise in and settle, one piece after another
+      var a = introDone ? 1 : t0 ? clamp((now - t0 - p.slot * gap) / dur) : 0;
+      if (a < 1) pending = true;
+      var ea = 1 - Math.pow(1 - a, 4), lift = (1 - ea) * S.height * .08, grow = .9 + .1 * ea;
+      p.el.style.opacity = a >= 1 ? '' : Math.min(1, a * 1.8).toFixed(3);
+      var t = 0, lin = 0, cx1 = cx0, cy1 = cy0, w1 = w0;
+      if (p.tile) {
+        var T = p.tile.getBoundingClientRect();
+        cx1 = T.left + T.width / 2; cy1 = T.top + T.height / 2;
+        var im = p.tile.querySelector('img'), cs = im && getComputedStyle(im);
+        if (cs && cs.objectFit === 'contain') { // as the card shows it: contain inside the image's padding
+          var bw = T.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), bh = T.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+          w1 = p.a > bw / bh ? bw : bh * p.a;
+        } else w1 = p.a > T.width / T.height ? T.height * p.a : T.width; // object-fit: cover
+        var end = Math.max(1, cy1 + y - vh * .55); // done when the card's middle is a bit above the screen middle
+        lin = clamp((y / end - p.lag) / (1 - p.lag)); t = ease(lin);
+      }
+      var cx, cy, w, h, r;
+      if (p.arc && p.tile) {
+        // The pen does not cross the screen: it leaves the set up and to the right, off screen, still upright;
+        // then, once its card is coming up, it slides in from beyond the left edge just above the card and
+        // lies down onto it, its top tipping over from left to right.
+        // On a phone the pen's card sits right under the hero, so the exit gets at least a third of a screen of
+        // scroll, and the slide-in only starts once the pen is gone (it used to skip the exit and never show in the set).
+        var cyDoc = cy1 + y, aEnd = Math.max(vh * .3, Math.min(end * .5, cyDoc - vh * 1.05));
+        var bs = Math.max(aEnd, cyDoc - vh), be = Math.max(bs + vh * .3, cyDoc - vh * .55); // card middle: screen bottom -> 55%
+        var ta = clamp(y / aEnd), tb = y <= bs ? 0 : clamp((y - bs) / (be - bs));
+        if (tb > 0) {
+          var e = 1 - Math.pow(1 - tb, 3); // ease-out: arrives softly
+          var bx = -w1 * .55, by = cy1 - T.height * .85;
+          cx = bx + (cx1 - bx) * e; cy = by + (cy1 - by) * e; w = w1; r = -55 * (1 - e);
+          t = tb;
+        } else {
+          var ea = ta * ta * ta; // ease-in: picks up speed as it leaves
+          var ox = innerWidth + w0 * .4, oy = -w0 * .7;
+          cx = cx0 + (ox - cx0) * ea; cy = cy0 + (oy - cy0) * ea; w = w0; r = p.r + 12 * ea;
+          t = ta >= 1 ? .5 : ta * .5;
+        }
+        h = w / p.a;
+        p.tile.classList.toggle('ds-await', tb < 1);
+        p.el.hidden = tb >= 1 || (ta >= 1 && tb <= 0);
+        if (p.el.hidden) return;
+      } else {
+        var landed = t >= 1;
+        if (p.tile) p.tile.classList.toggle('ds-await', !landed);
+        p.el.hidden = landed;
+        if (landed) return;
+        cx = cx0 + (cx1 - cx0) * t; cy = cy0 + (cy1 - cy0) * t; w = w0 + (w1 - w0) * t; h = w / p.a; r = p.r * (1 - t);
+      }
+      var home = t <= 0;
+      p.el.style.width = w.toFixed(1) + 'px';
+      p.el.style.setProperty('--t', t.toFixed(3));
+      p.el.style.transform = 'translate3d(' + (cx - w / 2).toFixed(1) + 'px,' + (cy - h / 2 + lift).toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg)' + (grow < 1 ? ' scale(' + grow.toFixed(4) + ')' : '');
+      if (home) p.el.style.setProperty('--t', '0');
+    });
+    if (t0 && !pending) introDone = true;
+    if (t0 && pending) kick();
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  frame();
+  // start once the photos are ready (or after a short wait), so they do not pop in half-loaded
+  Promise.all(pieces.map(function (p) { return p.el.decode ? p.el.decode().catch(function () {}) : null; })).then(startIntro);
+  setTimeout(startIntro, 1500);
+  document.addEventListener('ds-tune', kick);
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick);
+  window.addEventListener('load', kick);
 })();
+
+// Shop hero: image trail following the cursor (Osmo "Image Trail Following Cursor"), with the shop's other
+// products, the ones not in the central set. Desktop pointer only, active while the hero is on screen; the
+// photos are the "Find your style" card images, decorative (aria-hidden). GSAP animation as given.
 (function () {
-var host = document.querySelector('.section.hero-shop .cont-hero-text');
-if (!host || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
-var SET = ['bfd68d6c-1f2b-4912-9b96-630c90200c89', 'd7c1e2c0-f488-459a-818c-2e16288462f3', '1109a354-9370-44a4-b11e-f61f1e518be1', 'a8eae842-6d3f-4139-86c9-fa558a3c0651'];
-var srcs = [].slice.call(document.querySelectorAll('.card-serv.shop .bg-card-studio img')).filter(function (im) {
-var s = im.getAttribute('src') || ''; return s && !SET.some(function (u) { return s.indexOf(u) > -1; });
-});
-if (srcs.length < 2) return;
-(window.dsMotion || Promise.resolve(null)).then(function (gsap) {
-if (!gsap) return;
-var wrap = document.createElement('div'); wrap.className = 'ds-trail'; wrap.setAttribute('aria-hidden', 'true');
-var trailImages = srcs.map(function (src) {
-var it = document.createElement('div'); it.className = 'ds-trail__item';
-var im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.loading = 'lazy';
-im.src = src.getAttribute('src'); if (src.getAttribute('srcset')) { im.srcset = src.getAttribute('srcset'); im.sizes = '16em'; }
-it.appendChild(im); wrap.appendChild(it); return it;
-});
-host.appendChild(wrap);
-var state = { trailInterval: null, globalIndex: 0, last: { x: 0, y: 0 }, trailImageTimestamps: new Map(), isActive: false };
-var lastK = 1;
-function size() {
-var lo = T('trailMin', .45), hi = T('trailMax', 1.5), k;
-for (var i = 0; i < 6; i++) { k = lo + Math.random() * (hi - lo); if (Math.abs(k - lastK) > (hi - lo) * .25) break; }
-lastK = k; return k;
-}
-function activate(trailImage, x, y) {
-if (!trailImage) return;
-var k = size();
-trailImage.style.width = trailImage.style.height = (16 * k).toFixed(2) + 'em';
-var rect = trailImage.getBoundingClientRect();
-Object.assign(trailImage.style, { left: (x - rect.width / 2) + 'px', top: (y - rect.height / 2) + 'px', zIndex: state.globalIndex, display: 'block' });
-state.trailImageTimestamps.set(trailImage, Date.now());
-gsap.fromTo(trailImage, { autoAlpha: 0, scale: 0.8 }, { scale: 1, autoAlpha: 1, duration: 0.2, overwrite: true });
-state.last = { x: x, y: y };
-}
-function fadeOutTrailImage(trailImage) {
-if (!trailImage) return;
-gsap.to(trailImage, { opacity: 0, scale: 0.2, duration: 0.8, ease: 'expo.out', onComplete: function () { gsap.set(trailImage, { autoAlpha: 0 }); } });
-}
-function handleOnMove(e) {
-if (!state.isActive) return;
-var r = host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-if (Math.hypot(x - state.last.x, y - state.last.y) > innerWidth / T('trailDist', 15)) { // Move distance
-var n = trailImages.length, len = Math.min(T('trailLen', 8), n - 1); // Trail length
-var lead = trailImages[state.globalIndex % n];
-var tail = state.globalIndex >= len ? trailImages[(state.globalIndex - len) % n] : null;
-activate(lead, x, y);
-fadeOutTrailImage(tail);
-state.globalIndex++;
-}
-}
-function cleanupTrailImages() {
-var now = Date.now();
-state.trailImageTimestamps.forEach(function (t, img) {
-if (now - t > T('trailStop', 350)) { fadeOutTrailImage(img); state.trailImageTimestamps.delete(img); } // Stop duration (ms)
-});
-}
-function startTrail() {
-if (state.isActive || innerWidth < 992) return;
-state.isActive = true;
-host.addEventListener('mousemove', handleOnMove);
-state.trailInterval = setInterval(cleanupTrailImages, 100);
-}
-function stopTrail() {
-if (!state.isActive) return;
-state.isActive = false;
-host.removeEventListener('mousemove', handleOnMove);
-clearInterval(state.trailInterval); state.trailInterval = null;
-trailImages.forEach(fadeOutTrailImage);
-state.trailImageTimestamps.clear();
-}
-new IntersectionObserver(function (es) { es[0].isIntersecting ? startTrail() : stopTrail(); }).observe(host);
-addEventListener('resize', function () { if (innerWidth < 992) stopTrail(); else if (host.getBoundingClientRect().bottom > 0) startTrail(); });
-});
+  var host = document.querySelector('.section.hero-shop .cont-hero-text');
+  if (!host || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
+  var SET = ['bfd68d6c-1f2b-4912-9b96-630c90200c89', 'd7c1e2c0-f488-459a-818c-2e16288462f3', '1109a354-9370-44a4-b11e-f61f1e518be1', 'a8eae842-6d3f-4139-86c9-fa558a3c0651'];
+  var srcs = [].slice.call(document.querySelectorAll('.card-serv.shop .bg-card-studio img')).filter(function (im) {
+    var s = im.getAttribute('src') || ''; return s && !SET.some(function (u) { return s.indexOf(u) > -1; });
+  });
+  if (srcs.length < 2) return;
+  (window.dsMotion || Promise.resolve(null)).then(function (gsap) {
+    if (!gsap) return;
+    var wrap = document.createElement('div'); wrap.className = 'ds-trail'; wrap.setAttribute('aria-hidden', 'true');
+    var trailImages = srcs.map(function (src) {
+      var it = document.createElement('div'); it.className = 'ds-trail__item';
+      var im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.loading = 'lazy';
+      im.src = src.getAttribute('src'); if (src.getAttribute('srcset')) { im.srcset = src.getAttribute('srcset'); im.sizes = '16em'; }
+      it.appendChild(im); wrap.appendChild(it); return it;
+    });
+    host.appendChild(wrap);
+    var state = { trailInterval: null, globalIndex: 0, last: { x: 0, y: 0 }, trailImageTimestamps: new Map(), isActive: false };
+
+    // like the frames of the central set, no two photos the same size: each appearance gets its own scale,
+    // never too close to the one before (16em is the base size in shop.css)
+    var lastK = 1;
+    function size() {
+      var lo = T('trailMin', .45), hi = T('trailMax', 1.5), k;
+      for (var i = 0; i < 6; i++) { k = lo + Math.random() * (hi - lo); if (Math.abs(k - lastK) > (hi - lo) * .25) break; }
+      lastK = k; return k;
+    }
+    function activate(trailImage, x, y) {
+      if (!trailImage) return;
+      var k = size();
+      trailImage.style.width = trailImage.style.height = (16 * k).toFixed(2) + 'em';
+      var rect = trailImage.getBoundingClientRect();
+      Object.assign(trailImage.style, { left: (x - rect.width / 2) + 'px', top: (y - rect.height / 2) + 'px', zIndex: state.globalIndex, display: 'block' });
+      state.trailImageTimestamps.set(trailImage, Date.now());
+      gsap.fromTo(trailImage, { autoAlpha: 0, scale: 0.8 }, { scale: 1, autoAlpha: 1, duration: 0.2, overwrite: true });
+      state.last = { x: x, y: y };
+    }
+    function fadeOutTrailImage(trailImage) {
+      if (!trailImage) return;
+      gsap.to(trailImage, { opacity: 0, scale: 0.2, duration: 0.8, ease: 'expo.out', onComplete: function () { gsap.set(trailImage, { autoAlpha: 0 }); } });
+    }
+    function handleOnMove(e) {
+      if (!state.isActive) return;
+      var r = host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (Math.hypot(x - state.last.x, y - state.last.y) > innerWidth / T('trailDist', 15)) { // Move distance
+        var n = trailImages.length, len = Math.min(T('trailLen', 8), n - 1); // Trail length
+        var lead = trailImages[state.globalIndex % n];
+        var tail = state.globalIndex >= len ? trailImages[(state.globalIndex - len) % n] : null;
+        activate(lead, x, y);
+        fadeOutTrailImage(tail);
+        state.globalIndex++;
+      }
+    }
+    function cleanupTrailImages() {
+      var now = Date.now();
+      state.trailImageTimestamps.forEach(function (t, img) {
+        if (now - t > T('trailStop', 350)) { fadeOutTrailImage(img); state.trailImageTimestamps.delete(img); } // Stop duration (ms)
+      });
+    }
+    function startTrail() {
+      if (state.isActive || innerWidth < 992) return;
+      state.isActive = true;
+      host.addEventListener('mousemove', handleOnMove);
+      state.trailInterval = setInterval(cleanupTrailImages, 100);
+    }
+    function stopTrail() {
+      if (!state.isActive) return;
+      state.isActive = false;
+      host.removeEventListener('mousemove', handleOnMove);
+      clearInterval(state.trailInterval); state.trailInterval = null;
+      trailImages.forEach(fadeOutTrailImage);
+      state.trailImageTimestamps.clear();
+    }
+    // like the ScrollTrigger "top bottom" to "bottom top": listen only while the hero is on screen
+    new IntersectionObserver(function (es) { es[0].isIntersecting ? startTrail() : stopTrail(); }).observe(host);
+    addEventListener('resize', function () { if (innerWidth < 992) stopTrail(); else if (host.getBoundingClientRect().bottom > 0) startTrail(); });
+  });
 })();
+
+// Tattoo-Stile hero: the style photos from the grid below sit on a slowly turning globe on the right
+// (Osmo Globe Gallery, adapted: built from the cards' own images, no new markup in Webflow). Scrolling speeds it
+// up and it eases back to idle. Decorative (aria-hidden). Paused off screen; still with reduced motion.
 (function () {
-var host = document.querySelector('.section.hero-styles');
-if (!host) return;
-var src = [].slice.call(document.querySelectorAll('.grid-studio .card-serv img')).filter(function (im) {
-return !/\.svg(\?|$)/i.test(im.getAttribute('src') || '');
-});
-if (src.length < 6) return;
-function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
-if (T('stileFx', 2) !== 1) return; // variant 1; the flip wall below is the default
-var root = document.createElement('div'); root.className = 'ds-globe'; root.setAttribute('aria-hidden', 'true');
-var list = document.createElement('div'); list.className = 'ds-globe__list'; root.appendChild(list);
-var items = src.map(function (im, i) {
-var it = document.createElement('div'); it.className = 'ds-globe__item';
-var f = document.createElement('img'); f.alt = ''; f.decoding = 'async'; f.draggable = false; f.loading = i < 8 ? 'eager' : 'lazy';
-f.src = im.getAttribute('src'); if (im.getAttribute('srcset')) { f.srcset = im.getAttribute('srcset'); f.sizes = '12vw'; }
-it.appendChild(f); list.appendChild(it); return it;
-});
-host.insertBefore(root, host.firstChild);
-var rows = 7, columns = 18;
-var latitude = 58, staggerRows = true, taper = true;
-var direction = 'left';
-var scrollBoost = 0.05, maxBoost = 80, boostIn = 4, boostOut = 1.2;
-var edgeOpacity = 0.2, fadeZone = 0.35;
-var toRadians = Math.PI / 180;
-var band = latitude * toRadians;
-var rowStep = (2 * band) / rows;
-var columnStep = (2 * Math.PI) / columns;
-var rowLatitudes = Array.from({ length: rows }, function (_, row) { return band - rowStep * (row + 0.5); });
-var spinDirection = direction === 'right' ? 1 : -1;
-var cards = [], radius = 0, halfHeight = 0, spin = 0, boost = 0, scrollDistance = 0, lastScroll = window.scrollY;
-var inView = true, motionAllowed = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-var tilt, tiltAngle, sinTilt, cosTilt, cameraDistance, idleSpeed, backOpacity;
-function readTune() {
-tilt = T('globeTilt', 0); cameraDistance = T('globeCam', 4); idleSpeed = T('globeSpeed', 8); backOpacity = T('globeBack', 0.1);
-tiltAngle = tilt * toRadians; sinTilt = Math.sin(-tiltAngle); cosTilt = Math.cos(-tiltAngle);
-}
-readTune();
-function distribute() {
-var seed = 2024;
-var random = function () {
-seed = (seed + 0x6d2b79f5) | 0;
-var value = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value;
-return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-};
-var shuffled = function () {
-var deck = items.map(function (_, i) { return i; });
-for (var index = deck.length - 1; index > 0; index--) {
-var swap = Math.floor(random() * (index + 1)); var t = deck[index]; deck[index] = deck[swap]; deck[swap] = t;
-}
-return deck;
-};
-var order = [], deck = [];
-for (var slot = 0; slot < rows * columns; slot++) {
-var row = Math.floor(slot / columns), column = slot % columns, neighbours = new Set();
-if (column > 0) neighbours.add(order[slot - 1]);
-if (column === columns - 1) neighbours.add(order[slot - column]);
-if (row > 0) [-1, 0, 1].forEach(function (shift) { neighbours.add(order[(row - 1) * columns + ((column + shift + columns) % columns)]); });
-var pick = deck.findIndex(function (i) { return !neighbours.has(i); });
-if (pick < 0) { deck.push.apply(deck, shuffled()); pick = deck.findIndex(function (i) { return !neighbours.has(i); }); }
-order.push(deck.splice(Math.max(pick, 0), 1)[0]);
-}
-return order;
-}
-function facing(normalZ) {
-return (cameraDistance * normalZ - 1) / Math.sqrt(1 + cameraDistance * cameraDistance - 2 * cameraDistance * normalZ);
-}
-function ease(value) {
-var p = Math.min(Math.max(value / Math.max(fadeZone, 0.001), 0), 1);
-return p * p * (3 - 2 * p);
-}
-function peaks() {
-cards.forEach(function (c) {
-c.frontPeak = Math.max(facing(Math.cos(c.lat - tiltAngle)), 0.001);
-c.backPeak = Math.max(-facing(-Math.cos(c.lat + tiltAngle)), 0.001);
-});
-}
-function build() {
-var placed = new Set();
-cards = distribute().map(function (index, slot) {
-var item = items[index], element = item;
-if (placed.has(item)) { element = item.cloneNode(true); list.appendChild(element); }
-placed.add(item);
-var row = Math.floor(slot / columns), column = slot % columns, lat = rowLatitudes[row];
-return { element: element, row: row, lat: lat,
-longitude: columnStep * (column + (staggerRows && row % 2 ? 0.5 : 0)),
-sinLatitude: Math.sin(lat), cosLatitude: Math.cos(lat) };
-});
-items.forEach(function (item) { if (!placed.has(item)) item.style.display = 'none'; });
-peaks();
-}
-function layout() {
-var ls = getComputedStyle(list);
-var columnGap = parseFloat(ls.columnGap) || 0, rowGap = parseFloat(ls.rowGap) || 0;
-radius = list.offsetWidth / 2;
-halfHeight = Math.max(radius * Math.tan(rowStep / 2) - rowGap / 2, 0);
-var rowHalfWidths = rowLatitudes.map(function (rl) {
-var wl = taper ? rl : rowLatitudes[0];
-return Math.max(radius * Math.cos(wl) * Math.tan(columnStep / 2) - columnGap / 2, 0);
-});
-list.style.perspective = (radius * cameraDistance) + 'px';
-cards.forEach(function (card) {
-card.halfWidth = rowHalfWidths[card.row];
-card.element.style.width = (card.halfWidth * 2) + 'px';
-card.element.style.height = (halfHeight * 2) + 'px';
-});
-}
-function render() {
-cards.forEach(function (card) {
-var element = card.element, sinLatitude = card.sinLatitude, cosLatitude = card.cosLatitude;
-var theta = card.longitude + spin, sinTheta = Math.sin(theta), cosTheta = Math.cos(theta);
-var normalX = sinTheta * cosLatitude;
-var normalY = -cosTilt * sinLatitude - sinTilt * cosTheta * cosLatitude;
-var normalZ = cosTilt * cosTheta * cosLatitude - sinTilt * sinLatitude;
-var cf = facing(normalZ);
-var opacity = cf < 0
-? edgeOpacity + (backOpacity - edgeOpacity) * ease(-cf / card.backPeak)
-: edgeOpacity + (1 - edgeOpacity) * ease(cf / card.frontPeak);
-var visibility = opacity > 0 ? 'visible' : 'hidden';
-var zIndex = Math.round((normalZ + 1) * 1000);
-if (card.visibility !== visibility) { element.style.visibility = visibility; card.visibility = visibility; }
-if (opacity <= 0) return;
-if (card.zIndex !== zIndex) { element.style.zIndex = zIndex; card.zIndex = zIndex; }
-element.style.opacity = opacity;
-element.style.transform = 'matrix3d(' + cosTheta + ',' + (sinTilt * sinTheta) + ',' + (-cosTilt * sinTheta) + ',0,' +
-(sinTheta * sinLatitude) + ',' + (cosTilt * cosLatitude - sinTilt * cosTheta * sinLatitude) + ',' + (sinTilt * cosLatitude + cosTilt * cosTheta * sinLatitude) + ',0,' +
-normalX + ',' + normalY + ',' + normalZ + ',0,' +
-(radius * normalX - card.halfWidth) + ',' + (radius * normalY - halfHeight) + ',' + (radius * normalZ) + ',1)';
-});
-}
-build();
-layout(); render();
-root.setAttribute('data-status', 'active');
-requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
-window.addEventListener('scroll', function () {
-var y = window.scrollY; scrollDistance += Math.abs(y - lastScroll); lastScroll = y;
-}, { passive: true });
-function fit() {
-if (innerWidth < 992) { root.style.removeProperty('--globe'); return; }
-var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-root.style.setProperty('--globe', Math.max(Math.min(innerWidth * .46, host.clientHeight - 7 * rem, 50 * rem), 280) + 'px');
-}
-fit();
-if ('ResizeObserver' in window) {
-new ResizeObserver(function () { layout(); render(); }).observe(list);
-new ResizeObserver(fit).observe(host);
-}
-if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }).observe(root);
-matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function (e) { motionAllowed = !e.matches; });
-document.addEventListener('ds-tune', function () { readTune(); peaks(); layout(); render(); });
-var last = 0;
-function tick(now) {
-requestAnimationFrame(tick);
-var seconds = last ? Math.min(now - last, 100) / 1000 : 0; last = now;
-var scrollSpeed = seconds ? scrollDistance / seconds : 0; scrollDistance = 0;
-if (!motionAllowed || !inView || !seconds) return;
-var target = Math.min(scrollSpeed * scrollBoost, maxBoost);
-var rate = target > boost ? boostIn : boostOut;
-boost += (target - boost) * (1 - Math.exp(-rate * seconds));
-spin += spinDirection * (idleSpeed + boost) * seconds * toRadians;
-render();
-}
-requestAnimationFrame(tick);
+  var host = document.querySelector('.section.hero-styles');
+  if (!host) return;
+  var src = [].slice.call(document.querySelectorAll('.grid-studio .card-serv img')).filter(function (im) {
+    return !/\.svg(\?|$)/i.test(im.getAttribute('src') || '');
+  });
+  if (src.length < 6) return;
+  function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
+  if (T('stileFx', 2) !== 1) return; // variant 1; the flip wall below is the default
+
+  var root = document.createElement('div'); root.className = 'ds-globe'; root.setAttribute('aria-hidden', 'true');
+  var list = document.createElement('div'); list.className = 'ds-globe__list'; root.appendChild(list);
+  var items = src.map(function (im, i) {
+    var it = document.createElement('div'); it.className = 'ds-globe__item';
+    var f = document.createElement('img'); f.alt = ''; f.decoding = 'async'; f.draggable = false; f.loading = i < 8 ? 'eager' : 'lazy';
+    f.src = im.getAttribute('src'); if (im.getAttribute('srcset')) { f.srcset = im.getAttribute('srcset'); f.sizes = '12vw'; }
+    it.appendChild(f); list.appendChild(it); return it;
+  });
+  host.insertBefore(root, host.firstChild);
+
+  var rows = 7, columns = 18;
+  var latitude = 58, staggerRows = true, taper = true;
+  var direction = 'left';
+  var scrollBoost = 0.05, maxBoost = 80, boostIn = 4, boostOut = 1.2;
+  var edgeOpacity = 0.2, fadeZone = 0.35;
+  var toRadians = Math.PI / 180;
+  var band = latitude * toRadians;
+  var rowStep = (2 * band) / rows;
+  var columnStep = (2 * Math.PI) / columns;
+  var rowLatitudes = Array.from({ length: rows }, function (_, row) { return band - rowStep * (row + 0.5); });
+  var spinDirection = direction === 'right' ? 1 : -1;
+  var cards = [], radius = 0, halfHeight = 0, spin = 0, boost = 0, scrollDistance = 0, lastScroll = window.scrollY;
+  var inView = true, motionAllowed = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tilt, tiltAngle, sinTilt, cosTilt, cameraDistance, idleSpeed, backOpacity;
+  function readTune() {
+    tilt = T('globeTilt', 0); cameraDistance = T('globeCam', 4); idleSpeed = T('globeSpeed', 8); backOpacity = T('globeBack', 0.1);
+    tiltAngle = tilt * toRadians; sinTilt = Math.sin(-tiltAngle); cosTilt = Math.cos(-tiltAngle);
+  }
+  readTune();
+
+  function distribute() {
+    var seed = 2024;
+    var random = function () {
+      seed = (seed + 0x6d2b79f5) | 0;
+      var value = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value;
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    };
+    var shuffled = function () {
+      var deck = items.map(function (_, i) { return i; });
+      for (var index = deck.length - 1; index > 0; index--) {
+        var swap = Math.floor(random() * (index + 1)); var t = deck[index]; deck[index] = deck[swap]; deck[swap] = t;
+      }
+      return deck;
+    };
+    var order = [], deck = [];
+    for (var slot = 0; slot < rows * columns; slot++) {
+      var row = Math.floor(slot / columns), column = slot % columns, neighbours = new Set();
+      if (column > 0) neighbours.add(order[slot - 1]);
+      if (column === columns - 1) neighbours.add(order[slot - column]);
+      if (row > 0) [-1, 0, 1].forEach(function (shift) { neighbours.add(order[(row - 1) * columns + ((column + shift + columns) % columns)]); });
+      var pick = deck.findIndex(function (i) { return !neighbours.has(i); });
+      if (pick < 0) { deck.push.apply(deck, shuffled()); pick = deck.findIndex(function (i) { return !neighbours.has(i); }); }
+      order.push(deck.splice(Math.max(pick, 0), 1)[0]);
+    }
+    return order;
+  }
+  function facing(normalZ) {
+    return (cameraDistance * normalZ - 1) / Math.sqrt(1 + cameraDistance * cameraDistance - 2 * cameraDistance * normalZ);
+  }
+  function ease(value) {
+    var p = Math.min(Math.max(value / Math.max(fadeZone, 0.001), 0), 1);
+    return p * p * (3 - 2 * p);
+  }
+  function peaks() {
+    cards.forEach(function (c) {
+      c.frontPeak = Math.max(facing(Math.cos(c.lat - tiltAngle)), 0.001);
+      c.backPeak = Math.max(-facing(-Math.cos(c.lat + tiltAngle)), 0.001);
+    });
+  }
+  function build() {
+    var placed = new Set();
+    cards = distribute().map(function (index, slot) {
+      var item = items[index], element = item;
+      if (placed.has(item)) { element = item.cloneNode(true); list.appendChild(element); }
+      placed.add(item);
+      var row = Math.floor(slot / columns), column = slot % columns, lat = rowLatitudes[row];
+      return { element: element, row: row, lat: lat,
+        longitude: columnStep * (column + (staggerRows && row % 2 ? 0.5 : 0)),
+        sinLatitude: Math.sin(lat), cosLatitude: Math.cos(lat) };
+    });
+    items.forEach(function (item) { if (!placed.has(item)) item.style.display = 'none'; });
+    peaks();
+  }
+  function layout() {
+    var ls = getComputedStyle(list);
+    var columnGap = parseFloat(ls.columnGap) || 0, rowGap = parseFloat(ls.rowGap) || 0;
+    radius = list.offsetWidth / 2;
+    halfHeight = Math.max(radius * Math.tan(rowStep / 2) - rowGap / 2, 0);
+    var rowHalfWidths = rowLatitudes.map(function (rl) {
+      var wl = taper ? rl : rowLatitudes[0];
+      return Math.max(radius * Math.cos(wl) * Math.tan(columnStep / 2) - columnGap / 2, 0);
+    });
+    list.style.perspective = (radius * cameraDistance) + 'px';
+    cards.forEach(function (card) {
+      card.halfWidth = rowHalfWidths[card.row];
+      card.element.style.width = (card.halfWidth * 2) + 'px';
+      card.element.style.height = (halfHeight * 2) + 'px';
+    });
+  }
+  function render() {
+    cards.forEach(function (card) {
+      var element = card.element, sinLatitude = card.sinLatitude, cosLatitude = card.cosLatitude;
+      var theta = card.longitude + spin, sinTheta = Math.sin(theta), cosTheta = Math.cos(theta);
+      var normalX = sinTheta * cosLatitude;
+      var normalY = -cosTilt * sinLatitude - sinTilt * cosTheta * cosLatitude;
+      var normalZ = cosTilt * cosTheta * cosLatitude - sinTilt * sinLatitude;
+      var cf = facing(normalZ);
+      var opacity = cf < 0
+        ? edgeOpacity + (backOpacity - edgeOpacity) * ease(-cf / card.backPeak)
+        : edgeOpacity + (1 - edgeOpacity) * ease(cf / card.frontPeak);
+      var visibility = opacity > 0 ? 'visible' : 'hidden';
+      var zIndex = Math.round((normalZ + 1) * 1000);
+      if (card.visibility !== visibility) { element.style.visibility = visibility; card.visibility = visibility; }
+      if (opacity <= 0) return;
+      if (card.zIndex !== zIndex) { element.style.zIndex = zIndex; card.zIndex = zIndex; }
+      element.style.opacity = opacity;
+      element.style.transform = 'matrix3d(' + cosTheta + ',' + (sinTilt * sinTheta) + ',' + (-cosTilt * sinTheta) + ',0,' +
+        (sinTheta * sinLatitude) + ',' + (cosTilt * cosLatitude - sinTilt * cosTheta * sinLatitude) + ',' + (sinTilt * cosLatitude + cosTilt * cosTheta * sinLatitude) + ',0,' +
+        normalX + ',' + normalY + ',' + normalZ + ',0,' +
+        (radius * normalX - card.halfWidth) + ',' + (radius * normalY - halfHeight) + ',' + (radius * normalZ) + ',1)';
+    });
+  }
+
+  build();
+  layout(); render();
+  root.setAttribute('data-status', 'active');
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
+
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY; scrollDistance += Math.abs(y - lastScroll); lastScroll = y;
+  }, { passive: true });
+  // Desktop: the globe fits the hero's own height (below the nav), so it never spills out of the section
+  function fit() {
+    if (innerWidth < 992) { root.style.removeProperty('--globe'); return; }
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    root.style.setProperty('--globe', Math.max(Math.min(innerWidth * .46, host.clientHeight - 7 * rem, 50 * rem), 280) + 'px');
+  }
+  fit();
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(function () { layout(); render(); }).observe(list);
+    new ResizeObserver(fit).observe(host);
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }).observe(root);
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function (e) { motionAllowed = !e.matches; });
+  document.addEventListener('ds-tune', function () { readTune(); peaks(); layout(); render(); });
+
+  var last = 0;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    var seconds = last ? Math.min(now - last, 100) / 1000 : 0; last = now;
+    var scrollSpeed = seconds ? scrollDistance / seconds : 0; scrollDistance = 0;
+    if (!motionAllowed || !inView || !seconds) return;
+    var target = Math.min(scrollSpeed * scrollBoost, maxBoost);
+    var rate = target > boost ? boostIn : boostOut;
+    boost += (target - boost) * (1 - Math.exp(-rate * seconds));
+    spin += spinDirection * (idleSpeed + boost) * seconds * toRadians;
+    render();
+  }
+  requestAnimationFrame(tick);
 })();
+
+// Tattoo-Stile hero, variant 2 (default): a 3×3 wall of the style photos. Each tile turns over on its vertical
+// axis at its own moment and comes back with another photo from the grid below. Decorative (aria-hidden).
+// Paused off screen; with reduced motion the wall stays still. Panel: stileFx 1 = globe, 2 = this wall.
 (function () {
-return; // (2026-11-19) replaced by the style index below (user chose variant A)
-function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
-if (T('stileFx', 2) !== 2) return;
-var host = document.querySelector('.section.hero-styles');
-if (!host) return;
-var src = [].slice.call(document.querySelectorAll('.grid-studio .card-serv img')).filter(function (im) {
-return !/\.svg(\?|$)/i.test(im.getAttribute('src') || '');
-}).map(function (im) { return { src: im.getAttribute('src'), srcset: im.getAttribute('srcset') }; });
-if (src.length < 10) return;
-var N = innerWidth >= 992 ? 12 : 9, next = 0; // desktop: 3 × 4 fills the hero's height, phones: 3 × 3
-function take() { var s = src[next % src.length]; next++; return s; }
-function face(cls) {
-var f = document.createElement('div'); f.className = 'ds-flip__face ' + cls;
-var im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.draggable = false;
-f.appendChild(im); return f;
-}
-function put(f, s) { var im = f.firstChild; if (s.srcset) { im.srcset = s.srcset; im.sizes = '16vw'; } im.src = s.src; }
-var root = document.createElement('div'); root.className = 'ds-flip' + (N === 12 ? ' is-4' : ''); root.setAttribute('aria-hidden', 'true');
-var tiles = [];
-for (var i = 0; i < N; i++) {
-var cell = document.createElement('div'); cell.className = 'ds-flip__cell';
-var card = document.createElement('div'); card.className = 'ds-flip__card';
-var a = face('is-front'), b = face('is-back');
-put(a, take()); put(b, take()); // both sides carry a photo from the start (a turn never shows an empty back)
-card.appendChild(a); card.appendChild(b); cell.appendChild(card); root.appendChild(cell);
-tiles.push({ card: card, faces: [a, b], up: 0, turn: 0, at: 0 });
-}
-host.insertBefore(root, host.firstChild);
-function fit() {
-if (innerWidth < 992) { root.style.removeProperty('--flip'); return; }
-var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-var hgt = Math.min(780, host.clientHeight - 6.5 * rem, innerWidth * .42 / .75);
-root.style.setProperty('--flip', Math.max(hgt * .75, 260) + 'px');
-}
-fit();
-if ('ResizeObserver' in window) new ResizeObserver(fit).observe(host);
-tiles.forEach(function (t, i) { t.card.parentNode.style.setProperty('--d', (((i % 3) + Math.floor(i / 3)) * .12) + 's'); });
-var covered = document.documentElement.classList.contains('ds-pre') || document.documentElement.classList.contains('ds-shutter-in');
-var started = false;
-function enter() {
-if (started) return; started = true;
-requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
-requestAnimationFrame(tick);
-}
-if (covered) { document.addEventListener('ds-page-in', enter, { once: true }); setTimeout(enter, 8000); } else enter();
-var reduce = matchMedia('(prefers-reduced-motion: reduce)');
-var inView = true, now = 0;
-if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }).observe(root);
-function gap() { return (T('flipPause', 2.4) * (0.5 + Math.random())) * 1000; }
-tiles.forEach(function (t, i) { t.at = 1800 + ((i % 3) + Math.floor(i / 3)) * 240; }); // right as each tile has settled from the entrance
-tiles.forEach(function (t) { t.ang = 0; t.vel = 0; t.target = 0; t.free = false; t.k = 14; t.vis = 0; t.card.style.transition = 'none'; });
-function flip(t) { t.target = Math.round(t.ang / 180) * 180 + 180; t.free = false; t.k = 14 * 1.3 / T('flipDur', 1.3); }
-function step(t, dt) {
-if (t.free) {
-t.vel *= Math.exp(-2.2 * dt); t.ang += t.vel * dt;
-if (Math.abs(t.vel) < 260) { // slowed down: land on the next face in the direction it turns
-t.target = (t.vel >= 0 ? Math.ceil(t.ang / 180 + .15) : Math.floor(t.ang / 180 - .15)) * 180; t.free = false; t.k = 40;
-}
-} else {
-var k = t.k, c = 2 * Math.sqrt(k) * .92;
-t.vel += (k * (t.target - t.ang) - c * t.vel) * dt; t.ang += t.vel * dt;
-if (Math.abs(t.target - t.ang) < .05 && Math.abs(t.vel) < .5) { t.ang = t.target; t.vel = 0; }
-}
-var vis = Math.floor((((t.ang + 90) % 360) + 360) % 360 / 180); // 0 front, 1 back
-if (vis !== t.vis) { t.vis = vis; put(t.faces[1 - vis], take()); } // the side now facing away gets the next photo
-t.card.style.transform = 'rotateY(' + t.ang.toFixed(2) + 'deg)';
-}
-var px = 0, pt = 0, over = -1;
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', function (e) {
-var ts = e.timeStamp, dx = e.clientX - px, dtm = ts - pt; px = e.clientX; pt = ts;
-if (!started || !inView || reduce.matches || !dtm || dtm > 120) { over = -1; return; }
-var hit = -1;
-for (var i = 0; i < tiles.length; i++) {
-var r = tiles[i].card.getBoundingClientRect();
-if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { hit = i; break; }
-}
-var vx = dx / dtm; // px per ms
-if (hit < 0 || Math.abs(vx) < .08) { over = hit; return; }
-var t = tiles[hit], imp = vx * T('flipSpin', 90); // deg/s per px/ms
-imp = Math.max(-3200, Math.min(3200, imp));
-if (hit !== over || Math.sign(imp) !== Math.sign(t.vel) || Math.abs(imp) > Math.abs(t.vel)) {
-t.vel = Math.sign(imp) === Math.sign(t.vel) ? Math.max(Math.abs(t.vel), Math.abs(imp)) * Math.sign(imp) : t.vel * .3 + imp;
-if (Math.abs(t.vel) < 300) t.vel = 300 * Math.sign(imp); // even a slow pass turns it over once
-t.free = true;
-}
-t.at = now + 1500 + gap(); // the wall's own rhythm leaves a touched card alone for a while
-over = hit;
-}, { passive: true });
-var last = 0;
-function tick(ts) {
-requestAnimationFrame(tick);
-var dt = last ? Math.min(ts - last, 100) : 0; last = ts;
-if (!inView || reduce.matches || document.hidden) return;
-now += dt;
-tiles.forEach(function (t) {
-if (now >= t.at && !t.free && Math.abs(t.target - t.ang) < 1) { flip(t); t.at = now + T('flipDur', 1.3) * 1000 + gap(); }
-step(t, dt / 1000);
-});
-}
+  return; // (2026-11-19) replaced by the style index below (user chose variant A)
+  function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
+  if (T('stileFx', 2) !== 2) return;
+  var host = document.querySelector('.section.hero-styles');
+  if (!host) return;
+  var src = [].slice.call(document.querySelectorAll('.grid-studio .card-serv img')).filter(function (im) {
+    return !/\.svg(\?|$)/i.test(im.getAttribute('src') || '');
+  }).map(function (im) { return { src: im.getAttribute('src'), srcset: im.getAttribute('srcset') }; });
+  if (src.length < 10) return;
+  var N = innerWidth >= 992 ? 12 : 9, next = 0; // desktop: 3 × 4 fills the hero's height, phones: 3 × 3
+  function take() { var s = src[next % src.length]; next++; return s; }
+  function face(cls) {
+    var f = document.createElement('div'); f.className = 'ds-flip__face ' + cls;
+    var im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.draggable = false;
+    f.appendChild(im); return f;
+  }
+  function put(f, s) { var im = f.firstChild; if (s.srcset) { im.srcset = s.srcset; im.sizes = '16vw'; } im.src = s.src; }
+
+  var root = document.createElement('div'); root.className = 'ds-flip' + (N === 12 ? ' is-4' : ''); root.setAttribute('aria-hidden', 'true');
+  var tiles = [];
+  for (var i = 0; i < N; i++) {
+    var cell = document.createElement('div'); cell.className = 'ds-flip__cell';
+    var card = document.createElement('div'); card.className = 'ds-flip__card';
+    var a = face('is-front'), b = face('is-back');
+    put(a, take()); put(b, take()); // both sides carry a photo from the start (a turn never shows an empty back)
+    card.appendChild(a); card.appendChild(b); cell.appendChild(card); root.appendChild(cell);
+    tiles.push({ card: card, faces: [a, b], up: 0, turn: 0, at: 0 });
+  }
+  host.insertBefore(root, host.firstChild);
+
+  // Desktop: the wall fits the hero's own height (below the nav)
+  function fit() {
+    if (innerWidth < 992) { root.style.removeProperty('--flip'); return; }
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    // the wall is ~780px tall on desktop (3:4, so 585px wide), less on short screens
+    var hgt = Math.min(780, host.clientHeight - 6.5 * rem, innerWidth * .42 / .75);
+    root.style.setProperty('--flip', Math.max(hgt * .75, 260) + 'px');
+  }
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(host);
+  // entrance: once the page shows (after the preloader / shutter), the tiles rise and turn in, in a diagonal wave
+  tiles.forEach(function (t, i) { t.card.parentNode.style.setProperty('--d', (((i % 3) + Math.floor(i / 3)) * .12) + 's'); });
+  var covered = document.documentElement.classList.contains('ds-pre') || document.documentElement.classList.contains('ds-shutter-in');
+  var started = false;
+  function enter() {
+    if (started) return; started = true;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
+    requestAnimationFrame(tick);
+  }
+  if (covered) { document.addEventListener('ds-page-in', enter, { once: true }); setTimeout(enter, 8000); } else enter();
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var inView = true, now = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }).observe(root);
+  function gap() { return (T('flipPause', 2.4) * (0.5 + Math.random())) * 1000; }
+  // first turns roll across the wall in a diagonal wave, after that each tile keeps its own rhythm
+  tiles.forEach(function (t, i) { t.at = 1800 + ((i % 3) + Math.floor(i / 3)) * 240; }); // right as each tile has settled from the entrance
+  // Each card turns by a small spring/inertia model (no CSS transition), so the cursor can throw it:
+  // the faster the cursor crosses a card, the more turns it spins before it settles on a face.
+  // Every time a face turns away it takes the next photo, so a fast spin shuffles through the styles.
+  tiles.forEach(function (t) { t.ang = 0; t.vel = 0; t.target = 0; t.free = false; t.k = 14; t.vis = 0; t.card.style.transition = 'none'; });
+  function flip(t) { t.target = Math.round(t.ang / 180) * 180 + 180; t.free = false; t.k = 14 * 1.3 / T('flipDur', 1.3); }
+  function step(t, dt) {
+    if (t.free) {
+      t.vel *= Math.exp(-2.2 * dt); t.ang += t.vel * dt;
+      if (Math.abs(t.vel) < 260) { // slowed down: land on the next face in the direction it turns
+        t.target = (t.vel >= 0 ? Math.ceil(t.ang / 180 + .15) : Math.floor(t.ang / 180 - .15)) * 180; t.free = false; t.k = 40;
+      }
+    } else {
+      var k = t.k, c = 2 * Math.sqrt(k) * .92;
+      t.vel += (k * (t.target - t.ang) - c * t.vel) * dt; t.ang += t.vel * dt;
+      if (Math.abs(t.target - t.ang) < .05 && Math.abs(t.vel) < .5) { t.ang = t.target; t.vel = 0; }
+    }
+    var vis = Math.floor((((t.ang + 90) % 360) + 360) % 360 / 180); // 0 front, 1 back
+    if (vis !== t.vis) { t.vis = vis; put(t.faces[1 - vis], take()); } // the side now facing away gets the next photo
+    t.card.style.transform = 'rotateY(' + t.ang.toFixed(2) + 'deg)';
+  }
+  // cursor: a crossing hands its sideways speed to the card under it (fine pointers only)
+  var px = 0, pt = 0, over = -1;
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', function (e) {
+    var ts = e.timeStamp, dx = e.clientX - px, dtm = ts - pt; px = e.clientX; pt = ts;
+    if (!started || !inView || reduce.matches || !dtm || dtm > 120) { over = -1; return; }
+    var hit = -1;
+    for (var i = 0; i < tiles.length; i++) {
+      var r = tiles[i].card.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { hit = i; break; }
+    }
+    var vx = dx / dtm; // px per ms
+    if (hit < 0 || Math.abs(vx) < .08) { over = hit; return; }
+    var t = tiles[hit], imp = vx * T('flipSpin', 90); // deg/s per px/ms
+    imp = Math.max(-3200, Math.min(3200, imp));
+    if (hit !== over || Math.sign(imp) !== Math.sign(t.vel) || Math.abs(imp) > Math.abs(t.vel)) {
+      t.vel = Math.sign(imp) === Math.sign(t.vel) ? Math.max(Math.abs(t.vel), Math.abs(imp)) * Math.sign(imp) : t.vel * .3 + imp;
+      if (Math.abs(t.vel) < 300) t.vel = 300 * Math.sign(imp); // even a slow pass turns it over once
+      t.free = true;
+    }
+    t.at = now + 1500 + gap(); // the wall's own rhythm leaves a touched card alone for a while
+    over = hit;
+  }, { passive: true });
+  var last = 0;
+  function tick(ts) {
+    requestAnimationFrame(tick);
+    var dt = last ? Math.min(ts - last, 100) : 0; last = ts;
+    if (!inView || reduce.matches || document.hidden) return;
+    now += dt;
+    tiles.forEach(function (t) {
+      if (now >= t.at && !t.free && Math.abs(t.target - t.ang) < 1) { flip(t); t.at = now + T('flipDur', 1.3) * 1000 + gap(); }
+      step(t, dt / 1000);
+    });
+  }
 })();
+
+// Home shop block: "Branded Merch by Blitz" runs left behind the shop's products drifting right.
+// Decorative (aria-hidden). The product photos are the shop's CMS images; locally they come from the mirror.
 (function () {
-var host = document.querySelector('.cont-new.shop');
-if (!host) return;
-var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-var own = document.querySelector('script[src*="/blitz-ds@"][src$="/blitz-ds.js"]');
-var hostImg = own ? own.src.replace(/blitz-ds\.js$/, 'img/') : '';
-if (!local && !hostImg) return;
-var IDS = ['6a5fa36a3d1d44384e59729a_d7c1e2c0-f488-459a-818c-2e16288462f3',
-'6a5fa36a1635bdb3e9f7e65e_a8eae842-6d3f-4139-86c9-fa558a3c0651', '6a5fa36984f25c4ed3f221c6_1109a354-9370-44a4-b11e-f61f1e518be1',
-'6a5fa36a53b86b1305e7d8ee_bfd68d6c-1f2b-4912-9b96-630c90200c89'];
-var imgDir = 'https://cdn.prod.website-files.com/67ab1cdc35957b3f4f5c5836/';
-var stage = document.createElement('div'); stage.className = 'ds-hm'; stage.setAttribute('aria-hidden', 'true'); stage.setAttribute('data-nosnippet', '');
-var lists = [];
-function row(cls, fill) {
-var r = document.createElement('div'); r.className = 'ds-hm__row ' + cls;
-for (var l = 0; l < 3; l++) { var list = document.createElement('div'); list.className = 'ds-hm__list'; fill(list); r.appendChild(list); lists.push(list); }
-stage.appendChild(r);
-}
-row('ds-hm__text', function (list) {
-for (var i = 0; i < 3; i++) {
-var w = document.createElement('div'); w.className = 'ds-hm__word';
-w.innerHTML = '<span>Branded Merch <em>by Blitz</em></span><i></i>'; list.appendChild(w);
-}
-});
-row('ds-hm__goods', function (list) {
-IDS.forEach(function (id) {
-var it = document.createElement('div'); it.className = 'ds-hm__item' + (id.indexOf('bfd68d6c-1f2b-4912-9b96-630c90200c89') > -1 ? ' is-small' : ''); // the pen
-var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
-if (local) { im.src = imgDir + id + '-p-500.webp'; im.srcset = imgDir + id + '-p-500.webp 500w, ' + imgDir + id + '-p-800.webp 800w'; }
-else im.src = hostImg + id.split('_')[1] + '.webp';
-im.sizes = '(max-width: 767px) 55vw, 24vw';
-it.appendChild(im); list.appendChild(it);
-});
-});
-host.appendChild(stage);
-var rows = [
-{ el: stage.children[0], sign: -1, drift: 40, travel: .5, x: 0, w: 0 },
-{ el: stage.children[1], sign: 1, drift: 30, travel: 1, x: 0, w: 0 }
-];
-function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
-function tune() {
-rows[0].drift = T('hmTitleDrift', 40); rows[0].travel = T('hmTitleTravel', .5);
-rows[1].drift = T('hmGoodsDrift', 30); rows[1].travel = T('hmGoodsTravel', 1);
-WAVE_Y = T('hmWaveY', .25); PER_WAVE = T('hmPerWave', 10); WAVE_TRAVEL = T('hmWaveTravel', .25);
-}
-var WAVE_Y = .25, PER_WAVE = 10, WAVE_TRAVEL = .25, waveLen = 1, goods = [];
-function measure() {
-rows.forEach(function (r) { r.w = r.el.firstChild.offsetWidth; });
-goods = [].map.call(rows[1].el.querySelectorAll('.ds-hm__item'), function (it) {
-return { el: it, x: it.offsetLeft, w: it.offsetWidth, h: it.offsetHeight };
-});
-var first = goods.slice(0, IDS.length), avg = first.reduce(function (a, g) { return a + g.w; }, 0) / Math.max(1, first.length);
-waveLen = Math.max(stage.offsetWidth, avg * PER_WAVE) * (innerWidth < 768 ? .75 : 1);
-}
-tune(); measure(); window.addEventListener('resize', measure);
-document.addEventListener('ds-tune', function () { tune(); measure(); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-stage.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', measure); });
-var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var dir = 1, lastY = window.scrollY, last = 0, on = false, raf = 0;
-function progress() {
-var r = stage.getBoundingClientRect(), vh = window.innerHeight;
-return Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-}
-function frame(t) {
-var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
-var y = window.scrollY; if (y !== lastY) { dir = y > lastY ? 1 : -1; lastY = y; }
-var p = progress();
-rows.forEach(function (r) {
-if (!r.w) return;
-if (!reduce) r.x += r.sign * dir * r.drift * dt;
-var x = r.x + r.sign * p * r.w * r.travel;
-var total = x;
-x = ((x % r.w) + r.w) % r.w - r.w; // keep it in [-w, 0): the copies always cover the row
-for (var c = r.el.firstChild; c; c = c.nextSibling) c.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
-if (r === rows[1] && !reduce) {
-var roll = total / waveLen * Math.PI * 2 * WAVE_TRAVEL, vw = stage.offsetWidth;
-goods.forEach(function (g) {
-var gx = g.x + x;
-if (gx + g.w < 0 || gx > vw) return;
-var y = Math.sin(gx / waveLen * Math.PI * 2 + roll) * g.h * WAVE_Y;
-g.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
-});
-}
-});
-raf = on ? requestAnimationFrame(frame) : 0;
-}
-new IntersectionObserver(function (es) {
-on = es[0].isIntersecting;
-if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); }
-}).observe(stage);
+  var host = document.querySelector('.cont-new.shop');
+  if (!host) return;
+  // Locally the photos come from the mirror; on Webflow from this layer's own host (jsDelivr, dist/img/<uuid>.webp),
+  // so the strip does not depend on one site's asset ids.
+  var local = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
+  var own = document.querySelector('script[src*="/blitz-ds@"][src$="/blitz-ds.js"]');
+  var hostImg = own ? own.src.replace(/blitz-ds\.js$/, 'img/') : '';
+  if (!local && !hostImg) return;
+  // Four pieces only: Blitz tee, cap, bag, pen
+  var IDS = ['6a5fa36a3d1d44384e59729a_d7c1e2c0-f488-459a-818c-2e16288462f3', 
+    '6a5fa36a1635bdb3e9f7e65e_a8eae842-6d3f-4139-86c9-fa558a3c0651', '6a5fa36984f25c4ed3f221c6_1109a354-9370-44a4-b11e-f61f1e518be1',
+    '6a5fa36a53b86b1305e7d8ee_bfd68d6c-1f2b-4912-9b96-630c90200c89'];
+  var RATIO = { d7c1e2c0: '1 / 1', a8eae842: '1122 / 1402', '1109a354': '1122 / 1402', bfd68d6c: '1536 / 1024' };
+  var imgDir = 'https://cdn.prod.website-files.com/67ab1cdc35957b3f4f5c5836/';
+  var stage = document.createElement('div'); stage.className = 'ds-hm'; stage.setAttribute('aria-hidden', 'true'); stage.setAttribute('data-nosnippet', '');
+  var lists = [];
+  function row(cls, fill) {
+    var r = document.createElement('div'); r.className = 'ds-hm__row ' + cls;
+    for (var l = 0; l < 3; l++) { var list = document.createElement('div'); list.className = 'ds-hm__list'; fill(list); r.appendChild(list); lists.push(list); }
+    stage.appendChild(r);
+  }
+  row('ds-hm__text', function (list) {
+    for (var i = 0; i < 3; i++) {
+      var w = document.createElement('div'); w.className = 'ds-hm__word';
+      w.innerHTML = '<span>Branded Merch <em>by Blitz</em></span><i></i>'; list.appendChild(w);
+    }
+  });
+  row('ds-hm__goods', function (list) {
+    IDS.forEach(function (id) {
+      var it = document.createElement('div'); it.className = 'ds-hm__item' + (id.indexOf('bfd68d6c-1f2b-4912-9b96-630c90200c89') > -1 ? ' is-small' : ''); // the pen
+      var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+      if (local) { im.src = imgDir + id + '-p-500.webp'; im.srcset = imgDir + id + '-p-500.webp 500w, ' + imgDir + id + '-p-800.webp 800w'; }
+      else im.src = hostImg + id.split('_')[1] + '.webp';
+      im.sizes = '(max-width: 767px) 55vw, 24vw';
+      im.style.aspectRatio = RATIO[id.split('_')[1].slice(0, 8)]; // full width before the photo loads, so nothing shifts when it does (Denys 2026-12-07)
+      it.appendChild(im); list.appendChild(it);
+    });
+  });
+  host.appendChild(stage);
+  // Motion (after Osmo "Marquee with Scroll Direction"): each row drifts on its own, scrolling through the
+  // block carries the products across their whole range (the title half as far), and scrolling up turns the
+  // drift around. Title runs left, products right.
+  var rows = [
+    { el: stage.children[0], sign: -1, drift: 40, travel: .5, x: 0, w: 0 },
+    { el: stage.children[1], sign: 1, drift: 30, travel: 1, x: 0, w: 0 }
+  ];
+  function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
+  function tune() {
+    rows[0].drift = T('hmTitleDrift', 40); rows[0].travel = T('hmTitleTravel', .5);
+    rows[1].drift = T('hmGoodsDrift', 30); rows[1].travel = T('hmGoodsTravel', 1);
+    WAVE_Y = T('hmWaveY', .25); PER_WAVE = T('hmPerWave', 10); WAVE_TRAVEL = T('hmWaveTravel', .25);
+  }
+  // Wave (after Osmo "Wavy Marquee"): each product rides a sine by its place on screen; the wave rolls a
+  // quarter as fast as the row travels.
+  var WAVE_Y = .25, PER_WAVE = 10, WAVE_TRAVEL = .25, waveLen = 1, goods = [];
+  function measure() {
+    rows.forEach(function (r) { r.w = r.el.firstChild.getBoundingClientRect().width; });
+    goods = [].map.call(rows[1].el.querySelectorAll('.ds-hm__item'), function (it, i) { // x = place inside its own list
+      return { el: it, list: Math.floor(i / IDS.length), x: it.getBoundingClientRect().left - it.parentNode.getBoundingClientRect().left, w: it.offsetWidth, h: it.offsetHeight };
+    });
+    var first = goods.slice(0, IDS.length), avg = first.reduce(function (a, g) { return a + g.w; }, 0) / Math.max(1, first.length);
+    waveLen = Math.max(stage.offsetWidth, avg * PER_WAVE) * (innerWidth < 768 ? .75 : 1);
+  }
+  tune(); measure(); window.addEventListener('resize', measure);
+  document.addEventListener('ds-tune', function () { tune(); measure(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  stage.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', measure); });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dir = 1, lastY = window.scrollY, last = 0, on = false, raf = 0;
+  function progress() {
+    var r = stage.getBoundingClientRect(), vh = window.innerHeight;
+    return Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+  }
+  function frame(t) {
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+    var y = window.scrollY; if (y !== lastY) { dir = y > lastY ? 1 : -1; lastY = y; }
+    var p = progress();
+    rows.forEach(function (r) {
+      if (!r.w) return;
+      if (!reduce) r.x += r.sign * dir * r.drift * dt;
+      var x = r.x + r.sign * p * r.w * r.travel;
+      var total = x;
+      // Each of the three lists runs from -w to 2w and only then goes back to the start, off screen. (All three used to snap
+      // back together, so a product in view was swapped for its copy, which sat elsewhere on the wave: the jump.)
+      var at = [].map.call(r.el.children, function (c, i) {
+        var a = (((x + (i + 1) * r.w) % (3 * r.w)) + 3 * r.w) % (3 * r.w) - r.w;
+        c.style.transform = 'translate3d(' + (a - i * r.w).toFixed(2) + 'px,0,0)';
+        return a;
+      });
+      if (r === rows[1] && !reduce) {
+        var roll = total / waveLen * Math.PI * 2 * WAVE_TRAVEL, vw = stage.offsetWidth;
+        goods.forEach(function (g) {
+          var gx = g.x + at[g.list];
+          if (gx + g.w < -80 || gx > vw + 80) return; // 80: its shadow
+          var y = Math.sin(gx / waveLen * Math.PI * 2 + roll) * g.h * WAVE_Y;
+          g.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+        });
+      }
+    });
+    raf = on ? requestAnimationFrame(frame) : 0;
+  }
+  new IntersectionObserver(function (es) {
+    on = es[0].isIntersecting;
+    if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+  }, { rootMargin: '25% 0px' }).observe(stage); // starts before it shows, so every product comes in already on its wave
+  raf = requestAnimationFrame(frame);
+  // all the photos, also the copies waiting beside the screen, load one screen ahead: none pops in while it drifts
+  var near = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    near.disconnect(); stage.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
+  }, { rootMargin: '100% 0px' });
+  near.observe(stage);
 })();
+
+// Gift voucher photo: scroll progress for the "grow on scroll" effect (service.css draws it from --p).
+// 0 when the block's top enters the lower part of the screen, 1 when its middle reaches the screen's middle;
+// the value eases toward the scroll position each frame, like a short scrub.
 (function () {
-var box = document.querySelector('.cont-new.centr > .wp-im-gift');
-if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-var host = box.parentNode, cur = -1, target = 0, raf = 0;
-function measure() {
-var r = host.getBoundingClientRect(), vh = innerHeight;
-var start = vh * .9, end = vh * .5 - r.height / 2; // top position at p = 0 and at p = 1
-target = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
-}
-function frame() {
-raf = 0;
-cur = cur < 0 ? target : cur + (target - cur) * .18;
-if (Math.abs(target - cur) < .001) cur = target;
-box.style.setProperty('--p', cur.toFixed(4));
-if (cur !== target) raf = requestAnimationFrame(frame);
-}
-function update() { measure(); if (!raf) raf = requestAnimationFrame(frame); }
-window.addEventListener('scroll', update, { passive: true });
-window.addEventListener('resize', update);
-update();
+  var box = document.querySelector('.cont-new.centr > .wp-im-gift');
+  if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var host = box.parentNode, cur = -1, target = 0, raf = 0;
+  function measure() {
+    var r = host.getBoundingClientRect(), vh = innerHeight;
+    var start = vh * .9, end = vh * .5 - r.height / 2; // top position at p = 0 and at p = 1
+    target = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
+  }
+  function frame() {
+    raf = 0;
+    cur = cur < 0 ? target : cur + (target - cur) * .18;
+    if (Math.abs(target - cur) < .001) cur = target;
+    box.style.setProperty('--p', cur.toFixed(4));
+    if (cur !== target) raf = requestAnimationFrame(frame);
+  }
+  function update() { measure(); if (!raf) raf = requestAnimationFrame(frame); }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
+
+// Gift voucher + Club card: start offset of the crisp hero mark (::after). The zoom shift --pat-zoom-x/y is a %
+// of the pattern layer (140% of the card), which a transform on ::after cannot express, so it is set here in px.
 (function () {
-var cards = document.querySelectorAll('.cont-new.cards > .cont-text-card');
-if (!cards.length) return;
-function set() {
-for (var i = 0; i < cards.length; i++) {
-var c = cards[i], cs = getComputedStyle(c);
-var x = parseFloat(cs.getPropertyValue('--pat-zoom-x')) || 0, y = parseFloat(cs.getPropertyValue('--pat-zoom-y')) || 0;
-c.style.setProperty('--pat-dx', (-x / 100 * 1.4 * c.offsetWidth).toFixed(1) + 'px');
-c.style.setProperty('--pat-dy', (-y / 100 * 1.4 * c.offsetHeight).toFixed(1) + 'px');
-}
-}
-set();
-if (window.ResizeObserver) { var ro = new ResizeObserver(set); for (var j = 0; j < cards.length; j++) ro.observe(cards[j]); }
-else window.addEventListener('resize', set);
-document.addEventListener('ds-paper-update', set);
+  var cards = document.querySelectorAll('.cont-new.cards > .cont-text-card');
+  if (!cards.length) return;
+  function set() {
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i], cs = getComputedStyle(c);
+      var x = parseFloat(cs.getPropertyValue('--pat-zoom-x')) || 0, y = parseFloat(cs.getPropertyValue('--pat-zoom-y')) || 0;
+      c.style.setProperty('--pat-dx', (-x / 100 * 1.4 * c.offsetWidth).toFixed(1) + 'px');
+      c.style.setProperty('--pat-dy', (-y / 100 * 1.4 * c.offsetHeight).toFixed(1) + 'px');
+    }
+  }
+  set();
+  if (window.ResizeObserver) { var ro = new ResizeObserver(set); for (var j = 0; j < cards.length; j++) ro.observe(cards[j]); }
+  else window.addEventListener('resize', set);
+  document.addEventListener('ds-paper-update', set);
 })();
+
+// Gift voucher + Club card (and the offer cards): paper texture. One static WebGL draw per card (speed 0, no animation loop),
+// settings read from the card's --paper-* CSS variables. Re-reads them on a 'ds-paper-update' event (local panel).
 (function () {
-var cards = document.querySelectorAll('.cont-new.cards > .cont-text-card'); // offers + price cards: no paper (user, 2026-11-19)
-if (!cards.length) return;
-var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-var url = local ? '/_ds/paper-shaders.js' : 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.82/+esm';
-var NUM = ['angle', 'seed', 'scale', 'roughness', 'roughness-size', 'roughness-rows', 'fiber', 'fiber-size', 'folds',
-'fold-size-x', 'fold-size-y', 'fold-offset-x', 'fold-offset-y', 'wrinkles', 'wrinkle-size', 'crumples', 'crumple-count', 'drops'];
-function camel(s) { return s.replace(/-(\w)/g, function (m, c) { return c.toUpperCase(); }); }
-import(url).then(function (P) {
-var noise = P.getShaderNoiseTexture();
-return (noise.decode ? noise.decode() : Promise.resolve()).then(function () { return [P, noise]; });
-}).then(function (r) {
-var P = r[0], noise = r[1], mounts = [];
-function uniforms(card) {
-var cs = getComputedStyle(card), v = function (n) { return cs.getPropertyValue('--paper-' + n).trim(); };
-var u = {
-u_isImage: false, u_imageAspectRatio: card.offsetWidth / Math.max(1, card.offsetHeight), u_blending: 0, u_distortion: 0, u_clip: false,
-u_colorBack: P.getShaderColorFromString(v('color-back') || '#00000000'),
-u_colorPaper: P.getShaderColorFromString(v('color-paper') || '#ffffff'),
-u_colorShadow: P.getShaderColorFromString(v('color-shadow') || '#b3b3b3'),
-u_noiseTexture: noise,
-u_fit: P.ShaderFitOptions.cover, u_rotation: 0, u_offsetX: 0, u_offsetY: 0, u_originX: .5, u_originY: .5,
-u_worldWidth: 0, u_worldHeight: 0
-};
-NUM.forEach(function (n) { u['u_' + camel(n)] = parseFloat(v(n)) || 0; });
-return { on: v('on') !== '0', u: u };
-}
-cards.forEach(function (card, i) {
-var box = document.createElement('div');
-box.className = 'ds-paper';
-box.setAttribute('aria-hidden', 'true');
-card.insertBefore(box, card.firstChild);
-var c = uniforms(card);
-box.hidden = !c.on;
-try { mounts[i] = new P.ShaderMount(box, P.paperTextureFragmentShader, c.u, undefined, 0, 0); }
-catch (e) { box.remove(); }
-});
-document.addEventListener('ds-paper-update', function () {
-cards.forEach(function (card, i) {
-if (!mounts[i]) return;
-var c = uniforms(card);
-mounts[i].parentElement.hidden = !c.on;
-mounts[i].setUniforms(c.u);
-});
-});
-}).catch(function () {});
+  // + the "Angebote & Aktionen" cards (paper only, no pattern; user, 2026-11-13)
+  // (price cards dropped again 2026-11-19: the user wants the photos without paper)
+  var cards = document.querySelectorAll('.cont-new.cards > .cont-text-card'); // offers + price cards: no paper (user, 2026-11-19)
+  if (!cards.length) return;
+  var local = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
+  var url = local ? '/_ds/paper-shaders.js' : 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.82/+esm';
+  var NUM = ['angle', 'seed', 'scale', 'roughness', 'roughness-size', 'roughness-rows', 'fiber', 'fiber-size', 'folds',
+    'fold-size-x', 'fold-size-y', 'fold-offset-x', 'fold-offset-y', 'wrinkles', 'wrinkle-size', 'crumples', 'crumple-count', 'drops'];
+  function camel(s) { return s.replace(/-(\w)/g, function (m, c) { return c.toUpperCase(); }); }
+  import(url).then(function (P) {
+    var noise = P.getShaderNoiseTexture();
+    return (noise.decode ? noise.decode() : Promise.resolve()).then(function () { return [P, noise]; });
+  }).then(function (r) {
+    var P = r[0], noise = r[1], mounts = [];
+    function uniforms(card) {
+      var cs = getComputedStyle(card), v = function (n) { return cs.getPropertyValue('--paper-' + n).trim(); };
+      var u = {
+        u_isImage: false, u_imageAspectRatio: card.offsetWidth / Math.max(1, card.offsetHeight), u_blending: 0, u_distortion: 0, u_clip: false,
+        u_colorBack: P.getShaderColorFromString(v('color-back') || '#00000000'),
+        u_colorPaper: P.getShaderColorFromString(v('color-paper') || '#ffffff'),
+        u_colorShadow: P.getShaderColorFromString(v('color-shadow') || '#b3b3b3'),
+        u_noiseTexture: noise,
+        u_fit: P.ShaderFitOptions.cover, u_rotation: 0, u_offsetX: 0, u_offsetY: 0, u_originX: .5, u_originY: .5,
+        u_worldWidth: 0, u_worldHeight: 0
+      };
+      NUM.forEach(function (n) { u['u_' + camel(n)] = parseFloat(v(n)) || 0; });
+      return { on: v('on') !== '0', u: u };
+    }
+    cards.forEach(function (card, i) {
+      var box = document.createElement('div');
+      box.className = 'ds-paper';
+      box.setAttribute('aria-hidden', 'true');
+      card.insertBefore(box, card.firstChild);
+      var c = uniforms(card);
+      box.hidden = !c.on;
+      try { mounts[i] = new P.ShaderMount(box, P.paperTextureFragmentShader, c.u, undefined, 0, 0); }
+      catch (e) { box.remove(); }
+    });
+    document.addEventListener('ds-paper-update', function () {
+      cards.forEach(function (card, i) {
+        if (!mounts[i]) return;
+        var c = uniforms(card);
+        mounts[i].parentElement.hidden = !c.on;
+        mounts[i].setUniforms(c.u);
+      });
+    });
+  }).catch(function () {});
 })();
+
+// Link hover: masked letter roll (after Osmo "Masked Text Reveal", GSAP SplitText). On hover the letters slide up
+// out of their mask one after another and the same letters come up from below. The second copy is each letter's own
+// text-shadow, so the text is not doubled in the page (SEO, screen readers); SplitText keeps an aria-label.
+// Desktop pointer only; with reduced motion nothing is split.
 (function () {
-if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-var SEL = '.link-nav, .link-lang, .link-contact, footer a, .footer a, a.button, a.button-case';
-function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
-var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-Promise.all([window.dsMotion || Promise.resolve(null), fonts]).then(function (res) {
-if (!res[0] || !window.SplitText) return;
-res[0].registerPlugin(SplitText);
-var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 200); };
-idle(function () {
-var seen = new Set(), spans = [];
-[].slice.call(document.querySelectorAll(SEL)).forEach(function (a) {
-if (seen.has(a) || a.closest('.ds-roll, [data-split], .w-richtext, .ds-mq, .ds-hm')) return;
-seen.add(a);
-var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null), n, texts = [];
-while ((n = w.nextNode())) if (n.data.trim() && !n.parentNode.closest('svg, script, style, .ds-slash')) texts.push(n);
-if (!texts.length || a.textContent.trim().length > 48) return; // long text links (addresses, cards) keep their own look
-texts.forEach(function (t) {
-var span = document.createElement('span'); span.className = 'ds-roll';
-t.parentNode.insertBefore(span, t); span.appendChild(t);
-spans.push(span);
-});
-a.classList.add('ds-roll-link');
-});
-spans.forEach(function (span) { SplitText.create(span, { type: 'words, chars', wordsClass: 'ds-roll__w', charsClass: 'ds-roll__c' }); });
-var info = spans.map(function (span) {
-var cs = getComputedStyle(span), lh = parseFloat(cs.lineHeight);
-return { cap: cs.textTransform === 'capitalize', lh: lh || parseFloat(cs.fontSize) * 1.2 };
-});
-spans.forEach(function (span, k) {
-if (info[k].cap) span.classList.add('ds-roll--cap');
-var cs = span.querySelectorAll('.ds-roll__c');
-for (var i = 0; i < cs.length; i++) cs[i].style.setProperty('--i', i);
-span.style.setProperty('--roll', info[k].lh.toFixed(2) + 'px');
-});
-}, { timeout: 3000 });
-document.documentElement.style.setProperty('--roll-dur', T('rollDur', .5) + 's');
-document.documentElement.style.setProperty('--roll-stagger', T('rollStagger', .015) + 's');
-});
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.link-nav, .link-lang, .link-contact, footer a, .footer a, a.button, a.button-case';
+  function T(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
+  var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.all([window.dsMotion || Promise.resolve(null), fonts]).then(function (res) {
+    if (!res[0] || !window.SplitText) return;
+    res[0].registerPlugin(SplitText);
+    // Batched (2026-11-19): splitting each link and reading its styles in turn forced a layout per link (2 s of
+    // blocked main thread on the home page). Now: all splits first (writes), then one pass of reads, then the
+    // writes; and only when the browser is idle, so it never holds up the first seconds of the page.
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 200); };
+    function roll(list) {
+      var seen = new Set(), spans = [];
+      [].slice.call(list).forEach(function (a) {
+        if (seen.has(a) || a.closest('.ds-roll, [data-split], .w-richtext, .ds-mq, .ds-hm')) return;
+        seen.add(a);
+        var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null), n, texts = [];
+        while ((n = w.nextNode())) if (n.data.trim() && !n.parentNode.closest('svg, script, style, .ds-slash')) texts.push(n);
+        if (!texts.length || a.textContent.trim().length > 48) return; // long text links (addresses, cards) keep their own look
+        texts.forEach(function (t) {
+          var span = document.createElement('span'); span.className = 'ds-roll';
+          t.parentNode.insertBefore(span, t); span.appendChild(t);
+          spans.push(span);
+        });
+        a.classList.add('ds-roll-link');
+      });
+      spans.forEach(function (span) { SplitText.create(span, { type: 'words, chars', wordsClass: 'ds-roll__w', charsClass: 'ds-roll__c' }); });
+      // one read pass
+      var info = spans.map(function (span) {
+        var cs = getComputedStyle(span), lh = parseFloat(cs.lineHeight);
+        var fs = parseFloat(cs.fontSize) || 16;
+        // the line the text sits in (often tighter than the 1.2em mask): the mask is centred on it, not hung from its top,
+        // so the label stays optically centred in every browser (Safari showed it low)
+        var plh = parseFloat(getComputedStyle(span.parentNode).lineHeight) || fs * 1.2;
+        // in em: a button whose type changes later (moved into the review widget, a media query) keeps its mask in step
+        return { cap: cs.textTransform === 'capitalize', lh: (lh || fs * 1.2) / fs, pl: plh / fs };
+      });
+      // one write pass
+      spans.forEach(function (span, k) {
+        // capitalize would see every split letter as a new word and set them all in capitals: only first letters keep it
+        if (info[k].cap) span.classList.add('ds-roll--cap');
+        var cs = span.querySelectorAll('.ds-roll__c');
+        for (var i = 0; i < cs.length; i++) cs[i].style.setProperty('--i', i);
+        // the copy sits exactly one line below: the line height in px of this text
+        span.style.setProperty('--roll', info[k].lh.toFixed(3) + 'em');
+        span.style.setProperty('--roll-m', ((info[k].pl - info[k].lh) / 2).toFixed(3) + 'em');
+      });
+    }
+    // Denys 07.12: one go blocked the page for 1.2 s, right in the preloader. Now it starts after the page has opened
+    // and takes a few links at a time, whenever the browser is idle.
+    function begin() {
+      var all = [].slice.call(document.querySelectorAll(SEL));
+      (function next() { roll(all.splice(0, 4)); if (all.length) idle(next, { timeout: 500 }); })();
+      // "Eine Bewertung schreiben" comes later, with the Google reviews widget: the same roll as "Alle Bewertungen" beside it (Denys 06.12)
+      var late = function () { var b = document.querySelectorAll('.ds-rev-actions > .ti-header-write-btn:not(.ds-roll-link)'); if (b.length) roll(b); };
+      late(); document.addEventListener('ds-rev-placed', late);
+    }
+    var begun = false, go = function () { if (!begun) { begun = true; idle(begin, { timeout: 3000 }); } };
+    if (document.documentElement.classList.contains('ds-pre') || document.querySelector('div.ds-pre')) {
+      document.addEventListener('ds-page-in', function () { setTimeout(go, 1500); }, { once: true }); setTimeout(go, 8000);
+    } else go();
+    document.documentElement.style.setProperty('--roll-dur', T('rollDur', .5) + 's');
+    document.documentElement.style.setProperty('--roll-stagger', T('rollStagger', .015) + 's');
+  });
 })();
+
+// Blog index as colour cards (user, 2026-11-13; after a magazine card: title, excerpt, date, "read" link):
+// - the card's date (Webflow Text Block .ds-blog-date bound to the post's "Created On") is reformatted per language;
+// - one paper-shader frame is baked into an image once and laid over every card (20 WebGL canvases would hit the
+//   browser's context limit);
+// - the article opens in the side sheet, like the artists (see the panel IIFE).
 (function () {
-if (!document.querySelector('.page-bl .card-blog')) return;
-var en = /^\/en(\/|$)/.test(location.pathname);
-function dates() {
-document.querySelectorAll('.page-bl .ds-blog-date:not([data-ds-d])').forEach(function (el) {
-var t = Date.parse(el.textContent.trim());
-el.setAttribute('data-ds-d', '1');
-if (isNaN(t)) return;
-var d = new Date(t);
-el.textContent = d.toLocaleDateString(en ? 'en-US' : 'de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
-});
-}
-dates();
-document.addEventListener('DOMContentLoaded', dates);
-window.addEventListener('load', dates);
-return; // (2026-11-19) no paper on the blog cards: user
-var list = document.querySelector('.page-bl .cms-list') || document.querySelector('.page-bl');
-var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-var src = local ? '/_ds/paper-shaders.js' : 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.82/+esm';
-import(src).then(function (P) {
-var noise = P.getShaderNoiseTexture();
-return (noise.decode ? noise.decode() : Promise.resolve()).then(function () {
-var box = document.createElement('div');
-box.style.cssText = 'position:fixed;left:-3000px;top:0;width:900px;height:560px;pointer-events:none';
-document.body.appendChild(box);
-var C = P.getShaderColorFromString;
-var m = new P.ShaderMount(box, P.paperTextureFragmentShader, {
-u_isImage: false, u_imageAspectRatio: 900 / 560, u_blending: 0, u_distortion: 0, u_clip: false,
-u_colorBack: C('#00000000'), u_colorPaper: C('#ffffff03'), u_colorShadow: C('#b3b3b3b3'), u_noiseTexture: noise,
-u_fit: P.ShaderFitOptions.cover, u_rotation: 0, u_offsetX: 0, u_offsetY: 0, u_originX: .5, u_originY: .5, u_worldWidth: 0, u_worldHeight: 0,
-u_scale: 2.4, u_angle: 360, u_seed: 806, u_roughness: .9, u_roughnessSize: .13, u_roughnessRows: .25, u_fiber: .72, u_fiberSize: .93,
-u_folds: .72, u_foldSizeX: .39, u_foldSizeY: .7, u_foldOffsetX: .4, u_foldOffsetY: .78, u_wrinkles: .76, u_wrinkleSize: .36,
-u_crumples: 0, u_crumpleCount: 11, u_drops: .68
-}, { preserveDrawingBuffer: true, premultipliedAlpha: false }, 0, 0);
-return new Promise(function (r) { setTimeout(r, 120); }).then(function () {
-var cv = box.querySelector('canvas');
-if (!cv) { box.remove(); return; }
-var sm = document.createElement('canvas'); sm.width = 900; sm.height = 560;
-sm.getContext('2d').drawImage(cv, 0, 0, sm.width, sm.height);
-try { m.dispose && m.dispose(); } catch (e) {}
-box.remove();
-sm.toBlob(function (blob) {
-if (!blob || blob.size < 1000) return;
-var st = document.createElement('style');
-st.textContent = '.page-bl .cms-list{--blog-paper:url("' + URL.createObjectURL(blob) + '")}';
-document.head.appendChild(st);
-list.classList.add('has-paper');
-}, 'image/webp', .85);
-});
-});
-}).catch(function () {});
+  if (!document.querySelector('.page-bl .card-blog')) return;
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  function dates() {
+    document.querySelectorAll('.page-bl .ds-blog-date:not([data-ds-d])').forEach(function (el) {
+      var t = Date.parse(el.textContent.trim());
+      el.setAttribute('data-ds-d', '1');
+      if (isNaN(t)) return;
+      var d = new Date(t);
+      el.textContent = d.toLocaleDateString(en ? 'en-US' : 'de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+    });
+  }
+  dates();
+  document.addEventListener('DOMContentLoaded', dates);
+  window.addEventListener('load', dates);
+
+  return; // (2026-11-19) no paper on the blog cards: user
+  var list = document.querySelector('.page-bl .cms-list') || document.querySelector('.page-bl');
+  var local = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
+  var src = local ? '/_ds/paper-shaders.js' : 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.82/+esm';
+  import(src).then(function (P) {
+    var noise = P.getShaderNoiseTexture();
+    return (noise.decode ? noise.decode() : Promise.resolve()).then(function () {
+      var box = document.createElement('div');
+      box.style.cssText = 'position:fixed;left:-3000px;top:0;width:900px;height:560px;pointer-events:none';
+      document.body.appendChild(box);
+      var C = P.getShaderColorFromString;
+      var m = new P.ShaderMount(box, P.paperTextureFragmentShader, {
+        u_isImage: false, u_imageAspectRatio: 900 / 560, u_blending: 0, u_distortion: 0, u_clip: false,
+        u_colorBack: C('#00000000'), u_colorPaper: C('#ffffff03'), u_colorShadow: C('#b3b3b3b3'), u_noiseTexture: noise,
+        u_fit: P.ShaderFitOptions.cover, u_rotation: 0, u_offsetX: 0, u_offsetY: 0, u_originX: .5, u_originY: .5, u_worldWidth: 0, u_worldHeight: 0,
+        u_scale: 2.4, u_angle: 360, u_seed: 806, u_roughness: .9, u_roughnessSize: .13, u_roughnessRows: .25, u_fiber: .72, u_fiberSize: .93,
+        u_folds: .72, u_foldSizeX: .39, u_foldSizeY: .7, u_foldOffsetX: .4, u_foldOffsetY: .78, u_wrinkles: .76, u_wrinkleSize: .36,
+        u_crumples: 0, u_crumpleCount: 11, u_drops: .68
+      }, { preserveDrawingBuffer: true, premultipliedAlpha: false }, 0, 0);
+      return new Promise(function (r) { setTimeout(r, 120); }).then(function () {
+        var cv = box.querySelector('canvas');
+        if (!cv) { box.remove(); return; }
+        // the shader canvas is drawn at device resolution: copy it down to a small image first
+        var sm = document.createElement('canvas'); sm.width = 900; sm.height = 560;
+        sm.getContext('2d').drawImage(cv, 0, 0, sm.width, sm.height);
+        try { m.dispose && m.dispose(); } catch (e) {}
+        box.remove();
+        sm.toBlob(function (blob) {
+          if (!blob || blob.size < 1000) return;
+          // a style rule, not an inline variable: the list's style attribute gets rewritten by the reveal code
+          var st = document.createElement('style');
+          st.textContent = '.page-bl .cms-list{--blog-paper:url("' + URL.createObjectURL(blob) + '")}';
+          document.head.appendChild(st);
+          list.classList.add('has-paper');
+        }, 'image/webp', .85);
+      });
+    });
+  }).catch(function () {});
 })();
+
+// Custom cursor (after Osmo "Basic Custom Cursor"): a small red dot that follows the mouse with a soft lag and grows
+// over links and buttons (CSS :has). Over the veil of the side sheet it becomes a big red "Close" button.
+// Fine pointers only; it steps aside while the card label cursor (.ds-cursor) is showing and inside iframes' edges.
 (function () {
-if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-var host = null;
-try { if (window.self !== window.top && window.parent.__dsDot) host = window.parent; } catch (e) {}
-if (host) {
-window.addEventListener('mousemove', function (e) {
-var f = window.frameElement, r = f && f.getBoundingClientRect();
-if (r) host.__dsDot(e.clientX + r.left, e.clientY + r.top);
-}, { passive: true });
-return;
-}
-if (!window.dsMotion) return;
-var T = function (k, d) { var v = window.dsTune && window.dsTune[k]; return v == null || isNaN(v) ? d : +v; };
-var en = /^\/en(\/|$)/.test(location.pathname);
-window.__dsDot = function () {};
-window.dsMotion.then(function (gsap) {
-var dot = document.createElement('div');
-dot.className = 'ds-dot';
-dot.setAttribute('aria-hidden', 'true');
-dot.innerHTML = '<span class="ds-dot__t">' + (en ? 'Close' : 'Schließen') + '</span>';
-document.body.appendChild(dot);
-document.documentElement.classList.add('ds-has-dot');
-gsap.set(dot, { xPercent: -50, yPercent: -50 });
-var dur = T('cursorDur', .6);
-var xTo = gsap.quickTo(dot, 'x', { duration: dur, ease: 'power3' });
-var yTo = gsap.quickTo(dot, 'y', { duration: dur, ease: 'power3' });
-var seen = false;
-function move(x, y, close) {
-if (!seen) { seen = true; gsap.set(dot, { x: x, y: y }); }
-xTo(x); yTo(y);
-dot.classList.toggle('is-close', close);
-dot.classList.add('is-in');
-}
-window.addEventListener('mousemove', function (e) {
-var t = e.target;
-move(e.clientX, e.clientY, !!(t.closest && t.closest('.ds-panel__veil')));
-}, { passive: true });
-window.__dsDot = function (x, y) { move(x, y, false); }; // moves inside the sheet's article
-document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) dot.classList.remove('is-in', 'is-close'); });
-document.addEventListener('ds-tune', function () { dur = T('cursorDur', .6); xTo = gsap.quickTo(dot, 'x', { duration: dur, ease: 'power3' }); yTo = gsap.quickTo(dot, 'y', { duration: dur, ease: 'power3' }); });
-});
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  // Inside the side sheet's iframe there is no dot of its own: the pointer is handed to the page's dot, so one dot
+  // moves without a break between the article and the veil (and grows smoothly into "Close"; user, 2026-11-13)
+  var host = null;
+  try { if (window.self !== window.top && window.parent.__dsDot) host = window.parent; } catch (e) {}
+  // A Google map (iframe of another origin) swallows the mouse and the page gets no event at all, not even on entry.
+  // So maps ignore the pointer until it arrives: that first move is seen here, the dot hides and the map takes the
+  // pointer at once (drag, zoom and links work as before). Leaving the map arms it again (Denys 2026-12-07)
+  var frames = document.getElementsByTagName('iframe');
+  function overMap(e) {
+    var hit = false;
+    [].forEach.call(frames, function (f) {
+      if (f.classList.contains('ds-panel__frame')) return;
+      var r = e.target.contains && e.target.contains(f) && f.getBoundingClientRect();
+      var on = e.target === f || !!r && e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom;
+      if (on) hit = true;
+      var v = on ? '' : 'none';
+      if (f.style.pointerEvents !== v) f.style.pointerEvents = v;
+    });
+    return hit;
+  }
+  if (host) {
+    window.addEventListener('mousemove', function (e) {
+      if (overMap(e)) return host.__dsDot(null);
+      var f = window.frameElement, r = f && f.getBoundingClientRect();
+      if (r) host.__dsDot(e.clientX + r.left, e.clientY + r.top);
+    }, { passive: true });
+    return;
+  }
+  if (!window.dsMotion) return;
+  var T = function (k, d) { var v = window.dsTune && window.dsTune[k]; return v == null || isNaN(v) ? d : +v; };
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  // the iframe may load before GSAP is here: queue nothing, just ignore those first moves
+  window.__dsDot = function () {};
+  window.dsMotion.then(function (gsap) {
+    var dot = document.createElement('div');
+    dot.className = 'ds-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    dot.innerHTML = '<span class="ds-dot__t">' + (en ? 'Close' : 'Schließen') + '</span>';
+    document.body.appendChild(dot);
+    document.documentElement.classList.add('ds-has-dot');
+    gsap.set(dot, { xPercent: -50, yPercent: -50 });
+    var dur = T('cursorDur', .6);
+    var xTo = gsap.quickTo(dot, 'x', { duration: dur, ease: 'power3' });
+    var yTo = gsap.quickTo(dot, 'y', { duration: dur, ease: 'power3' });
+    // after a map or another window the dot comes back right under the pointer, without flying across
+    var away = true;
+    function hide() { away = true; dot.classList.remove('is-in', 'is-close'); }
+    function move(x, y, close) {
+      if (away) {
+        away = false; xTo(x, x); yTo(y, y);
+        dot.style.transition = 'none'; dot.offsetWidth; dot.style.transition = ''; // a quick pass: drop the rest of the fade-out
+      } else { xTo(x); yTo(y); }
+      dot.classList.toggle('is-close', close);
+      dot.classList.add('is-in');
+    }
+    window.addEventListener('mousemove', function (e) {
+      var t = e.target;
+      if (overMap(e)) return hide();
+      move(e.clientX, e.clientY, !!(t.closest && t.closest('.ds-panel__veil')));
+    }, { passive: true });
+    window.__dsDot = function (x, y) { if (x === null) hide(); else move(x, y, false); }; // moves inside the sheet's article
+    // the pointer left the window
+    document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) hide(); });
+    document.addEventListener('ds-tune', function () { dur = T('cursorDur', .6); xTo = gsap.quickTo(dot, 'x', { duration: dur, ease: 'power3' }); yTo = gsap.quickTo(dot, 'y', { duration: dur, ease: 'power3' }); });
+  });
 })();
+
 /* Price table: wrap "80 €" of "ab 80 €" in a span so CSS can colour it (text itself unchanged) */
 (function () {
-function run() {
-document.querySelectorAll('.grid-price .text-color-red').forEach(function (el) {
-if (el.querySelector('.ds-price-n') || el.children.length) return;
-var t = el.textContent, m = t.match(/\d[\d.,\s]*\d|\d/);
-if (!m) return;
-var a = t.slice(0, m.index), b = t.slice(m.index + m[0].length), n = document.createElement('span');
-n.className = 'ds-price-n'; n.textContent = m[0] + b; /* number and currency red, "ab" white */
-el.textContent = ''; el.append(a, n);
-});
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  function run() {
+    document.querySelectorAll('.grid-price .text-color-red').forEach(function (el) {
+      if (el.querySelector('.ds-price-n') || el.children.length) return;
+      var t = el.textContent, m = t.match(/\d[\d.,\s]*\d|\d/);
+      if (!m) return;
+      var a = t.slice(0, m.index), b = t.slice(m.index + m[0].length), n = document.createElement('span');
+      n.className = 'ds-price-n'; n.textContent = m[0] + b; /* number and currency red, "ab" white */
+      el.textContent = ''; el.append(a, n);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
 /* price page: video bubble — no video yet, so a click only says it is coming */
 (function () {
-var b = document.querySelector('.ds-pvid'); if (!b) return;
-var upd = function () { b.classList.toggle('is-on', window.scrollY > window.innerHeight * .7); };
-window.addEventListener('scroll', upd, { passive: true }); upd();
-b.addEventListener('click', function () {
-var s = b.querySelector('.ds-pvid-t small'); if (!s || b.dataset.done) return;
-b.dataset.done = 1; s.textContent = b.getAttribute('data-soon');
-});
+  var b = document.querySelector('.ds-pvid'); if (!b) return;
+  var upd = function () { b.classList.toggle('is-on', window.scrollY > window.innerHeight * .7); };
+  window.addEventListener('scroll', upd, { passive: true }); upd();
+  b.addEventListener('click', function () {
+    var s = b.querySelector('.ds-pvid-t small'); if (!s || b.dataset.done) return;
+    b.dataset.done = 1; s.textContent = b.getAttribute('data-soon');
+  });
 })();
+// (2026-11-19) price calendars removed: the chosen variant is 12 "Hell" without calendars.
+
+
+
+// Tattoo-Stile hero: style index (user, 2026-11-19: variant A). The style names from the grid below as a list with
+// Osmo's directional hover; the active style's photo beside it, cycling on its own. Decorative (aria-hidden).
 (function () {
-var v = 'a';
-var host = document.querySelector('.section.hero-styles');
-if (!host) return;
-var old = host.querySelector('.ds-flip'); if (old) old.remove();
-var items = [].slice.call(document.querySelectorAll('.grid-studio .card-serv')).map(function (c) {
-var im = [].filter.call(c.querySelectorAll('img'), function (i) { return !/\.svg(\?|$)/i.test(i.getAttribute('src') || ''); })[0];
-var h = c.querySelector('h3');
-return im && h ? { name: h.textContent.trim(), src: im.getAttribute('src'), srcset: im.getAttribute('srcset') } : null;
-}).filter(Boolean);
-if (items.length < 8) return;
-var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function img(it, sizes) { var i = document.createElement('img'); i.alt = ''; i.decoding = 'async'; i.draggable = false; if (it.srcset) { i.srcset = it.srcset; i.sizes = sizes || '20vw'; } i.src = it.src; return i; }
-function el(tag, cls) { var e = document.createElement(tag); e.className = cls; return e; }
-var root = el('div', 'ds-hv ds-hv--' + v); root.setAttribute('aria-hidden', 'true');
-host.classList.add('ds-hv-on', 'ds-hv-on--' + v);
-function pad(n) { return (n < 10 ? '0' : '') + n; }
-if (v === 'a') { // index: names on the right, the active style's photo beside them
-var pic = el('div', 'ds-hv__pic'), list = el('ol', 'ds-hv__list'), imgs = [];
-items.forEach(function (it, i) {
-var li = el('li', 'ds-hv__row'); li.setAttribute('data-directional-hover-item', '');
-li.innerHTML = '<div data-directional-hover-tile class="ds-hv__tile-bg"></div><span class="ds-hv__n">' + pad(i + 1) + '</span><span class="ds-hv__t"></span>';
-li.lastChild.textContent = it.name; list.appendChild(li);
-var im = img(it, '24vw'); pic.appendChild(im); imgs.push(im);
-li.addEventListener('pointerenter', function () { hold = true; set(i); });
-});
-list.addEventListener('pointerleave', function () { hold = false; });
-root.appendChild(pic); root.appendChild(list);
-list.setAttribute('data-directional-hover', ''); list.setAttribute('data-type', 'y');
-(function initDirectionalListHover() {
-var directionMap = { top: 'translateY(-102%)', bottom: 'translateY(102%)', left: 'translateX(-102%)', right: 'translateX(102%)' }; // 102: no 1px sliver at the row's edge
-var type = list.getAttribute('data-type') || 'all';
-[].forEach.call(list.querySelectorAll('[data-directional-hover-item]'), function (item) {
-var tile = item.querySelector('[data-directional-hover-tile]');
-if (!tile) return;
-item.addEventListener('mouseenter', function (e) {
-var dir = getDirection(e, item, type);
-tile.style.transition = 'none';
-tile.style.transform = directionMap[dir] || 'translate(0, 0)';
-void tile.offsetHeight;
-tile.style.transition = '';
-tile.style.transform = 'translate(0%, 0%)';
-item.setAttribute('data-status', 'enter-' + dir);
-});
-item.addEventListener('mouseleave', function (e) {
-var dir = getDirection(e, item, type);
-item.setAttribute('data-status', 'leave-' + dir);
-tile.style.transform = directionMap[dir] || 'translate(0, 0)';
-});
-});
-function getDirection(event, el, type) {
-var r = el.getBoundingClientRect(), x = event.clientX - r.left, y = event.clientY - r.top, w = r.width, h = r.height;
-if (type === 'y') return y < h / 2 ? 'top' : 'bottom';
-if (type === 'x') return x < w / 2 ? 'left' : 'right';
-var d = { top: y, right: w - x, bottom: h - y, left: x };
-return Object.keys(d).reduce(function (a, b) { return d[a] < d[b] ? a : b; });
-}
+  var v = 'a';
+  var host = document.querySelector('.section.hero-styles');
+  if (!host) return;
+  var old = host.querySelector('.ds-flip'); if (old) old.remove();
+  var items = [].slice.call(document.querySelectorAll('.grid-studio .card-serv')).map(function (c) {
+    var im = [].filter.call(c.querySelectorAll('img'), function (i) { return !/\.svg(\?|$)/i.test(i.getAttribute('src') || ''); })[0];
+    var h = c.querySelector('h3');
+    return im && h ? { name: h.textContent.trim(), src: im.getAttribute('src'), srcset: im.getAttribute('srcset') } : null;
+  }).filter(Boolean);
+  if (items.length < 8) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function img(it, sizes) { var i = document.createElement('img'); i.alt = ''; i.decoding = 'async'; i.draggable = false; if (it.srcset) { i.srcset = it.srcset; i.sizes = sizes || '20vw'; } i.src = it.src; return i; }
+  function el(tag, cls) { var e = document.createElement(tag); e.className = cls; return e; }
+  var root = el('div', 'ds-hv ds-hv--' + v); root.setAttribute('aria-hidden', 'true');
+  host.classList.add('ds-hv-on', 'ds-hv-on--' + v);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  if (v === 'a') { // index: names on the right, the active style's photo beside them
+    var pic = el('div', 'ds-hv__pic'), list = el('ol', 'ds-hv__list'), imgs = [];
+    items.forEach(function (it, i) {
+      var li = el('li', 'ds-hv__row'); li.setAttribute('data-directional-hover-item', '');
+      li.innerHTML = '<div data-directional-hover-tile class="ds-hv__tile-bg"></div><span class="ds-hv__n">' + pad(i + 1) + '</span><span class="ds-hv__t"></span>';
+      li.lastChild.textContent = it.name; list.appendChild(li);
+      var im = img(it, '24vw'); pic.appendChild(im); imgs.push(im);
+      li.addEventListener('pointerenter', function () { hold = true; set(i); });
+    });
+    list.addEventListener('pointerleave', function () { hold = false; });
+    root.appendChild(pic); root.appendChild(list);
+    // Osmo "Directional List Hover" (type y): the red tile comes in from the edge the cursor crossed and leaves the same way
+    list.setAttribute('data-directional-hover', ''); list.setAttribute('data-type', 'y');
+    (function initDirectionalListHover() {
+      var directionMap = { top: 'translateY(-102%)', bottom: 'translateY(102%)', left: 'translateX(-102%)', right: 'translateX(102%)' }; // 102: no 1px sliver at the row's edge
+      var type = list.getAttribute('data-type') || 'all';
+      [].forEach.call(list.querySelectorAll('[data-directional-hover-item]'), function (item) {
+        var tile = item.querySelector('[data-directional-hover-tile]');
+        if (!tile) return;
+        item.addEventListener('mouseenter', function (e) {
+          var dir = getDirection(e, item, type);
+          tile.style.transition = 'none';
+          tile.style.transform = directionMap[dir] || 'translate(0, 0)';
+          void tile.offsetHeight;
+          tile.style.transition = '';
+          tile.style.transform = 'translate(0%, 0%)';
+          item.setAttribute('data-status', 'enter-' + dir);
+        });
+        item.addEventListener('mouseleave', function (e) {
+          var dir = getDirection(e, item, type);
+          item.setAttribute('data-status', 'leave-' + dir);
+          tile.style.transform = directionMap[dir] || 'translate(0, 0)';
+        });
+      });
+      function getDirection(event, el, type) {
+        var r = el.getBoundingClientRect(), x = event.clientX - r.left, y = event.clientY - r.top, w = r.width, h = r.height;
+        if (type === 'y') return y < h / 2 ? 'top' : 'bottom';
+        if (type === 'x') return x < w / 2 ? 'left' : 'right';
+        var d = { top: y, right: w - x, bottom: h - y, left: x };
+        return Object.keys(d).reduce(function (a, b) { return d[a] < d[b] ? a : b; });
+      }
+    })();
+    var cur = -1, hold = false;
+    function set(i) {
+      if (i === cur) return;
+      if (cur > -1) { list.children[cur].classList.remove('is-on'); imgs[cur].classList.remove('is-on'); }
+      cur = i; list.children[i].classList.add('is-on'); imgs[i].classList.add('is-on');
+      pic.style.setProperty('--y', list.children[i].offsetTop + list.children[i].offsetHeight / 2 + 'px');
+    }
+    set(0);
+    if (!reduce) setInterval(function () { if (!hold) set((cur + 1) % items.length); }, 1800);
+  }
+
+  host.insertBefore(root, host.firstChild);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
 })();
-var cur = -1, hold = false;
-function set(i) {
-if (i === cur) return;
-if (cur > -1) { list.children[cur].classList.remove('is-on'); imgs[cur].classList.remove('is-on'); }
-cur = i; list.children[i].classList.add('is-on'); imgs[i].classList.add('is-on');
-pic.style.setProperty('--y', list.children[i].offsetTop + list.children[i].offsetHeight / 2 + 'px');
-}
-set(0);
-if (!reduce) setInterval(function () { if (!hold) set((cur + 1) % items.length); }, 1800);
-}
-host.insertBefore(root, host.firstChild);
-requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
-})();
+
+
+// Prices by size (S / M / L / XL): Osmo "Image Preview Cursor Follower" (user, 2026-11-19). Hovering a row shows a
+// tattoo of that size from the client's photos in a card that follows the cursor; the photo slides in from below or
+// above depending on the direction. The table has two columns (sizes | prices), so the row is found from the
+// pointer's height. Desktop pointers only; the cards on phones stay as they are. Decorative (aria-hidden).
 (function () {
-var collection = document.querySelector('.cont-price > .grid-price.hidden-m');
-if (!collection || !matchMedia('(hover: hover) and (min-width: 992px)').matches) return;
-var sizes = [].slice.call(collection.querySelectorAll('.wp-info-price.size'));
-var costs = [].slice.call(collection.querySelectorAll('.wp-info-price.cost'));
-if (sizes.length !== 4) return;
-var en = /^\/en(\/|$)/.test(location.pathname);
-var PICS = [
-[__dsC+'natali/natali_other_img_1690.webp', en ? 'Small tattoo, 2 to 3 cm' : 'Kleines Tattoo, 2 bis 3 cm'],
-[__dsC+'natali/natali_other_img_8688.webp', en ? 'Medium tattoo on the forearm' : 'Mittelgroßes Tattoo am Unterarm'],
-[__dsC+'natali/natali_other_img_4751.webp', en ? 'Large colour tattoo on the shoulder' : 'Großes Farbtattoo auf der Schulter'],
-[__dsC+'cases/case12.webp', en ? 'Extra large tattoo across the back' : 'Sehr großes Tattoo über den Rücken']
-];
-var wrap = collection.parentElement;
-wrap.setAttribute('data-follower-wrap', '');
-collection.setAttribute('data-follower-collection', '');
-sizes.forEach(function (cell, i) {
-cell.setAttribute('data-follower-item', '');
-var v = document.createElement('div'); v.className = 'preview-item__visual'; v.setAttribute('data-follower-visual', ''); v.setAttribute('aria-hidden', 'true');
-var im = document.createElement('img'); im.className = 'preview-item__visual-img'; im.src = PICS[i][0]; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
-v.appendChild(im); cell.appendChild(v);
-});
-var follower = document.createElement('div'); follower.className = 'preview-follower'; follower.setAttribute('data-follower-cursor', ''); follower.setAttribute('aria-hidden', 'true');
-var followerInner = document.createElement('div'); followerInner.className = 'preview-follower__inner'; followerInner.setAttribute('data-follower-cursor-inner', '');
-follower.appendChild(followerInner); wrap.appendChild(follower);
-PICS.forEach(function (p) { var i = new Image(); i.src = p[0]; });
-function load(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
-var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-(window.gsap ? Promise.resolve() : load(local ? '/_ds/gsap.min.js' : 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js')).then(initPreviewFollower).catch(function () {});
-function initPreviewFollower() {
-var gsap = window.gsap;
-var prevIndex = null;
-var firstEntry = true;
-var offset = 100; // The animation distance in %
-var duration = 0.5; // The animation duration of all visual transforms
-var ease = 'power2.inOut';
-gsap.set(follower, { xPercent: -50, yPercent: -50 });
-var xTo = gsap.quickTo(follower, 'x', { duration: 0.6, ease: 'power3' });
-var yTo = gsap.quickTo(follower, 'y', { duration: 0.6, ease: 'power3' });
-window.addEventListener('mousemove', function (e) { xTo(e.clientX); yTo(e.clientY); });
-function enter(index) {
-var forward = prevIndex === null || index > prevIndex;
-prevIndex = index;
-follower.querySelectorAll('[data-follower-visual]').forEach(function (el) {
-gsap.killTweensOf(el);
-gsap.to(el, { yPercent: forward ? -offset : offset, duration: duration, ease: ease, overwrite: 'auto', onComplete: function () { el.remove(); } });
-});
-var visual = sizes[index].querySelector('[data-follower-visual]');
-if (!visual) return;
-var clone = visual.cloneNode(true);
-followerInner.appendChild(clone);
-if (!firstEntry) {
-gsap.fromTo(clone, { yPercent: forward ? offset : -offset }, { yPercent: 0, duration: duration, ease: ease, overwrite: 'auto' });
-} else {
-firstEntry = false;
-}
-}
-var cur = -1;
-function rowAt(y) {
-for (var i = 0; i < sizes.length; i++) { var r = sizes[i].getBoundingClientRect(); if (y >= r.top && y < r.bottom) return i; }
-return -1;
-}
-function mark(i) {
-sizes.concat(costs).forEach(function (c) { c.classList.remove('is-hover'); });
-if (i > -1) { sizes[i].classList.add('is-hover'); if (costs[i]) costs[i].classList.add('is-hover'); }
-collection.classList.toggle('has-hover', i > -1);
-}
-collection.addEventListener('mousemove', function (e) {
-var i = rowAt(e.clientY);
-if (i === cur) return;
-if (i === -1) { leaveItem(); } else enter(i);
-cur = i; mark(i);
-});
-function leaveItem() {
-var el = follower.querySelector('[data-follower-visual]');
-if (!el) return;
-gsap.killTweensOf(el);
-gsap.to(el, { yPercent: -offset, duration: duration, ease: ease, overwrite: 'auto', onComplete: function () { el.remove(); } });
-}
-collection.addEventListener('mouseleave', function () {
-follower.querySelectorAll('[data-follower-visual]').forEach(function (el) {
-gsap.killTweensOf(el);
-gsap.delayedCall(duration, function () { el.remove(); });
-});
-firstEntry = true;
-prevIndex = null;
-cur = -1; mark(-1);
-});
-}
+  var collection = document.querySelector('.cont-price > .grid-price.hidden-m');
+  if (!collection || !matchMedia('(hover: hover) and (min-width: 992px)').matches) return;
+  var sizes = [].slice.call(collection.querySelectorAll('.wp-info-price.size'));
+  var costs = [].slice.call(collection.querySelectorAll('.wp-info-price.cost'));
+  if (sizes.length !== 4) return;
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  var PICS = [
+    ['https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_other_img_1690.webp', en ? 'Small tattoo, 2 to 3 cm' : 'Kleines Tattoo, 2 bis 3 cm'],
+    ['https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_other_img_8688.webp', en ? 'Medium tattoo on the forearm' : 'Mittelgroßes Tattoo am Unterarm'],
+    ['https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_other_img_4751.webp', en ? 'Large colour tattoo on the shoulder' : 'Großes Farbtattoo auf der Schulter'],
+    ['https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/cases/case12.webp', en ? 'Extra large tattoo across the back' : 'Sehr großes Tattoo über den Rücken']
+  ];
+  var wrap = collection.parentElement;
+  wrap.setAttribute('data-follower-wrap', '');
+  collection.setAttribute('data-follower-collection', '');
+  sizes.forEach(function (cell, i) {
+    cell.setAttribute('data-follower-item', '');
+    var v = document.createElement('div'); v.className = 'preview-item__visual'; v.setAttribute('data-follower-visual', ''); v.setAttribute('aria-hidden', 'true');
+    var im = document.createElement('img'); im.className = 'preview-item__visual-img'; im.src = PICS[i][0]; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+    v.appendChild(im); cell.appendChild(v);
+  });
+  var follower = document.createElement('div'); follower.className = 'preview-follower'; follower.setAttribute('data-follower-cursor', ''); follower.setAttribute('aria-hidden', 'true');
+  var followerInner = document.createElement('div'); followerInner.className = 'preview-follower__inner'; followerInner.setAttribute('data-follower-cursor-inner', '');
+  follower.appendChild(followerInner); wrap.appendChild(follower);
+  // preload, so the first hover never shows an empty card
+  PICS.forEach(function (p) { var i = new Image(); i.src = p[0]; });
+
+  function load(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  var local = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
+  (window.gsap ? Promise.resolve() : load(local ? '/_ds/gsap.min.js' : 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js')).then(initPreviewFollower).catch(function () {});
+
+  function initPreviewFollower() {
+    var gsap = window.gsap;
+    var prevIndex = null;
+    var firstEntry = true;
+    var offset = 100; // The animation distance in %
+    var duration = 0.5; // The animation duration of all visual transforms
+    var ease = 'power2.inOut';
+    gsap.set(follower, { xPercent: -50, yPercent: -50 });
+    var xTo = gsap.quickTo(follower, 'x', { duration: 0.6, ease: 'power3' });
+    var yTo = gsap.quickTo(follower, 'y', { duration: 0.6, ease: 'power3' });
+    window.addEventListener('mousemove', function (e) { xTo(e.clientX); yTo(e.clientY); });
+
+    function enter(index) {
+      var forward = prevIndex === null || index > prevIndex;
+      prevIndex = index;
+      follower.querySelectorAll('[data-follower-visual]').forEach(function (el) {
+        gsap.killTweensOf(el);
+        gsap.to(el, { yPercent: forward ? -offset : offset, duration: duration, ease: ease, overwrite: 'auto', onComplete: function () { el.remove(); } });
+      });
+      var visual = sizes[index].querySelector('[data-follower-visual]');
+      if (!visual) return;
+      var clone = visual.cloneNode(true);
+      followerInner.appendChild(clone);
+      if (!firstEntry) {
+        gsap.fromTo(clone, { yPercent: forward ? offset : -offset }, { yPercent: 0, duration: duration, ease: ease, overwrite: 'auto' });
+      } else {
+        firstEntry = false;
+      }
+    }
+    // the row under the pointer (both columns), marked for the dimming of the other rows
+    var cur = -1;
+    function rowAt(y) {
+      for (var i = 0; i < sizes.length; i++) { var r = sizes[i].getBoundingClientRect(); if (y >= r.top && y < r.bottom) return i; }
+      return -1;
+    }
+    function mark(i) {
+      sizes.concat(costs).forEach(function (c) { c.classList.remove('is-hover'); });
+      if (i > -1) { sizes[i].classList.add('is-hover'); if (costs[i]) costs[i].classList.add('is-hover'); }
+      collection.classList.toggle('has-hover', i > -1);
+    }
+    collection.addEventListener('mousemove', function (e) {
+      var i = rowAt(e.clientY);
+      if (i === cur) return;
+      if (i === -1) { leaveItem(); } else enter(i);
+      cur = i; mark(i);
+    });
+    function leaveItem() {
+      var el = follower.querySelector('[data-follower-visual]');
+      if (!el) return;
+      gsap.killTweensOf(el);
+      gsap.to(el, { yPercent: -offset, duration: duration, ease: ease, overwrite: 'auto', onComplete: function () { el.remove(); } });
+    }
+    collection.addEventListener('mouseleave', function () {
+      follower.querySelectorAll('[data-follower-visual]').forEach(function (el) {
+        gsap.killTweensOf(el);
+        gsap.delayedCall(duration, function () { el.remove(); });
+      });
+      firstEntry = true;
+      prevIndex = null;
+      cur = -1; mark(-1);
+    });
+  }
 })();
+
+// Smooth scroll like the Domani site (user, 2026-11-19): Lenis 1.3.27, duration 1.2 with an exponential ease-out on the
+// wheel, touch stays native. In-page links travel with an in-out ease, 1.2 s growing with distance up to 2.4 s.
+// Paused while the page itself must not scroll: preloader (html.ds-pre), side sheet (html.ds-panel-open), open menu.
+// Layers that scroll on their own (side sheet, menu, article contents, lightboxes) keep their native scroll.
+// Off with reduced motion. Webflow: one script from jsDelivr, nothing else to set up.
 (function () {
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-if (window.self !== window.top) return; // the article opened inside the side sheet scrolls natively
-var html = document.documentElement;
-var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-var s = document.createElement('script');
-s.src = local ? '/_ds/lenis.min.js' : 'https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js';
-s.async = true;
-s.onload = function () {
-if (!window.Lenis) return;
-var l = new window.Lenis({
-duration: 1.2,
-smoothWheel: true,
-touchMultiplier: 2,
-easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-autoRaf: true,
-prevent: function (node) {
-return !!(node.closest && node.closest('.ds-panel, .w-nav-overlay, .ds-toc__in, .ds-lb, .ds-zoom, .ds-set, [data-lenis-prevent]'));
-}
-});
-window.dsLenis = l;
-var inOutQuart = function (t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; };
-window.dsScrollTo = function (y) {
-y = Math.max(0, y);
-l.start();
-l.scrollTo(y, { duration: Math.min(2.4, 1.2 + Math.abs(y - scrollY) / 6000), easing: inOutQuart, force: true });
-};
-var header = document.querySelector('.header-2026');
-function sync() {
-var hold = html.classList.contains('ds-pre') || html.classList.contains('ds-panel-open') ||
-!!(header && header.querySelector('.burger.w--open'));
-if (hold) l.stop(); else l.start();
-}
-var mo = new MutationObserver(sync);
-mo.observe(html, { attributes: true, attributeFilter: ['class'] });
-if (header) mo.observe(header, { attributes: true, attributeFilter: ['class'], subtree: true });
-sync();
-window.addEventListener('click', function (e) {
-if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-var a = e.target.closest && e.target.closest('a[href*="#"]');
-if (!a || a.closest('.ds-toc') || a.target === '_blank') return;
-var u = new URL(a.href, location.href);
-if (u.pathname !== location.pathname || u.search !== location.search || u.hash.length < 2) return;
-var t = document.getElementById(decodeURIComponent(u.hash.slice(1)));
-if (!t) return;
-e.preventDefault(); e.stopPropagation();
-var off = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
-window.dsScrollTo(t.getBoundingClientRect().top + scrollY - off);
-history.replaceState(null, '', u.hash);
-}, true);
-};
-document.head.appendChild(s);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.self !== window.top) return; // the article opened inside the side sheet scrolls natively
+  var html = document.documentElement;
+  var local = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
+  var s = document.createElement('script');
+  s.src = local ? '/_ds/lenis.min.js' : 'https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js';
+  s.async = true;
+  s.onload = function () {
+    if (!window.Lenis) return;
+    var l = new window.Lenis({
+      duration: 1.2,
+      smoothWheel: true,
+      touchMultiplier: 2,
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      autoRaf: true,
+      prevent: function (node) {
+        return !!(node.closest && node.closest('.ds-panel, .w-nav-overlay, .ds-toc__in, .ds-lb, .ds-zoom, .ds-set, [data-lenis-prevent]'));
+      }
+    });
+    window.dsLenis = l;
+    var inOutQuart = function (t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; };
+    window.dsScrollTo = function (y) {
+      y = Math.max(0, y);
+      l.start();
+      l.scrollTo(y, { duration: Math.min(2.4, 1.2 + Math.abs(y - scrollY) / 6000), easing: inOutQuart, force: true });
+    };
+    // pause while something holds the page still
+    var header = document.querySelector('.header-2026');
+    function sync() {
+      var hold = html.classList.contains('ds-pre') || html.classList.contains('ds-panel-open') ||
+        !!(header && header.querySelector('.burger.w--open'));
+      if (hold) l.stop(); else l.start();
+    }
+    var mo = new MutationObserver(sync);
+    mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+    if (header) mo.observe(header, { attributes: true, attributeFilter: ['class'], subtree: true });
+    sync();
+    // in-page links (#id) take the same travel; runs before Webflow's own hash scroll
+    window.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a || a.closest('.ds-toc') || a.target === '_blank') return;
+      var u = new URL(a.href, location.href);
+      if (u.pathname !== location.pathname || u.search !== location.search || u.hash.length < 2) return;
+      var t = document.getElementById(decodeURIComponent(u.hash.slice(1)));
+      if (!t) return;
+      e.preventDefault(); e.stopPropagation();
+      var off = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+      window.dsScrollTo(t.getBoundingClientRect().top + scrollY - off);
+      history.replaceState(null, '', u.hash);
+    }, true);
+  };
+  document.head.appendChild(s);
 })();
+
+
+// Photo card grids (About Us "Our Services", Tattoo Styles): Large / Small / List switch, Osmo "Layout Grid Flip" and
+// "List/Grid Toggle" (user, 2026-11-19: on every grid built like this). The cards and their text stay in the HTML as
+// they are; the script only wraps each grid and adds the buttons (labels per language).
+// GSAP Flip 3.13 comes from jsDelivr (the local GSAP is 3.13 too); without it the buttons still switch, just without motion.
 (function () {
-var lists = [].filter.call(document.querySelectorAll('.grid-studio._3-column, .grid-studio.gap-mob-10'), function (l) {
-return !l.closest('[data-layout-group]') && l.querySelectorAll(':scope > a.card-serv .bg-card-studio').length >= 8;
-});
-if (!lists.length) return;
-var de = !/^\/en(\/|$)/.test(location.pathname);
-lists.forEach(function (list) {
-var group = list.parentElement;
-group.setAttribute('data-layout-group', ''); group.setAttribute('data-layout-status', 'large');
-var grid = document.createElement('div'); grid.setAttribute('data-layout-grid', ''); grid.className = 'layout-grid';
-var collection = document.createElement('div'); collection.setAttribute('data-layout-grid-collection', ''); collection.className = 'layout-grid__collection';
-list.parentNode.insertBefore(grid, list); grid.appendChild(collection); collection.appendChild(list);
-list.setAttribute('data-layout-grid-list', '');
-[].forEach.call(list.children, function (c) {
-c.setAttribute('data-layout-grid-item', '');
-var h = c.querySelector('h3'); if (h) { h.setAttribute('data-layout-grid-item-title', ''); h.setAttribute('data-list-grid-fade', ''); }
-var m = c.querySelector('.bg-card-studio'); if (m) m.setAttribute('data-list-grid-flip', '');
-var n = c.querySelector('.numb'); if (n) n.setAttribute('data-list-grid-fade', '');
-var d = c.querySelector('.wp-p-card-st'); if (d) d.setAttribute('data-list-grid-fade', '');
-var ln = document.createElement('div'); ln.className = 'list-grid__line'; ln.setAttribute('data-list-grid-fade', 'list'); ln.setAttribute('aria-hidden', 'true'); c.appendChild(ln);
-});
-var bar = document.createElement('div'); bar.className = 'layout-buttons';
-bar.innerHTML =
-'<button type="button" data-layout-button="large" class="layout-btn is--active"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 12 12" fill="none" class="layout-btn__icon" aria-hidden="true"><rect x="1" y="1" width="3.33333" height="3.33333" fill="currentColor"></rect><rect x="1" y="7.60791" width="3.33333" height="3.33333" fill="currentColor"></rect><rect x="7.66797" y="1" width="3.33333" height="3.33333" fill="currentColor"></rect><rect x="7.66797" y="7.60791" width="3.33333" height="3.33333" fill="currentColor"></rect></svg><span class="layout-btn__label">' + (de ? 'Groß' : 'Large') + '</span></button>' +
-'<button type="button" data-layout-button="small" class="layout-btn"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 12 12" fill="none" class="layout-btn__icon" aria-hidden="true"><rect x="1" y="1" width="2.5" height="2.5" fill="currentColor"></rect><rect x="4.75" y="1" width="2.5" height="2.5" fill="currentColor"></rect><rect x="8.5" y="1" width="2.5" height="2.5" fill="currentColor"></rect><rect x="1" y="4.75" width="2.5" height="2.5" fill="currentColor"></rect><rect x="4.75" y="4.75" width="2.5" height="2.5" fill="currentColor"></rect><rect x="8.5" y="4.75" width="2.5" height="2.5" fill="currentColor"></rect><rect x="1" y="8.5" width="2.5" height="2.5" fill="currentColor"></rect><rect x="4.75" y="8.5" width="2.5" height="2.5" fill="currentColor"></rect><rect x="8.5" y="8.5" width="2.5" height="2.5" fill="currentColor"></rect></svg><span class="layout-btn__label">' + (de ? 'Klein' : 'Small') + '</span></button>' +
-'<button type="button" data-layout-button="list" class="layout-btn"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 12 12" fill="none" class="layout-btn__icon" aria-hidden="true"><rect x="1" y="1.5" width="2.5" height="2" fill="currentColor"></rect><rect x="4.75" y="2" width="6.25" height="1" fill="currentColor"></rect><rect x="1" y="5" width="2.5" height="2" fill="currentColor"></rect><rect x="4.75" y="5.5" width="6.25" height="1" fill="currentColor"></rect><rect x="1" y="8.5" width="2.5" height="2" fill="currentColor"></rect><rect x="4.75" y="9" width="6.25" height="1" fill="currentColor"></rect></svg><span class="layout-btn__label">' + (de ? 'Liste' : 'List') + '</span></button>';
-group.insertBefore(bar, grid);
-});
-function load(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
-var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-(window.gsap ? Promise.resolve() : load(local ? '/_ds/gsap.min.js' : 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js'))
-.then(function () { return window.Flip ? null : load(local ? '/_ds/Flip.min.js' : 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js'); })
-.catch(function () {})
-.then(initGridLayoutFlip);
-var listFlip = null, listFade = null;
-function listGridSwitch(root, view, setButtons) {
-var gsap = window.gsap, Flip = window.Flip;
-var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var cornerRadius = function (el) { return parseFloat(getComputedStyle(el).borderTopLeftRadius); };
-var shownIn = function (el, v) { return ["", v].indexOf(el.getAttribute("data-list-grid-fade")) > -1; };
-var fadeTargets = [].slice.call(root.querySelectorAll("[data-list-grid-fade]"));
-var flipElements = [].slice.call(root.querySelectorAll("[data-list-grid-flip]"));
-var fadeIn = fadeTargets.filter(function (el) { return shownIn(el, view); });
-[listFlip, listFade].forEach(function (t) { if (t) { t.progress(1); t.kill(); } }); listFlip = listFade = null;
-gsap.killTweensOf(fadeTargets, "opacity,visibility");
-gsap.killTweensOf(flipElements);
-var opacities = fadeTargets.map(function (el) { return gsap.getProperty(el, "opacity"); });
-var startRadii = flipElements.map(function (el) { return cornerRadius(el) * gsap.getProperty(el, "scaleX"); });
-var state = Flip.getState(flipElements.concat(fadeTargets));
-gsap.set(fadeTargets, { autoAlpha: function (index) { return opacities[index]; } });
-gsap.set(flipElements, { clearProps: "borderRadius" });
-root.setAttribute("data-layout-status", view); setButtons();
-fadeIn = fadeIn.filter(function (el) { return el.getBoundingClientRect().height > 0; });
-if (reduceMotion) {
-gsap.set(fadeTargets, { autoAlpha: function (index, el) { return fadeIn.indexOf(el) > -1 ? 1 : 0; } });
-gsap.set(fadeTargets.filter(function (el) { return el.getAttribute("data-list-grid-fade") === ""; }), { clearProps: "opacity,visibility" });
-return null;
-}
-var endRadii = flipElements.map(cornerRadius);
-listFlip = Flip.from(state, {
-duration: 0.8,
-ease: "expo.inOut",
-scale: true,
-onComplete: function () {
-gsap.set(fadeTargets.filter(function (el) { return fadeIn.indexOf(el) < 0; }), { autoAlpha: 0 });
-if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize();
-}
-});
-flipElements.forEach(function (el, index) {
-gsap.fromTo(el, { borderRadius: startRadii[index] / gsap.getProperty(el, "scaleX") },
-{ borderRadius: endRadii[index], duration: 0.8, ease: "expo.inOut", clearProps: "borderRadius" });
-});
-var tl = listFade = gsap.timeline();
-tl.to(fadeTargets, { autoAlpha: 0, duration: 0.2, ease: "power1.out" })
-.to(fadeIn, { autoAlpha: 1, duration: 0.3, ease: "power1.out", stagger: { amount: 0.2 } }, 0.55)
-.add(function () { gsap.set(fadeTargets.filter(function (el) { return el.getAttribute("data-list-grid-fade") === ""; }), { clearProps: "opacity,visibility" }); });
-return listFlip;
-}
-function initGridLayoutFlip() {
-var lines = document.querySelectorAll('[data-list-grid-fade="list"]');
-if (window.gsap && lines.length) window.gsap.set(lines, { autoAlpha: 0 });
-var gsap = window.gsap, Flip = window.Flip;
-if (gsap && Flip) gsap.registerPlugin(Flip);
-var groups = document.querySelectorAll("[data-layout-group]");
-var ACTIVE_CLASS = "is--active";
-[].forEach.call(groups, function (group) {
-var activeTween = null;
-var buttons = group.querySelectorAll("[data-layout-button]");
-var grid = group.querySelector("[data-layout-grid]");
-var collection = group.querySelector("[data-layout-grid-collection]");
-if (!buttons.length || !grid || !collection) return;
-[].forEach.call(buttons, function (b) { b.setAttribute("aria-pressed", String(b.classList.contains(ACTIVE_CLASS))); });
-[].forEach.call(buttons, function (btn) {
-btn.addEventListener("click", function () {
-var targetLayout = btn.getAttribute("data-layout-button");
-var currentLayout = group.getAttribute("data-layout-status");
-if (currentLayout === targetLayout) return;
-if (activeTween) { var running = activeTween; activeTween = null; running.progress(1); running.kill(); } // finish a running switch first
-[].forEach.call(grid.querySelectorAll("[data-layout-grid-item]"), function (it) {
-["position", "top", "left", "width", "height", "max-width", "max-height", "min-width", "min-height", "grid-area", "padding", "transition", "transform", "translate", "rotate", "scale"].forEach(function (p) { it.style.removeProperty(p); });
-});
-if (gsap) gsap.set(collection, { clearProps: "height" }); group.removeAttribute("data-transitioning");
-[].forEach.call(grid.querySelectorAll("[data-layout-grid-item]"), function (it) {
-var cs = getComputedStyle(it);
-if (cs.visibility === "hidden" || +cs.opacity < 1) { it.style.opacity = "1"; it.style.visibility = "visible"; it.style.transform = "none"; }
-});
-function setButtons() {
-[].forEach.call(buttons, function (b) { var on = b === btn; b.classList.toggle(ACTIVE_CLASS, on); b.setAttribute("aria-pressed", String(on)); });
-}
-if (gsap && Flip && (targetLayout === "list" || currentLayout === "list")) { activeTween = listGridSwitch(group, targetLayout, setButtons); return; }
-if (!gsap || !Flip || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-group.setAttribute("data-layout-status", targetLayout); setButtons();
-if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize();
-return;
-}
-var items = grid.querySelectorAll("[data-layout-grid-item]");
-var state = Flip.getState(items, { simple: true });
-collection.getBoundingClientRect();
-var prevH = collection.offsetHeight;
-group.setAttribute("data-layout-status", targetLayout); setButtons();
-collection.getBoundingClientRect();
-var nextH = collection.offsetHeight;
-gsap.set(collection, { height: prevH });
-var tl = gsap.timeline({
-onStart: function () { group.setAttribute("data-transitioning", "true"); },
-onInterrupt: function () { group.removeAttribute("data-transitioning"); gsap.set(collection, { clearProps: "height" }); },
-onComplete: function () {
-group.removeAttribute("data-transitioning"); gsap.set(collection, { clearProps: "height" });
-if (window.ScrollTrigger && window.ScrollTrigger.refresh) window.ScrollTrigger.refresh();
-if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize();
-activeTween = null;
-}
-});
-tl.add(Flip.from(state, {
-duration: 0.65, ease: "power4.inOut", absolute: true, nested: true, prune: true,
-stagger: targetLayout === "large" ? { each: 0.03, from: "end" } : { each: 0.03, from: "start" }
-}), 0).to(collection, { height: nextH, duration: 0.65, ease: "power4.inOut" }, 0);
-activeTween = tl;
-});
-});
-});
-}
+  var lists = [].filter.call(document.querySelectorAll('.grid-studio._3-column, .grid-studio.gap-mob-10'), function (l) {
+    return !l.closest('[data-layout-group]') && l.querySelectorAll(':scope > a.card-serv .bg-card-studio').length >= 8;
+  });
+  if (!lists.length) return;
+  var de = !/^\/en(\/|$)/.test(location.pathname);
+  lists.forEach(function (list) {
+  var group = list.parentElement;
+  group.setAttribute('data-layout-group', ''); group.setAttribute('data-layout-status', 'large');
+  var grid = document.createElement('div'); grid.setAttribute('data-layout-grid', ''); grid.className = 'layout-grid';
+  var collection = document.createElement('div'); collection.setAttribute('data-layout-grid-collection', ''); collection.className = 'layout-grid__collection';
+  list.parentNode.insertBefore(grid, list); grid.appendChild(collection); collection.appendChild(list);
+  list.setAttribute('data-layout-grid-list', '');
+  [].forEach.call(list.children, function (c) {
+    c.setAttribute('data-layout-grid-item', '');
+    var h = c.querySelector('h3'); if (h) { h.setAttribute('data-layout-grid-item-title', ''); h.setAttribute('data-list-grid-fade', ''); }
+    // List view (Osmo "List/Grid Toggle"): the photo glides, the texts fade
+    var m = c.querySelector('.bg-card-studio'); if (m) m.setAttribute('data-list-grid-flip', '');
+    var n = c.querySelector('.numb'); if (n) n.setAttribute('data-list-grid-fade', '');
+    var d = c.querySelector('.wp-p-card-st'); if (d) d.setAttribute('data-list-grid-fade', '');
+    var ln = document.createElement('div'); ln.className = 'list-grid__line'; ln.setAttribute('data-list-grid-fade', 'list'); ln.setAttribute('aria-hidden', 'true'); c.appendChild(ln);
+  });
+  var bar = document.createElement('div'); bar.className = 'layout-buttons';
+  bar.innerHTML =
+    '<button type="button" data-layout-button="large" class="layout-btn is--active"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 12 12" fill="none" class="layout-btn__icon" aria-hidden="true"><rect x="1" y="1" width="3.33333" height="3.33333" fill="currentColor"></rect><rect x="1" y="7.60791" width="3.33333" height="3.33333" fill="currentColor"></rect><rect x="7.66797" y="1" width="3.33333" height="3.33333" fill="currentColor"></rect><rect x="7.66797" y="7.60791" width="3.33333" height="3.33333" fill="currentColor"></rect></svg><span class="layout-btn__label">' + (de ? 'Groß' : 'Large') + '</span></button>' +
+    '<button type="button" data-layout-button="small" class="layout-btn"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 12 12" fill="none" class="layout-btn__icon" aria-hidden="true"><rect x="1" y="1" width="2.5" height="2.5" fill="currentColor"></rect><rect x="4.75" y="1" width="2.5" height="2.5" fill="currentColor"></rect><rect x="8.5" y="1" width="2.5" height="2.5" fill="currentColor"></rect><rect x="1" y="4.75" width="2.5" height="2.5" fill="currentColor"></rect><rect x="4.75" y="4.75" width="2.5" height="2.5" fill="currentColor"></rect><rect x="8.5" y="4.75" width="2.5" height="2.5" fill="currentColor"></rect><rect x="1" y="8.5" width="2.5" height="2.5" fill="currentColor"></rect><rect x="4.75" y="8.5" width="2.5" height="2.5" fill="currentColor"></rect><rect x="8.5" y="8.5" width="2.5" height="2.5" fill="currentColor"></rect></svg><span class="layout-btn__label">' + (de ? 'Klein' : 'Small') + '</span></button>' +
+    '<button type="button" data-layout-button="list" class="layout-btn"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 12 12" fill="none" class="layout-btn__icon" aria-hidden="true"><rect x="1" y="1.5" width="2.5" height="2" fill="currentColor"></rect><rect x="4.75" y="2" width="6.25" height="1" fill="currentColor"></rect><rect x="1" y="5" width="2.5" height="2" fill="currentColor"></rect><rect x="4.75" y="5.5" width="6.25" height="1" fill="currentColor"></rect><rect x="1" y="8.5" width="2.5" height="2" fill="currentColor"></rect><rect x="4.75" y="9" width="6.25" height="1" fill="currentColor"></rect></svg><span class="layout-btn__label">' + (de ? 'Liste' : 'List') + '</span></button>';
+  group.insertBefore(bar, grid);
+  });
+
+  function load(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  var local = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
+  (window.gsap ? Promise.resolve() : load(local ? '/_ds/gsap.min.js' : 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js'))
+    .then(function () { return window.Flip ? null : load(local ? '/_ds/Flip.min.js' : 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js'); })
+    .catch(function () {})
+    .then(initGridLayoutFlip);
+
+  // Osmo "List/Grid Toggle (Flip)": photos ([data-list-grid-flip]) glide with their corner radius, texts
+  // ([data-list-grid-fade]) fade out first and back in once the photos have landed. A value on the fade attribute
+  // shows the element in that view only (the divider line: list). Same timings as the resource (0.8 s expo.inOut).
+  var listFlip = null, listFade = null;
+  function listGridSwitch(root, view, setButtons) {
+    var gsap = window.gsap, Flip = window.Flip;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cornerRadius = function (el) { return parseFloat(getComputedStyle(el).borderTopLeftRadius); };
+    var shownIn = function (el, v) { return ["", v].indexOf(el.getAttribute("data-list-grid-fade")) > -1; };
+    var fadeTargets = [].slice.call(root.querySelectorAll("[data-list-grid-fade]"));
+    var flipElements = [].slice.call(root.querySelectorAll("[data-list-grid-flip]"));
+    var fadeIn = fadeTargets.filter(function (el) { return shownIn(el, view); });
+    [listFlip, listFade].forEach(function (t) { if (t) { t.progress(1); t.kill(); } }); listFlip = listFade = null;
+    gsap.killTweensOf(fadeTargets, "opacity,visibility");
+    gsap.killTweensOf(flipElements);
+    var opacities = fadeTargets.map(function (el) { return gsap.getProperty(el, "opacity"); });
+    var startRadii = flipElements.map(function (el) { return cornerRadius(el) * gsap.getProperty(el, "scaleX"); });
+    var state = Flip.getState(flipElements.concat(fadeTargets));
+    gsap.set(fadeTargets, { autoAlpha: function (index) { return opacities[index]; } });
+    gsap.set(flipElements, { clearProps: "borderRadius" });
+    root.setAttribute("data-layout-status", view); setButtons();
+    // texts the new view hides by its own CSS (the descriptions in Small) are not faded back in
+    fadeIn = fadeIn.filter(function (el) { return el.getBoundingClientRect().height > 0; });
+    if (reduceMotion) {
+      gsap.set(fadeTargets, { autoAlpha: function (index, el) { return fadeIn.indexOf(el) > -1 ? 1 : 0; } });
+      gsap.set(fadeTargets.filter(function (el) { return el.getAttribute("data-list-grid-fade") === ""; }), { clearProps: "opacity,visibility" });
+      return null;
+    }
+    var endRadii = flipElements.map(cornerRadius);
+    listFlip = Flip.from(state, {
+      duration: 0.8,
+      ease: "expo.inOut",
+      scale: true,
+      onComplete: function () {
+        gsap.set(fadeTargets.filter(function (el) { return fadeIn.indexOf(el) < 0; }), { autoAlpha: 0 });
+        if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize();
+      }
+    });
+    flipElements.forEach(function (el, index) {
+      gsap.fromTo(el, { borderRadius: startRadii[index] / gsap.getProperty(el, "scaleX") },
+        { borderRadius: endRadii[index], duration: 0.8, ease: "expo.inOut", clearProps: "borderRadius" });
+    });
+    var tl = listFade = gsap.timeline();
+    tl.to(fadeTargets, { autoAlpha: 0, duration: 0.2, ease: "power1.out" })
+      .to(fadeIn, { autoAlpha: 1, duration: 0.3, ease: "power1.out", stagger: { amount: 0.2 } }, 0.55)
+      // hand the texts back to the CSS, so a later Large / Small switch styles them as usual
+      .add(function () { gsap.set(fadeTargets.filter(function (el) { return el.getAttribute("data-list-grid-fade") === ""; }), { clearProps: "opacity,visibility" }); });
+    return listFlip;
+  }
+
+  function initGridLayoutFlip() {
+    // the list-only line starts hidden (Osmo: fade targets not shown in the start view)
+    var lines = document.querySelectorAll('[data-list-grid-fade="list"]');
+    if (window.gsap && lines.length) window.gsap.set(lines, { autoAlpha: 0 });
+    var gsap = window.gsap, Flip = window.Flip;
+    if (gsap && Flip) gsap.registerPlugin(Flip);
+    var groups = document.querySelectorAll("[data-layout-group]");
+    var ACTIVE_CLASS = "is--active";
+    [].forEach.call(groups, function (group) {
+      var activeTween = null;
+      var buttons = group.querySelectorAll("[data-layout-button]");
+      var grid = group.querySelector("[data-layout-grid]");
+      var collection = group.querySelector("[data-layout-grid-collection]");
+      if (!buttons.length || !grid || !collection) return;
+      [].forEach.call(buttons, function (b) { b.setAttribute("aria-pressed", String(b.classList.contains(ACTIVE_CLASS))); });
+      [].forEach.call(buttons, function (btn) {
+        btn.addEventListener("click", function () {
+          var targetLayout = btn.getAttribute("data-layout-button");
+          var currentLayout = group.getAttribute("data-layout-status");
+          if (currentLayout === targetLayout) return;
+          if (activeTween) { var running = activeTween; activeTween = null; running.progress(1); running.kill(); } // finish a running switch first
+          // a stopped Flip leaves the cards pinned (absolute, fixed size): hand them back to the grid
+          [].forEach.call(grid.querySelectorAll("[data-layout-grid-item]"), function (it) {
+            ["position", "top", "left", "width", "height", "max-width", "max-height", "min-width", "min-height", "grid-area", "padding", "transition", "transform", "translate", "rotate", "scale"].forEach(function (p) { it.style.removeProperty(p); });
+          });
+          if (gsap) gsap.set(collection, { clearProps: "height" }); group.removeAttribute("data-transitioning");
+          // cards Webflow has not revealed yet (they wait for their scroll-in) show at once: in the other layout they
+          // move into view and would otherwise leave holes
+          [].forEach.call(grid.querySelectorAll("[data-layout-grid-item]"), function (it) {
+            var cs = getComputedStyle(it);
+            if (cs.visibility === "hidden" || +cs.opacity < 1) { it.style.opacity = "1"; it.style.visibility = "visible"; it.style.transform = "none"; }
+          });
+          function setButtons() {
+            [].forEach.call(buttons, function (b) { var on = b === btn; b.classList.toggle(ACTIVE_CLASS, on); b.setAttribute("aria-pressed", String(on)); });
+          }
+          if (gsap && Flip && (targetLayout === "list" || currentLayout === "list")) { activeTween = listGridSwitch(group, targetLayout, setButtons); return; }
+          if (!gsap || !Flip || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            group.setAttribute("data-layout-status", targetLayout); setButtons();
+            if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize();
+            return;
+          }
+          var items = grid.querySelectorAll("[data-layout-grid-item]");
+          var state = Flip.getState(items, { simple: true });
+          collection.getBoundingClientRect();
+          var prevH = collection.offsetHeight;
+          group.setAttribute("data-layout-status", targetLayout); setButtons();
+          collection.getBoundingClientRect();
+          var nextH = collection.offsetHeight;
+          gsap.set(collection, { height: prevH });
+          var tl = gsap.timeline({
+            onStart: function () { group.setAttribute("data-transitioning", "true"); },
+            onInterrupt: function () { group.removeAttribute("data-transitioning"); gsap.set(collection, { clearProps: "height" }); },
+            onComplete: function () {
+              group.removeAttribute("data-transitioning"); gsap.set(collection, { clearProps: "height" });
+              if (window.ScrollTrigger && window.ScrollTrigger.refresh) window.ScrollTrigger.refresh();
+              if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize();
+              activeTween = null;
+            }
+          });
+          tl.add(Flip.from(state, {
+            duration: 0.65, ease: "power4.inOut", absolute: true, nested: true, prune: true,
+            stagger: targetLayout === "large" ? { each: 0.03, from: "end" } : { each: 0.03, from: "start" }
+          }), 0).to(collection, { height: nextH, duration: 0.65, ease: "power4.inOut" }, 0);
+          activeTween = tl;
+        });
+      });
+    });
+  }
 })();
-});
+
+// Portfolio gallery drift removed (Denys 2026-12-07: the middle column slid against its neighbours). portfolio.css staggers the rows.
+
+// Final call block (client edit 50, 2026-12-02; photo picked by Denys 2026-12-04: case04, the wolf forearm): the photo on the
+// right half, fading into black; the heading wraps left of it (global.css .ds-go-vid). In Webflow: an Image in a right-hand Div.
+(function () {
+  var sec = document.querySelector('.section.go');
+  if (!sec) return;
+  var local = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
+  var src = local ? 'https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/cases/case04.webp' : (window.dsGoImage || ''); // on Webflow: the uploaded asset's URL
+  if (!src) return;
+  var box = document.createElement('div'); box.className = 'ds-go-vid'; box.setAttribute('aria-hidden', 'true');
+  var im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.className = 'is-on';
+  box.appendChild(im); sec.insertBefore(box, sec.firstChild); sec.classList.add('ds-go-video');
+})();
+
+
+// Gallery parallax like the Domani site (Denys 2026-12-04, "Portfolio parallax jumps"): each photo moves inside its own frame
+// while the frame is on screen; the photo is scaled 1.25 so the frame never shows an edge. One rAF per scroll.
+// The old Webflow scroll interaction and the reveal both wrote "transform" on the same cells and fought each other (the jump);
+// the cells' transform is now switched off in CSS and the motion runs on the image's own "translate".
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cells = [].slice.call(document.querySelectorAll('.section.galery .wp-im-gal'));
+  if (!cells.length) return;
+  document.documentElement.classList.add('ds-gal-px');
+  var ticking = false, AMT = .1;
+  function frame() {
+    ticking = false;
+    var vh = innerHeight;
+    cells.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))); // 0 entering at the bottom, 1 leaving at the top
+      c.style.setProperty('--px', ((.5 - p) * 2 * AMT * r.height).toFixed(1) + 'px');
+    });
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
+  // A cell has no height until its photo has loaded: place the photo right then, not on the first scroll, or it jumps
+  // (Denys 2026-12-07). Off-screen cells are placed too, so every photo comes in where it belongs.
+  if (window.ResizeObserver) { var ro = new ResizeObserver(frame); cells.forEach(function (c) { ro.observe(c); }); ro.observe(document.body); }
+})();
+
+
+
+/* Kontakt "Schreib uns": the studio photo moves slower than the page (parallax), ±12 % of the block height. */
+(function () {
+  var im = document.querySelector('#book > .cont-new.form > .wp-im-form');
+  if (!im || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var tick = false;
+  function frame() {
+    tick = false;
+    var r = im.getBoundingClientRect(), vh = innerHeight;
+    var p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height))); // 0 entering at the bottom, 1 leaving at the top
+    im.style.setProperty('--py', ((p - .5) * -.24 * r.height).toFixed(1) + 'px');
+  }
+  function req() { if (!tick) { tick = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
+  if (window.ResizeObserver) new ResizeObserver(frame).observe(document.body); // content loaded late: place it at once, not on the first scroll (Denys 2026-12-07)
+})();
+
+/* a <br> the CSS hides (the first element in a heading or paragraph) must not glue two words together
+   ("Künstler<br>hinter" read "Künstlerhinter"): give it a space when the text has none on either side */
+(function () {
+  function run() {
+    [].slice.call(document.querySelectorAll('.main-wrapper :is(h1, h2, h3, h4, p) > br:first-child')).forEach(function (br) {
+      var a = br.previousSibling, b = br.nextSibling;
+      if (!a || !b || a.nodeType !== 3 || !/\S$/.test(a.data) || (b.nodeType === 3 && /^\s/.test(b.data))) return;
+      br.parentNode.insertBefore(document.createTextNode(' '), br);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+/* Background clips in Safari (Denys 04.12, "the video didn't start"): the H.264 mp4 is listed first everywhere now (Safari's
+   WebM path is the unreliable one), and if Safari still refuses to start a muted clip (Low Power Mode, autoplay settings)
+   the first tap, click or key on the page starts every clip that is on screen. */
+(function () {
+  function kick() {
+    [].slice.call(document.querySelectorAll('video')).forEach(function (v) {
+      if (!v.paused || !v.muted) return;
+      var r = v.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight || !r.width) return;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { addEventListener(t, kick, { once: true, passive: true }); });
+})();
+
+/* Single buttons (Denys 04.12): a button whose arrow tile is hidden ("Mehr über unser Studio", KONTAKT, "Alle Bewertungen")
+   is one piece, so all four corners are rounded; only a label with a visible arrow tile beside it keeps the square inner
+   bottom corner. Marked here because the hidden tile is still in the markup. */
+(function () {
+  var sel = ':is(.main-wrapper, .header-2026) a:is(.button, .button-case)';
+  function mark() {
+    [].slice.call(document.querySelectorAll(sel)).forEach(function (a) {
+      var t = a.querySelector(':scope > :is(.button-arrow, .button-arrow-fixed, .button-arrow-case, .arrow-but)');
+      a.classList.toggle('ds-btn-single', !t || !t.getBoundingClientRect().width);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
+  addEventListener('load', mark); addEventListener('resize', function () { clearTimeout(mark.t); mark.t = setTimeout(mark, 150); });
+})();
+
+/* Button labels optically centred in every engine (Denys 04.12, Safari showed them low): where the glyphs sit inside a line
+   box depends on how each browser reads the font's ascent/descent. The engine itself measures the font here (canvas metrics)
+   and every button label is nudged so the middle of its capitals sits on the middle of the button. */
+(function () {
+  var cv = document.createElement('canvas').getContext('2d'), cache = {};
+  function dy(cs) {
+    var f = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    if (f in cache) return cache[f];
+    cv.font = f;
+    var m = cv.measureText('H'), fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent, cap = m.actualBoundingBoxAscent;
+    if (!(fa > 0) || !(cap > 0)) return (cache[f] = 0);
+    // in a line box the content area (ascent + descent) is centred; the capitals' middle sits (fa - fd - cap) / 2 below the box middle
+    return (cache[f] = (fa - fd - cap) / 2 / parseFloat(cs.fontSize));
+  }
+  function run() {
+    [].slice.call(document.querySelectorAll(':is(.main-wrapper, .header-2026) :is(a.button, a.button-case) :is(.main-button, .main-button-case, .main-button-case-dark, .wp-text-but) > div')).forEach(function (el) {
+      var v = dy(getComputedStyle(el));
+      el.style.setProperty('--ds-cap-dy', (-v).toFixed(3) + 'em');
+      el.classList.add('ds-cap-c');
+    });
+  }
+  // Off (Denys 05.12, "the text in the button jumps"): it moved every label after the fonts loaded and again 3.2 s later.
+  // Labels are centred by CSS now, from the first paint (global.css, "Button labels centred by CSS").
+  if (false) (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { run(); setTimeout(run, 3200); });
+})();
+
+/* Denys 06.12 fluid T17: a separator dot never starts a line ("Anfrage · Beratung · Termin · Tattoo" on Leistungen broke
+   before "·" at 390, so line 2 began with the dot). The space before each middle dot becomes a no-break space, so every
+   "Word ·" pair stays together and the line breaks after the dot. The words are unchanged (a no-break space reads as a
+   space for people and search engines). Runs before any script splits text into lines or words.
+   Webflow: type the space before "·" as a no-break space (Option+Space / Shift+Space) in the heading. */
+(function () {
+  function run() {
+    var root = document.querySelector('.main-wrapper') || document.body;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { return / ·/.test(n.data) && !n.parentNode.closest('script, style, textarea, pre, code') ? 1 : 3; }
+    }), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (t) { t.data = t.data.replace(/ +·/g, ' ·'); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+/* Denys 07.12 kopetzki T-K8: the big footer words "blitz" / "tattoo" come in letter by letter, rising from under their
+   baseline, when the footer scrolls into view (kopetzki's footer logo). Motion tokens: --dur-in 1.2s, --e-out, --stagger.
+   The word stays one word for screen readers (aria-label on the word, letters aria-hidden). Reduced motion: no animation.
+   Webflow: split the two words into letter spans (or GSAP SplitText chars) + an Interaction "while scrolling into view". */
+(function () {
+  function run() {
+    var words = document.querySelectorAll('.section-contact :is(.s-h1-contact, .s-h1.contact)');
+    if (!words.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var i0 = 0;
+    [].forEach.call(words, function (w) {
+      var t = w.textContent.trim();
+      if (!t || w.querySelector('.ds-ftl')) return;
+      w.setAttribute('aria-label', t); w.textContent = '';
+      for (var i = 0; i < t.length; i++) {
+        var s = document.createElement('span'); s.className = 'ds-ftl'; s.setAttribute('aria-hidden', 'true');
+        s.style.setProperty('--i', i0++); s.textContent = t[i]; w.appendChild(s);
+      }
+      w.classList.add('ds-ft-split');
+    });
+    var sec = document.querySelector('.section-contact');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { sec.classList.add('ds-ft-in'); io.disconnect(); } });
+    }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
+    io.observe(words[0]);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+
+// "Echte Projekte" slider (client edit 27, Denys 07.12): old and new photos mixed, another order on every visit. Three sets (Natalie's
+// new photos, the client's cases, the old Webflow photos) are each shuffled, then spread evenly, so one set never runs in a row;
+// the first photo is always a new one. Runs before Webflow starts the slider. Webflow: keep the file names (natali_…, case01 …).
+(function () {
+  var mask = document.querySelector('.cont-new.exmpl .slider-case .w-slider-mask');
+  if (!mask) return;
+  var sets = [[], [], []], start = [0, .4, .5];
+  [].forEach.call(mask.querySelectorAll('.w-slide'), function (s) {
+    var im = s.querySelector('img'), src = im ? im.getAttribute('src') || '' : '';
+    sets[/natali_/.test(src) ? 0 : /case\d\d/.test(src) ? 1 : 2].push(s);
+  });
+  var all = [];
+  sets.forEach(function (a, k) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    a.forEach(function (s, n) { all.push({ s: s, at: (n + start[k]) / a.length }); });
+  });
+  all.sort(function (a, b) { return a.at - b.at; });
+  var end = mask.querySelector('.w-slide:last-of-type ~ :not(.w-slide)');
+  all.forEach(function (x) { mask.insertBefore(x.s, end); });
+})();
+
+// Booking button over a red card (Denys 08.12): html gets ds-over-red, global.css turns the button black
+(function () {
+  var b = document.querySelector('.header-2026 a.button.hidden-m'), t = 0;
+  var red = document.querySelectorAll('.card-promotion-red, .page-bl .cms-list > .w-dyn-item:nth-child(3n + 2) .card-blog');
+  var hov = document.querySelectorAll('.ds-tier, .section-club .card-stroke'); // red only under the mouse
+  if (!b || !(red.length + hov.length)) return;
+  function check() {
+    t = 0;
+    var r = b.getBoundingClientRect();
+    function over(el) { var c = el.getBoundingClientRect(); return r.width > 0 && c.top < r.bottom && c.bottom > r.top && c.left < r.right && c.right > r.left; }
+    var on = [].some.call(red, over) || [].some.call(hov, function (el) { return el.matches(':hover') && over(el); });
+    document.documentElement.classList.toggle('ds-over-red', on);
+  }
+  function req() { if (!t) t = requestAnimationFrame(check); }
+  [].forEach.call(hov, function (el) { el.addEventListener('mouseenter', req); el.addEventListener('mouseleave', req); });
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); req();
+})();

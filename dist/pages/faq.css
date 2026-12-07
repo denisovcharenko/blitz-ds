@@ -1,1 +1,64 @@
-.section.qestions{position: relative;height: auto;min-height: 70svh;padding: 0 var(--ds-gutter);overflow: hidden;background-color: var(--ds-black)}.section.qestions>.container{position: static;display: flex;align-items: flex-end;width: 100%;max-width: none;min-height: 70svh;margin: 0;padding: 0}.section.qestions .wrapper-hero-background.faq{inset: 0;width: 100%;height: 100%;filter: grayscale(1);opacity: .35}.section.qestions .cont-hero-text{position: relative;z-index: 1;padding: 0 0 var(--ds-space-12)}.section.qestions h1.hero-about-p.hero-about-p{margin: 0;color: var(--ds-white);font-style: normal;font-size: clamp(4rem,11vw,10rem);line-height: .9;font-weight: 700;letter-spacing: -.04em;text-transform: uppercase}.section.qestions h1 .text-color-red{color: var(--inner-muted)}.section:has(>.cont-new.faq-page){background-color: var(--ds-black);background-image: none;color: var(--ds-white)}.cont-new.faq-page{display: grid;grid-template-columns: 4fr 8fr;gap: var(--ds-space-8);align-items: start}.cont-name-qestions{width: auto;height: 100%}.cont-name-qestions .line-qest{display: none}.wp-name-qestions{top: 7rem;width: auto;gap: 0}.wp-name-qestions .item-qestions{width: auto;margin: 0;padding: var(--ds-space-2) 0;border: 0;border-bottom: 1px solid var(--ds-line-on-dark);color: var(--inner-muted);text-decoration: none;transition: color var(--ds-dur) var(--ds-ease)}.wp-name-qestions .item-qestions::before,.wp-name-qestions .item-qestions::after{content: none}.wp-name-qestions .item-qestions:is(:hover,:focus-visible,.w--current){color: var(--ds-white)}.wp-name-qestions .text-size-38{width: auto;padding: 0;border: 0;color: inherit;font-size: var(--ds-fs-sm);line-height: var(--ds-lh-sm);font-weight: 600;letter-spacing: .02em}.cont-qestion{width: auto;gap: var(--ds-space-12)}.wp-block-qestions{gap: var(--ds-space-3)}.wp-block-qestions h2.text-size-60{margin: 0;color: var(--ds-white);font-family: Ppneuemontreal,Arial,sans-serif;font-size: var(--ds-fs-h3);line-height: var(--ds-lh-h3);font-weight: 600;letter-spacing: -.02em;text-transform: uppercase}.wp-block-qestions h2 em{font-style: normal}.wp-block-qestions .qestion{color: var(--ds-white);border-color: var(--ds-line-on-dark)}.wp-block-qestions .my-qestion.text-color-black{color: var(--ds-white)}.wp-block-qestions :is(.line-plus,.line-plus-vertical).dark{background-color: var(--ds-white)}.wp-block-qestions .answer{color: var(--inner-muted)}.wp-block-qestions .faq{gap: 0}.wp-block-qestions .qestion{padding: var(--ds-space-2) 0;border-bottom: 1px solid var(--ds-line-on-dark)}.wp-block-qestions :is(.my-qestion,.main-qestion){font-size: var(--ds-fs-body);line-height: var(--ds-lh-body);letter-spacing: 0}.wp-name-qestions{position: sticky;top: 7rem}@media screen and (min-width: 992px){.cont-new.faq-page:is(.faq-page,#ds-x){grid-template-columns: calc(var(--off-3) - var(--ds-space-8)) minmax(0,1fr)}}.wp-block-qestions .qestion:is(.qestion,#ds-x){padding: 0;border-bottom: 0}.wp-block-qestions :is(.main-qestion,.my-qestion):is(h3,div,#ds-x):is(h3,div,#ds-x){line-height: 1.4;font-weight: 500}.wp-block-qestions .answer:is(.answer,#ds-x){font-size: var(--ds-fs-sm);line-height: 1.55;font-weight: 400;letter-spacing: 0}
+/* FAQ page, on top of inner.css. Composition, size, colour and motion only; text and links stay. */
+
+/* ---------- Hero: the question marks fade back to grey, the heading grows bottom-left ---------- */
+.section.qestions { position: relative; height: auto; min-height: 70svh; padding: 0 var(--ds-gutter); overflow: hidden; background-color: var(--ds-black); }
+.section.qestions > .container { position: static; display: flex; align-items: flex-end; width: 100%; max-width: none; min-height: 70svh; margin: 0; padding: 0; }
+.section.qestions .wrapper-hero-background.faq { inset: 0; width: 100%; height: 100%; filter: grayscale(1); opacity: .35; }
+.section.qestions .cont-hero-text { position: relative; z-index: 1; padding: 0 0 var(--ds-space-12); }
+.section.qestions h1.hero-about-p.hero-about-p {
+  margin: 0;
+  color: var(--ds-white);
+  font-style: normal;
+  font-size: clamp(4rem, 11vw, 10rem);
+  line-height: .9;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  text-transform: none; /* one heading case on every page, as on home (client edits 1, 22; 2026-12-02) */
+}
+.section.qestions h1 .text-color-red { color: inherit; } /* Denys 07.12: no grey words in headings */
+
+/* ---------- Questions: black, a quiet index on the left, groups with hairlines on the right ---------- */
+.section:has(> .cont-new.faq-page) { background-color: var(--ds-black); background-image: none; color: var(--ds-white); }
+.cont-new.faq-page { display: grid; grid-template-columns: 4fr 8fr; gap: var(--ds-space-8); align-items: start; }
+.cont-name-qestions { width: auto; height: 100%; }
+.cont-name-qestions .line-qest { display: none; }
+.wp-name-qestions { top: 7rem; width: auto; gap: 0; }
+.wp-name-qestions .item-qestions { width: auto; margin: 0; padding: var(--ds-space-2) 0; border: 0; border-bottom: 1px solid var(--ds-line-subtle); color: var(--inner-muted); text-decoration: none; transition: color var(--ds-dur) var(--ds-ease); }
+.wp-name-qestions .item-qestions::before, .wp-name-qestions .item-qestions::after { content: none; }
+.wp-name-qestions .item-qestions:is(:hover, :focus-visible, .w--current) { color: var(--ds-white); }
+.wp-name-qestions .text-size-38 { width: auto; padding: 0; border: 0; color: inherit; font-size: var(--ds-fs-sm); line-height: var(--ds-lh-sm); font-weight: 600; letter-spacing: .02em; }
+.cont-qestion { width: auto; gap: var(--ds-space-12); }
+.wp-block-qestions { gap: var(--ds-space-3); }
+.wp-block-qestions h2.text-size-60 { margin: 0; color: var(--ds-white); font-family: Ppneuemontreal, Arial, sans-serif; font-size: var(--ds-fs-h3); line-height: var(--ds-lh-h3); font-weight: 600; letter-spacing: -.02em; text-transform: uppercase; }
+.wp-block-qestions h2 em { font-style: normal; }
+.wp-block-qestions .qestion { color: var(--ds-white); border-color: var(--ds-line-on-dark); }
+/* The light-page variant of the question sits on top here; on black it has to read white */
+.wp-block-qestions .my-qestion.text-color-black { color: var(--ds-white); }
+.wp-block-qestions :is(.line-plus, .line-plus-vertical).dark { background-color: var(--ds-white); }
+.wp-block-qestions .answer { color: var(--inner-muted); }
+.wp-block-qestions .faq { gap: 0; }
+.wp-block-qestions .qestion { padding: var(--ds-space-2) 0; border-bottom: 1px solid var(--ds-line-subtle); }
+.wp-block-qestions :is(.my-qestion, .main-qestion) { font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); letter-spacing: 0; }
+.wp-name-qestions { position: sticky; top: 7rem; }
+
+/* Template pass: questions start at column 4 (the section-head column), one rule per row as in the FAQ block elsewhere.
+   Backup: ../faq.before-templates.css */
+@media screen and (min-width: 992px) {
+  .cont-new.faq-page:is(.faq-page, #ds-x) { grid-template-columns: calc(var(--off-3) - var(--ds-space-8)) minmax(0, 1fr); }
+}
+.wp-block-qestions .qestion:is(.qestion, #ds-x) { padding: 0; border-bottom: 0; }
+.wp-block-qestions :is(.main-qestion, .my-qestion):is(h3, div, #ds-x):is(h3, div, #ds-x) { line-height: 1.4; font-weight: 500; }
+.wp-block-qestions .answer:is(.answer, #ds-x) { font-size: var(--ds-fs-sm); line-height: 1.55; font-weight: 400; letter-spacing: 0; }
+
+/* Hero photo, Denys 07.12 21:09: studio_dsc04580 (all widths) */
+.wrapper-hero-background.faq:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/interior/studio_dsc04580.webp"); }
+
+/* Index on the left, Denys 07.12: the red line of the blog's contents list (.ds-toc__link) marks the group on screen. Same line, same motion,
+   same 1rem indent. The state .is-active comes from faq.js. */
+@media screen and (min-width: 992px) {
+  .wp-name-qestions .item-qestions:is(a, #ds-x) { position: relative; padding-left: 1rem; }
+  .wp-name-qestions .item-qestions:is(a, #ds-x)::before { content: ""; position: absolute; top: .375rem; bottom: .375rem; left: 0; right: auto; width: 1px; height: auto; background: var(--ds-accent-on-dark, #f6302f); transform: scaleY(0); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+  .wp-name-qestions .item-qestions.is-active:is(a, #ds-x)::before { transform: none; }
+  .wp-name-qestions .item-qestions.w--current:not(.is-active, :hover, :focus-visible):is(a, #ds-x) { color: var(--inner-muted); }
+  .wp-name-qestions .item-qestions.is-active:is(a, #ds-x) { color: var(--ds-white); }
+}

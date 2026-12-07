@@ -1,1 +1,792 @@
-.section :is(.cont-h-serv,.wp-name-s,.cont-new>div:first-child)>.capptalize-aa{font-size: var(--ds-fs-xs);line-height: var(--ds-lh-xs);font-weight: 600;letter-spacing: .02em}.section.dark .capptalize-aa .text-color-black{color: var(--ds-white)}.section.hero-serv-sub{position: relative;display: flex;align-items: flex-end;min-height: 100svh;padding: 0;overflow: hidden;background-color: var(--ds-black)}.section.hero-serv-sub>.container{position: static;box-sizing: border-box;width: 100%;max-width: none;margin: 0;padding: 0 var(--ds-gutter)}.wrapper-hero-background.serv-sub{position: absolute;inset: 0;z-index: 0}.wrapper-hero-background.serv-sub::after{content: "";position: absolute;inset: 0;background: linear-gradient(0deg,rgb(0 0 0 / .92) 0,rgb(0 0 0 / .6) 45%,rgb(0 0 0 / .25) 100%)}.cont-hero-text.serv-sub{position: relative;z-index: 1;display: flex;flex-direction: column;align-items: flex-start;gap: var(--ds-space-6);width: min(100%,58rem);height: auto;padding: 9rem 0 var(--ds-space-12)}.cont-hero-text.serv-sub>div:first-child{display: flex;flex-direction: column;gap: var(--ds-space-4);width: auto}.cont-hero-text.serv-sub h1.hero-about-p{margin: 0;color: var(--ds-white);font-family: Ppneuemontreal,Arial,sans-serif;font-size: clamp(2.5rem,5.2vw,5rem);line-height: .98;font-weight: 700;font-style: normal;letter-spacing: -.03em;text-align: left;text-transform: uppercase}.cont-hero-text.serv-sub h1 em{color: inherit;font-style: normal}.cont-hero-text.serv-sub .wrapper-main-p{width: auto;max-width: 36rem;margin: 0}.cont-hero-text.serv-sub .wrapper-main-p p{margin: 0;color: var(--inner-muted);font-size: var(--ds-fs-body);line-height: var(--ds-lh-body);font-weight: 400;text-transform: none}.wp-but-hero{display: flex;flex-wrap: wrap;gap: var(--ds-space-2);width: auto;margin: 0}.section:is(.offer,.gl-pad):has(>.cont-new.what){background-color: var(--ds-white);background-image: none;color: var(--ds-black)}.cont-new.what{display: grid;grid-template-columns: minmax(0,8fr) minmax(0,4fr);gap: var(--ds-space-6) clamp(2rem,6vw,6rem);align-items: start}.cont-h-serv.sub{display: flex;flex-direction: column;gap: var(--ds-space-4);width: auto;margin: 0}.cont-h-serv.sub .capptalize-aa .text-color-black{color: var(--ds-black)}.wp-h-sub-serv{width: auto;max-width: 46rem}.wp-h-sub-serv .w-richtext h2{margin: 0 0 var(--ds-space-4);font-family: Ppneuemontreal,Arial,sans-serif;font-size: var(--ds-fs-h2);line-height: var(--ds-lh-h2);font-weight: 600;letter-spacing: -.02em;text-transform: uppercase}.wp-h-sub-serv .w-richtext h3{margin: var(--ds-space-8) 0 var(--ds-space-2);font-size: var(--ds-fs-h4);line-height: var(--ds-lh-h4);font-weight: 600;text-transform: uppercase}.wp-h-sub-serv .w-richtext :is(h2,h3) strong{font-weight: inherit}.wp-h-sub-serv .w-richtext p{margin: 0;color: var(--inner-muted-light);font-size: var(--ds-fs-body);line-height: var(--ds-lh-body)}.wp-h-sub-serv .w-richtext p br:last-child{display: none}.card-info{position: sticky;top: 6.5rem;display: flex;flex-direction: column;align-items: stretch;gap: 0;width: auto;margin: 0;padding: var(--ds-space-2) var(--ds-space-4);background-color: var(--ds-black);background-image: none;border-radius: var(--ds-radius);color: var(--ds-white);text-align: left}.card-info .wp-text-info{display: flex;flex-direction: column;align-items: flex-start;gap: var(--ds-space-1);padding: var(--ds-space-3) 0;border-top: 1px solid var(--ds-line-on-dark);text-align: left}.card-info .wp-text-info:first-child{border-top: 0}.card-info .capptalize-aa{color: var(--inner-muted);font-size: var(--ds-fs-xs);line-height: var(--ds-lh-xs);font-weight: 500}.card-info .text-size-38{margin: 0;color: var(--ds-white);font-size: var(--ds-fs-h4);line-height: var(--ds-lh-h4);font-weight: 600;text-align: left}.section.dark{background-color: var(--ds-black);background-image: none;color: var(--ds-white)}.section.gl-pad>.cont-new.go,.cont-new.gap-48:has(>.cont-h-more){display: flex;flex-direction: column;gap: 0}:is(.cont-new.go,.cont-new.gap-48)>.cont-h-more{display: grid;grid-template-columns: minmax(0,7fr) minmax(0,5fr);gap: var(--ds-space-3) clamp(2rem,6vw,6rem);align-items: start;width: 100%;margin: 0;padding: var(--ds-space-8) 0;border-top: 1px solid var(--ds-line-on-light);text-align: left}.section.dark .cont-new.gap-48>.cont-h-more{border-top-color: var(--ds-line-on-dark)}:is(.cont-new.go,.cont-new.gap-48)>.cont-h-more:first-child{padding-top: 0;border-top: 0}:is(.cont-new.go,.cont-new.gap-48)>.cont-h-more:last-child{padding-bottom: 0}.cont-h-more .wp-h-more{grid-column: 1;width: auto;max-width: none;margin: 0}.section .cont-h-more h2.hero-about-p.hero-about-p{font-size: var(--ds-fs-h3);line-height: var(--ds-lh-h3)}.cont-h-more h2 .text-color-red{color: inherit}.cont-h-more .wp-p-more{position: static;grid-column: 2;width: auto;max-width: none;margin: 0;transform: none;text-align: left}.cont-h-more .wp-p-more p{margin: 0;color: var(--inner-muted-light);font-size: var(--ds-fs-body);line-height: var(--ds-lh-body);text-align: left}.section.dark .cont-h-more .wp-p-more p{color: var(--inner-muted)}.section.cust-tattoo{position: relative;padding: var(--inner-block) var(--ds-gutter);background-color: var(--ds-black);background-blend-mode: luminosity;background-position: 0 50%;background-size: cover;color: var(--ds-white)}.section.cust-tattoo::before{content: "";position: absolute;inset: 0;background: linear-gradient(90deg,rgb(0 0 0 / .35) 0,rgb(0 0 0 / .9) 34%,var(--ds-black) 60%)}.section.cust-tattoo>.cont-new.faq{position: relative}.wp-text-faq{display: flex;flex-direction: column;gap: var(--ds-space-3);width: auto;max-width: 46rem;margin: 0}.section.cust-tattoo h2.s-h3-faq{margin: var(--ds-space-6) 0 0;font-size: var(--ds-fs-h3);line-height: var(--ds-lh-h3);text-align: left}.section.cust-tattoo h2.s-h3-faq:first-child{margin-top: 0}.wp-text-faq p{margin: 0;color: var(--inner-muted);font-size: var(--ds-fs-body);line-height: var(--ds-lh-body)}.section.cust-tattoo>.wrapper-button-review{position: relative;inset: auto;display: grid;grid-template-columns: minmax(0,4fr) minmax(0,8fr);gap: var(--ds-space-4);margin: var(--ds-space-6) 0 0}.section.cust-tattoo>.wrapper-button-review.wrapper-button-review{box-sizing: border-box;width: 100%;max-width: none;margin-left: 0;margin-right: 0}.section.cust-tattoo>.wrapper-button-review>a{grid-column: 2;justify-self: start;margin: 0}.cont-new.exmp{display: flex;flex-direction: column;gap: var(--ds-space-6)}.cont-new.exmp>div:first-child{display: flex;flex-direction: column;gap: var(--ds-space-3)}.cont-new.exmp .capptalize-aa .text-color-black{color: var(--ds-black)}.cont-new.exmp .hero-about-p.s-90{font-family: Ppneuemontreal,Arial,sans-serif;font-size: var(--ds-fs-h2);line-height: var(--ds-lh-h2);font-weight: 600;letter-spacing: -.02em;text-transform: uppercase}.cont-new.exmp .hero-about-p strong{font-weight: inherit}.text-cust-border{color: inherit;font-style: normal;-webkit-text-stroke: 0;-webkit-text-fill-color: currentColor}.cont-example{gap: var(--ds-space-2)}.cont-example .example-wp{overflow: hidden;border-radius: var(--ds-radius)}.cont-new.gap-48:has(>.cont-exmp){display: flex;flex-direction: column;gap: var(--ds-space-6)}.wp-name-s.exmp{display: flex;flex-direction: column;gap: var(--ds-space-3)}.wp-name-s.exmp h2.hero-about-p{color: var(--ds-white)}.cont-exmp{display: grid;grid-template-columns: repeat(2,minmax(0,1fr));gap: var(--g,1rem);width: 100%}.cont-exmp .wp-exmp{display: flex;align-items: center;gap: var(--ds-space-2);width: auto;margin: 0;padding: var(--ds-space-2);background-color: var(--ds-surface);border-radius: var(--ds-radius);transform: none}.cont-exmp .wp-im-exmp{flex: 1 1 0;min-width: 0;width: auto;height: auto;aspect-ratio: 4 / 5;overflow: hidden;border: 0;border-radius: var(--ds-radius-nest,.375rem);box-shadow: none;outline: 0}.cont-exmp .wp-im-exmp img{width: 100%;height: 100%;object-fit: cover;transform: scale(1.04)}.cont-exmp .arrow-exmpl{flex: 0 0 auto;width: 1.25rem;height: auto;color: var(--inner-muted)}.cont-exmp .arrow-exmpl svg{display: block;width: 100%;height: auto}.cont-exmp .arrow-exmpl svg :is(path,line,polyline){stroke: currentColor}.cont-exmp .arrow-exmpl svg [fill]:not([fill="none"]){fill: currentColor}.cont-new.centr{display: flex;justify-content: center}.wp-im-gift{width: min(100%,44rem);overflow: hidden;border-radius: var(--ds-radius)}.wp-im-gift img{display: block;width: 100%;height: auto}.cont-new.gap-24{display: flex;flex-direction: column;gap: var(--ds-space-6)}.cont-new.gap-24>div:first-child{display: flex;flex-wrap: wrap;align-items: baseline;gap: var(--ds-space-3) .28em;font-family: Ppneuemontreal,Arial,sans-serif;font-size: var(--ds-fs-h2);line-height: var(--ds-lh-h2);font-weight: 600;letter-spacing: -.02em;text-transform: uppercase}.cont-new.gap-24>div:first-child>.wp-name-s{flex: 0 0 100%;text-transform: none}.cont-new.gap-24 .hero-about-p :is(em,strong){font-style: normal;font-weight: inherit}.section.gl-pad>.cont-new:has(>.grid-serv){display: flex;flex-direction: column;gap: var(--ds-space-6)}.section.gl-pad>.cont-new:has(>.grid-serv)>div:first-child{display: flex;flex-direction: column;gap: var(--ds-space-3)}.section.gl-pad>.cont-new:has(>.grid-serv) .capptalize-aa .text-color-black{color: var(--ds-black)}.section.gl-pad>.cont-new:has(>.grid-serv) h2 strong{font-weight: inherit}.section.gl-pad>.cont-new:has(>.grid-serv) h2 .hidden-d{display: none}.grid-serv.page-tst{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-serv.page-tst .card-serv-new.card-serv-new{grid-template-columns: minmax(0,1fr);min-height: 0;padding: 0}.grid-serv.page-tst .card-serv-new .bg-card-serv{grid-column: 1;grid-row: 1;justify-self: stretch;width: 100%;min-width: 100%;max-width: none;aspect-ratio: 4 / 3;height: auto}.grid-serv.page-tst .card-serv-new .numb-card-serv{grid-column: 1;grid-row: 2}.grid-serv.page-tst .card-serv-new{grid-template-rows: auto auto 1fr}.grid-serv.page-tst .card-serv-new .wp-txt-card-serv{grid-column: 1;grid-row: 3;justify-content: flex-start;padding-top: var(--ds-space-2)}.grid-serv.page-tst .card-serv-new .but-serv{margin-top: auto}@media screen and (max-width: 1023px){.cont-new.what{grid-template-columns: minmax(0,1fr)}.card-info{position: static;grid-row: 1}.grid-serv.page-tst{grid-template-columns: minmax(0,1fr)}.cont-exmp{grid-template-columns: minmax(0,1fr)}}@media screen and (max-width: 767px){.section.hero-serv-sub{display: block;height: auto;min-height: 0;max-height: none}.section.hero-serv-sub>.container{height: auto}.section.hero-serv-sub>.container{display: flex;flex-direction: column}.wrapper-hero-background.serv-sub{position: relative;inset: auto;height: 110vw;margin: 0 calc(var(--ds-gutter) * -1);background-position: 50% 30%;background-size: cover}.wrapper-hero-background.serv-sub::after{background: linear-gradient(0deg,var(--ds-black) 0,rgb(0 0 0 / 0) 40%)}.cont-hero-text.serv-sub{width: 100%;margin-top: -10vw;padding: 0 0 var(--ds-space-8);gap: var(--ds-space-4)}.cont-hero-text.serv-sub h1.hero-about-p{font-size: clamp(2rem,9vw,2.75rem)}.wp-but-hero,.wp-but-hero a.button{width: 100%}:is(.cont-new.go,.cont-new.gap-48)>.cont-h-more{grid-template-columns: minmax(0,1fr);padding: var(--ds-space-6) 0}.cont-h-more .wp-h-more,.cont-h-more .wp-p-more{grid-column: 1}.section.cust-tattoo{background-position: 20% 0}.section.cust-tattoo::before{background: linear-gradient(0deg,var(--ds-black) 0,rgb(0 0 0 / .8) 100%)}.section.cust-tattoo>.wrapper-button-review{grid-template-columns: minmax(0,1fr)}.section.cust-tattoo>.wrapper-button-review>a{grid-column: 1}.cont-exmp .wp-exmp{gap: var(--ds-space-1);padding: var(--ds-space-1)}.grid-serv.page-tst{gap: var(--ds-space-2);scroll-snap-type: x mandatory;scroll-padding-left: 0;-webkit-overflow-scrolling: touch}.grid-serv.page-tst>.card-serv-new{flex: 0 0 78%;width: 78%;scroll-snap-align: start}.cont-exmp .arrow-exmpl{width: 1rem}}.cont-new.what{grid-template-columns: minmax(0,1fr);gap: var(--ds-space-8)}.cont-new.what>.card-info{position: static;order: -1;display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: var(--ds-space-4);padding: var(--ds-space-4)}.cont-new.what>.card-info .wp-text-info{padding: 0;border-top: 0}.cont-new.what>.card-info .wp-text-info + .wp-text-info{padding-left: var(--ds-space-4);border-left: 1px solid var(--ds-line-on-dark)}.cont-new.what .wp-h-sub-serv{max-width: none}.wp-h-sub-serv .w-richtext.w-richtext{display: grid;grid-template-columns: minmax(0,4fr) minmax(0,8fr);column-gap: clamp(2rem,6vw,6rem)}.wp-h-sub-serv .w-richtext>h2{grid-column: 1 / -1;max-width: 60rem}.wp-h-sub-serv .w-richtext>:is(h2 + p,h2 + p + p){grid-column: 1 / -1;max-width: 52rem;margin-bottom: var(--ds-space-8);color: var(--ds-black);font-size: var(--ds-fs-h4);line-height: 1.45}.wp-h-sub-serv .w-richtext>h2 + p:has(+ p){margin-bottom: var(--ds-space-3)}.wp-h-sub-serv .w-richtext>h3{grid-column: 1;margin: 0;padding: var(--ds-space-6) 0;border-top: 1px solid var(--ds-line-on-light);font-size: var(--ds-fs-body);line-height: var(--ds-lh-body)}.wp-h-sub-serv .w-richtext>h3 + p{grid-column: 2;padding: var(--ds-space-6) 0 0;border-top: 1px solid var(--ds-line-on-light)}.wp-h-sub-serv .w-richtext>h3 + p + p{grid-column: 2;padding-top: var(--ds-space-3)}.wp-h-sub-serv .w-richtext>:is(h3 + p,h3 + p + p){max-width: 40rem;padding-bottom: var(--ds-space-6)}.wp-h-sub-serv .w-richtext>h3 + p:has(+ p){padding-bottom: 0}@media screen and (max-width: 767px){.cont-new.what>.card-info{grid-template-columns: minmax(0,1fr)}.cont-new.what>.card-info .wp-text-info + .wp-text-info{padding: var(--ds-space-3) 0 0;border-left: 0;border-top: 1px solid var(--ds-line-on-dark)}.wp-h-sub-serv .w-richtext.w-richtext{grid-template-columns: minmax(0,1fr)}.wp-h-sub-serv .w-richtext>:is(h3,h3 + p,h3 + p + p){grid-column: 1}.wp-h-sub-serv .w-richtext>h3{padding-bottom: var(--ds-space-2)}.wp-h-sub-serv .w-richtext>h3 + p{padding-top: 0;border-top: 0}}.cont-hero-text.serv-sub p.text-size-20,.cont-hero-text.serv-sub .wrapper-main-p p{max-width: 36rem;color: var(--inner-muted);font-size: var(--ds-fs-body);line-height: var(--ds-lh-body)}.cont-hero-text.serv-sub h1 .cust-h{display: inline}.cont-hero-text.serv-sub h1 br{display: none}.cont-hero-text.serv-sub h1 .cust-h>em::before{content: "\A";white-space: pre}.cont-hero-text.serv-sub h1 .cust-h>em,.cont-hero-text.serv-sub h1 .cust-h ~ em{color: var(--inner-muted);font-size: .5em;line-height: 1.1;letter-spacing: -.02em}.wp-h-sub-serv.see-all .wp-text-open{height: auto !important;overflow: visible}.wp-h-sub-serv.see-all .wp-but-open{display: none}.section.cust-tattoo.study .cont-new.faq>div:empty{display: none}.section.cust-tattoo.study>.wrapper-button-review{display: flex;justify-content: flex-start}.section.cust-tattoo.study .cont-new.faq{display: flex;flex-direction: column;gap: var(--ds-space-8)}.section.cust-tattoo.study .wp-text-faq{display: grid;grid-template-columns: repeat(4,minmax(0,1fr));grid-template-rows: auto auto;grid-auto-flow: column;gap: 0 var(--ds-space-2);width: 100%;max-width: none;margin: 0}.section.cust-tattoo.study .wp-text-faq>.text-size-60{margin: 0;padding: var(--ds-space-3) var(--ds-space-3) 0;background-color: var(--ds-surface);border-radius: var(--ds-radius) var(--ds-radius) 0 0;color: var(--ds-white);font-size: var(--ds-fs-h4);line-height: var(--ds-lh-h4);font-weight: 600}.section.cust-tattoo.study .wp-text-faq>p{margin: 0;padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-4);background-color: var(--ds-surface);border-radius: 0 0 var(--ds-radius) var(--ds-radius);color: var(--inner-muted);font-size: var(--ds-fs-sm);line-height: var(--ds-lh-sm)}.section.cust-tattoo.study .txt-price{display: block;margin: var(--ds-space-4) 0 var(--ds-space-3);padding-bottom: var(--ds-space-3);border-bottom: 1px solid var(--ds-line-on-dark);color: var(--ds-white);font-size: var(--ds-fs-h3);line-height: 1;font-weight: 600;text-decoration: none}@media screen and (max-width: 1023px){.section.cust-tattoo.study .wp-text-faq{grid-template-columns: repeat(2,minmax(0,1fr));grid-template-rows: none;grid-auto-flow: row;row-gap: 0}.section.cust-tattoo.study .wp-text-faq>:nth-child(1){grid-area: 1 / 1}.section.cust-tattoo.study .wp-text-faq>:nth-child(2){grid-area: 2 / 1}.section.cust-tattoo.study .wp-text-faq>:nth-child(3){grid-area: 1 / 2}.section.cust-tattoo.study .wp-text-faq>:nth-child(4){grid-area: 2 / 2}.section.cust-tattoo.study .wp-text-faq>:nth-child(5){grid-area: 3 / 1;margin-top: var(--ds-space-2)}.section.cust-tattoo.study .wp-text-faq>:nth-child(6){grid-area: 4 / 1}.section.cust-tattoo.study .wp-text-faq>:nth-child(7){grid-area: 3 / 2;margin-top: var(--ds-space-2)}.section.cust-tattoo.study .wp-text-faq>:nth-child(8){grid-area: 4 / 2}}@media screen and (max-width: 767px){.section.cust-tattoo.study .wp-text-faq{grid-template-columns: minmax(0,1fr)}.section.cust-tattoo.study .wp-text-faq>*{grid-area: auto !important;margin-top: 0 !important}.section.cust-tattoo.study .wp-text-faq>p{margin-bottom: var(--ds-space-2)}}.section.red.gl-pad>.cont-new.gap-24:has(>.card-team):not(:has(>.card-team ~ .card-team)){display: grid;grid-template-columns: minmax(0,1fr) minmax(0,26rem);gap: var(--ds-space-6) clamp(2rem,6vw,6rem);align-items: end}.cont-new.gap-24:not(:has(>.card-team ~ .card-team))>.card-team{min-height: 0;justify-content: flex-start;gap: 0;width: 100%;max-width: none;height: auto;padding: 0;background-color: var(--ds-surface)}.cont-new.gap-24:not(:has(>.card-team ~ .card-team))>.card-team .bg-card-team{position: relative;inset: auto;z-index: auto;width: 100%;aspect-ratio: 4 / 5;height: auto;overflow: hidden}.cont-new.gap-24:not(:has(>.card-team ~ .card-team))>.card-team .bg-card-team img{width: 100%;height: 100%;object-fit: cover}.cont-new.gap-24:not(:has(>.card-team ~ .card-team))>.card-team .cont-text-card-team{position: static;flex: none;height: auto;justify-content: flex-start;align-items: stretch;gap: var(--ds-space-3);padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-4);background: none}.cont-new.gap-24:not(:has(>.card-team ~ .card-team))>.card-team .button{width: 100%}@media screen and (max-width: 767px){.section.red.gl-pad>.cont-new.gap-24:has(>.card-team){grid-template-columns: minmax(0,1fr)}}.ds-hrow{overflow: visible !important;scrollbar-width: none;will-change: transform}.ds-hrow>.card-serv-new{flex: 0 0 clamp(20rem,30vw,28rem);width: clamp(20rem,30vw,28rem)}.ds-hstage{position: sticky;top: 0;box-sizing: border-box;height: 100vh;display: flex;flex-direction: column;justify-content: center;overflow: visible}.ds-hsec{overflow: clip}.page-wrapper:has(.ds-hsec){overflow: clip}.section.faq.cust.cust{background-image: none;background-color: var(--ds-black)}.section.faq.scar:is(.scar,#ds-x):is(.scar,#ds-x),.section.faq:is(.faq,#ds-x):is(.faq,#ds-x){background-image: none}.cont-exmp .wp-exmp.auto{align-self: start}.cont-example .example-wp:is(div,#ds-x):is(div,#ds-x){position: relative;display: flex;align-items: stretch;gap: .5rem;padding: .5rem;height: 41.2vw;max-height: 44rem;background-color: #141414;border: 1px solid rgb(255 255 255 / .06);border-radius: .75rem;overflow: hidden;cursor: auto}.cont-example .example-wp>:is(.im-before-wp,.im-after-wp):is(div,#ds-x){position: relative !important;inset: auto !important;flex: 1 1 0;min-width: 0;width: auto !important;height: auto !important;border-radius: .5rem;overflow: hidden;clip-path: none !important}.cont-example .example-wp>:is(.im-before-wp,.im-after-wp)>img{width: 100%;height: 100%;object-fit: cover;object-position: 50% 50%}.cont-example .example-wp>.line-switch:is(div,#ds-x):is(div,#ds-x){display: none}.cont-example .example-wp::after{content: "";position: absolute;inset: auto;left: 50%;top: 50%;z-index: 2;box-sizing: border-box;width: 3.5rem;height: 3.5rem;padding: 0;margin: 0;transform: translate(-50%,-50%);border-radius: 50%;background: rgb(224 11 11 / .78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 5.5 19.5 12 13 18.5'/%3E%3C/svg%3E") center / 1.25rem no-repeat;-webkit-backdrop-filter: blur(8px);backdrop-filter: blur(8px);pointer-events: none}@media screen and (max-width: 767px){.cont-example .example-wp:is(div,#ds-x):is(div,#ds-x){height: 72vw;gap: .375rem;padding: .375rem}.cont-example .example-wp::after{width: 2.5rem;height: 2.5rem;background-size: 1rem}}@media screen and (min-width: 992px){.section.cust-tattoo .wrapper-button-review:is(div,#ds-x):is(div,#ds-x){display: block;margin-top: var(--ds-space-6)}.section.cust-tattoo .wrapper-button-review>a{display: inline-flex;margin: 0}.section.cust-tattoo .wp-text-faq p:is(p,#ds-x):is(p,#ds-x){margin: 0;color: rgb(255 255 255 / .72)}.section.cust-tattoo .wp-text-faq h2:is(h2,#ds-x):is(h2,#ds-x){margin: 0}.section.cust-tattoo:is(.cust-tattoo,#ds-x):is(.cust-tattoo,#ds-x){background-size: 0 0;background-repeat: no-repeat}.section.cust-tattoo .cont-new.faq:is(.faq,#ds-x):is(.faq,#ds-x){grid-template-columns: var(--span-5) minmax(0,1fr);column-gap: calc(var(--step) + var(--g));align-items: stretch;background-image: inherit;background-size: 0 0;background-repeat: no-repeat}.section.cust-tattoo .cont-new.faq>div:first-child{min-height: 30rem;border-radius: var(--ds-radius);background-image: inherit;background-size: cover;background-position: 30% 50%;background-repeat: no-repeat}.section.cust-tattoo .wp-text-faq:is(div,#ds-x):is(div,#ds-x){justify-content: flex-end;gap: var(--ds-space-3);width: auto;max-width: none}.section.cust-tattoo .wp-text-faq p + h2:is(h2,#ds-x):is(h2,#ds-x){margin-top: var(--ds-space-6)}.section.cust-tattoo .wrapper-button-review>a{margin-left: calc(6 * var(--step))}}.grid-serv.page-tst .card-serv-new:is(.card-serv-new,#ds-x),.grid-serv.page-tst .card-serv-new:is(.card-serv-new,#ds-x):is(:hover,:focus-visible){overflow: visible;background-color: transparent;border-radius: 0}.grid-serv.page-tst .card-serv-new .bg-card-serv:is(.bg-card-serv,#ds-x){overflow: hidden;border-radius: var(--ds-radius,4.762px)}.grid-serv.page-tst .card-serv-new .wp-txt-card-serv:is(.wp-txt-card-serv,#ds-x){padding-left: 0;padding-right: 0;padding-bottom: 0}.grid-serv.page-tst .card-serv-new:is(:hover,:focus-visible) h3{color: var(--ds-accent-on-dark,#ff3b3b)}@media screen and (min-width: 992px){.cont-new.what>.card-info:is(.card-info,#ds-x){grid-template-columns: calc(var(--off-3) - var(--ds-space-4)) var(--off-3) minmax(0,1fr);column-gap: 0;padding-left: 0;padding-right: 0}}.cont-new.centr:has(>.wp-im-gift){display: block}.cont-new.centr>.wp-im-gift:is(.wp-im-gift,#ds-x){--s0: .6;--c0: 30%;--s: calc(var(--s0) + (1 - var(--s0)) * var(--p,1));position: relative;width: 100%;aspect-ratio: 16 / 9;overflow: visible;border-radius: 0;transform: scale(var(--s));transform-origin: 50% 50%;clip-path: inset(0 calc((1 - var(--p,1)) * var(--c0)) round calc(var(--ds-radius,4px) / var(--s)));will-change: transform,clip-path}.cont-new.centr>.wp-im-gift img:is(img,#ds-x){position: absolute;inset: 0;width: 100%;height: 100%;object-fit: cover;object-position: 50% 55%}@media screen and (max-width: 767px){.cont-new.centr>.wp-im-gift:is(.wp-im-gift,#ds-x){--s0: .78;--c0: 10%;aspect-ratio: 4 / 5}}
+/* Service pages (Walk-in, Custom, Cover-up, Auffrischen, Erstberatung, Gutschein, Narben, Ausbildung),
+   on top of inner.css. One template: hero, "Was ist", facts card, statements, gallery, artists,
+   related services, FAQ, call to action. Text, heading order and links stay as they are. */
+
+/* Eyebrow labels: one size everywhere */
+.section :is(.cont-h-serv, .wp-name-s, .cont-new > div:first-child) > .capptalize-aa {
+  font-size: var(--ds-fs-xs);
+  line-height: var(--ds-lh-xs);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.section.dark .capptalize-aa .text-color-black { color: var(--ds-white); }
+
+/* ---------- Hero: the photo darkened, one upright headline, text at the bottom ---------- */
+.section.hero-serv-sub { position: relative; display: flex; align-items: flex-end; min-height: 100svh; padding: 0; overflow: hidden; background-color: var(--ds-black); }
+.section.hero-serv-sub > .container { position: static; box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 0 var(--ds-gutter); }
+.wrapper-hero-background.serv-sub { position: absolute; inset: 0; z-index: 0; }
+.wrapper-hero-background.serv-sub::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(0 0 0 / .92) 0, rgb(0 0 0 / .6) 45%, rgb(0 0 0 / .25) 100%);
+}
+.cont-hero-text.serv-sub {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-6);
+  width: min(100%, 58rem);
+  height: auto;
+  padding: 9rem 0 var(--ds-space-12);
+}
+.cont-hero-text.serv-sub > div:first-child { display: flex; flex-direction: column; gap: var(--ds-space-4); width: auto; }
+.cont-hero-text.serv-sub h1.hero-about-p {
+  margin: 0;
+  color: var(--ds-white);
+  font-family: Ppneuemontreal, Arial, sans-serif;
+  font-size: clamp(2.5rem, 5.2vw, 5rem);
+  line-height: .98;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: -.03em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.cont-hero-text.serv-sub h1 em { color: inherit; font-style: normal; }
+.cont-hero-text.serv-sub .wrapper-main-p { width: auto; max-width: 36rem; margin: 0; }
+.cont-hero-text.serv-sub .wrapper-main-p p {
+  margin: 0;
+  color: var(--inner-muted);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+  font-weight: 400;
+  text-transform: none;
+}
+.wp-but-hero { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); width: auto; margin: 0; }
+
+/* ---------- "Was ist …": the article on the left, the facts card holds still on the right ---------- */
+.section:is(.offer, .gl-pad):has(> .cont-new.what) { background-color: var(--ds-white); background-image: none; color: var(--ds-black); }
+.cont-new.what {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--ds-space-6) clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.cont-h-serv.sub { display: flex; flex-direction: column; gap: var(--ds-space-4); width: auto; margin: 0; }
+.cont-h-serv.sub .capptalize-aa .text-color-black { color: var(--ds-black); }
+.wp-h-sub-serv { width: auto; max-width: 46rem; }
+.wp-h-sub-serv .w-richtext h2 {
+  margin: 0 0 var(--ds-space-4);
+  font-family: Ppneuemontreal, Arial, sans-serif;
+  font-size: var(--ds-fs-h2);
+  line-height: var(--ds-lh-h2);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+.wp-h-sub-serv .w-richtext h3 {
+  margin: var(--ds-space-8) 0 var(--ds-space-2);
+  font-size: var(--ds-fs-h4);
+  line-height: var(--ds-lh-h4);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.wp-h-sub-serv .w-richtext :is(h2, h3) strong { font-weight: inherit; }
+.wp-h-sub-serv .w-richtext p { margin: 0; color: var(--inner-muted-light); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); }
+.wp-h-sub-serv .w-richtext p br:last-child { display: none; } /* an empty line after every paragraph */
+
+.card-info {
+  position: sticky;
+  top: 6.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: auto;
+  margin: 0;
+  padding: var(--ds-space-2) var(--ds-space-4);
+  background-color: var(--ds-black);
+  background-image: none;
+  border-radius: var(--ds-radius);
+  color: var(--ds-white);
+  text-align: left;
+}
+.card-info .wp-text-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-3) 0;
+  border-top: 1px solid var(--ds-line-subtle);
+  text-align: left;
+}
+.card-info .wp-text-info:first-child { border-top: 0; }
+.card-info .capptalize-aa { color: var(--inner-muted); font-size: var(--ds-fs-xs); line-height: var(--ds-lh-xs); font-weight: 500; }
+.card-info .text-size-38 { margin: 0; color: var(--ds-white); font-size: var(--ds-fs-h4); line-height: var(--ds-lh-h4); font-weight: 600; text-align: left; }
+
+/* ---------- Statements: heading left, paragraph right, a hairline between ---------- */
+.section.dark { background-color: var(--ds-black); background-image: none; color: var(--ds-white); }
+.section.gl-pad > .cont-new.go, .cont-new.gap-48:has(> .cont-h-more) { display: flex; flex-direction: column; gap: 0; }
+:is(.cont-new.go, .cont-new.gap-48) > .cont-h-more {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--ds-space-3) clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  width: 100%;
+  margin: 0;
+  padding: var(--ds-space-8) 0;
+  border-top: 1px solid var(--ds-line-subtle-light);
+  text-align: left;
+}
+.section.dark .cont-new.gap-48 > .cont-h-more { border-top-color: var(--ds-line-on-dark); }
+:is(.cont-new.go, .cont-new.gap-48) > .cont-h-more:first-child { padding-top: 0; border-top: 0; }
+:is(.cont-new.go, .cont-new.gap-48) > .cont-h-more:last-child { padding-bottom: 0; }
+.cont-h-more .wp-h-more { grid-column: 1; width: auto; max-width: none; margin: 0; }
+.section .cont-h-more h2.hero-about-p.hero-about-p { font-size: var(--ds-fs-h3); line-height: var(--ds-lh-h3); }
+.cont-h-more h2 .text-color-red { color: inherit; }
+.cont-h-more .wp-p-more { position: static; grid-column: 2; width: auto; max-width: none; margin: 0; transform: none; text-align: left; }
+.cont-h-more .wp-p-more p { margin: 0; color: var(--inner-muted-light); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); text-align: left; }
+.section.dark .cont-h-more .wp-p-more p { color: var(--inner-muted); }
+
+/* ---------- Photo statement (Custom, Ausbildung): black, the photo quiet behind the left column ---------- */
+.section.cust-tattoo {
+  position: relative;
+  padding: var(--inner-block) var(--ds-gutter);
+  background-color: var(--ds-black);
+  background-blend-mode: luminosity;
+  background-position: 0 50%;
+  background-size: cover;
+  color: var(--ds-white);
+}
+.section.cust-tattoo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / .35) 0, rgb(0 0 0 / .9) 34%, var(--ds-black) 60%);
+}
+.section.cust-tattoo > .cont-new.faq { position: relative; }
+.wp-text-faq { display: flex; flex-direction: column; gap: var(--ds-space-3); width: auto; max-width: 46rem; margin: 0; }
+.section.cust-tattoo h2.s-h3-faq { margin: var(--ds-space-6) 0 0; font-size: var(--ds-fs-h3); line-height: var(--ds-lh-h3); text-align: left; }
+.section.cust-tattoo h2.s-h3-faq:first-child { margin-top: 0; }
+.wp-text-faq p { margin: 0; color: var(--inner-muted); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); }
+.section.cust-tattoo > .wrapper-button-review {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--ds-space-4);
+  margin: var(--ds-space-6) 0 0;
+}
+.section.cust-tattoo > .wrapper-button-review.wrapper-button-review { box-sizing: border-box; width: 100%; max-width: none; margin-left: 0; margin-right: 0; }
+.section.cust-tattoo > .wrapper-button-review > a { grid-column: 2; justify-self: start; margin: 0; }
+
+/* ---------- Before / after slider: upright heading, rounded frames ---------- */
+.cont-new.exmp { display: flex; flex-direction: column; gap: var(--ds-space-6); }
+.cont-new.exmp > div:first-child { display: flex; flex-direction: column; gap: var(--ds-space-3); }
+.cont-new.exmp .capptalize-aa .text-color-black { color: var(--ds-black); }
+.cont-new.exmp .hero-about-p.s-90 {
+  font-family: Ppneuemontreal, Arial, sans-serif;
+  font-size: var(--ds-fs-h2);
+  line-height: var(--ds-lh-h2);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+.cont-new.exmp .hero-about-p strong { font-weight: inherit; }
+.text-cust-border { color: inherit; font-style: normal; -webkit-text-stroke: 0; -webkit-text-fill-color: currentColor; }
+.cont-example { gap: var(--ds-space-2); }
+.cont-example .example-wp { overflow: hidden; border-radius: var(--ds-radius); }
+
+/* ---------- Gallery: before → after pairs, two per row, no red frames ---------- */
+.cont-new.gap-48:has(> .cont-exmp) { display: flex; flex-direction: column; gap: var(--ds-space-6); }
+.wp-name-s.exmp { display: flex; flex-direction: column; gap: var(--ds-space-3); }
+.wp-name-s.exmp h2.hero-about-p { color: var(--ds-white); }
+.cont-exmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g, 1rem); width: 100%; }
+.cont-exmp .wp-exmp {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  width: auto;
+  margin: 0;
+  padding: var(--ds-space-2);
+  background-color: var(--ds-surface);
+  border-radius: var(--ds-radius);
+  transform: none;
+}
+.cont-exmp .wp-im-exmp {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ds-radius-nest, .375rem);
+  box-shadow: none;
+  outline: 0;
+}
+.cont-exmp .wp-im-exmp img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); } /* the red frame is painted into the files */
+.cont-exmp .arrow-exmpl { flex: 0 0 auto; width: 1.25rem; height: auto; color: var(--inner-muted); }
+.cont-exmp .arrow-exmpl svg { display: block; width: 100%; height: auto; }
+.cont-exmp .arrow-exmpl svg :is(path, line, polyline) { stroke: currentColor; }
+.cont-exmp .arrow-exmpl svg [fill]:not([fill="none"]) { fill: currentColor; }
+
+/* ---------- Gift voucher photo ---------- */
+.cont-new.centr { display: flex; justify-content: center; }
+.wp-im-gift { width: min(100%, 44rem); overflow: hidden; border-radius: var(--ds-radius); }
+.wp-im-gift img { display: block; width: 100%; height: auto; }
+
+/* ---------- Artists: one heading line, the same cards and dots as Über uns ---------- */
+.cont-new.gap-24 { display: flex; flex-direction: column; gap: var(--ds-space-6); }
+.cont-new.gap-24 > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ds-space-3) .28em;
+  font-family: Ppneuemontreal, Arial, sans-serif;
+  font-size: var(--ds-fs-h2);
+  line-height: var(--ds-lh-h2);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+.cont-new.gap-24 > div:first-child > .wp-name-s { flex: 0 0 100%; text-transform: none; }
+.cont-new.gap-24 .hero-about-p :is(em, strong) { font-style: normal; font-weight: inherit; }
+
+/* ---------- Related services: three cards, picture on top ---------- */
+.section.gl-pad > .cont-new:has(> .grid-serv) { display: flex; flex-direction: column; gap: var(--ds-space-6); }
+.section.gl-pad > .cont-new:has(> .grid-serv) > div:first-child { display: flex; flex-direction: column; gap: var(--ds-space-3); }
+.section.gl-pad > .cont-new:has(> .grid-serv) .capptalize-aa .text-color-black { color: var(--ds-black); }
+.section.gl-pad > .cont-new:has(> .grid-serv) h2 strong { font-weight: inherit; }
+.section.gl-pad > .cont-new:has(> .grid-serv) h2 .hidden-d { display: none; } /* spaces used as an indent */
+.grid-serv.page-tst { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-serv.page-tst .card-serv-new.card-serv-new { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 0; } /* Webflow padded the phone version */
+.grid-serv.page-tst .card-serv-new .bg-card-serv { grid-column: 1; grid-row: 1; justify-self: stretch; width: 100%; min-width: 100%; max-width: none; aspect-ratio: 4 / 3; height: auto; }
+.grid-serv.page-tst .card-serv-new .numb-card-serv { grid-column: 1; grid-row: 2; }
+.grid-serv.page-tst .card-serv-new { grid-template-rows: auto auto 1fr; }
+.grid-serv.page-tst .card-serv-new .wp-txt-card-serv { grid-column: 1; grid-row: 3; justify-content: flex-start; padding-top: var(--ds-space-2); }
+.grid-serv.page-tst .card-serv-new .but-serv { margin-top: auto; }
+
+/* ---------- Tablet ---------- */
+@media screen and (max-width: 1023px) {
+  .cont-new.what { grid-template-columns: minmax(0, 1fr); }
+  .card-info { position: static; grid-row: 1; }
+  .grid-serv.page-tst { grid-template-columns: minmax(0, 1fr); }
+  .cont-exmp { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Phone ---------- */
+@media screen and (max-width: 767px) {
+  /* The photo becomes its own block above the words, so no letter sits on the tattoo */
+  .section.hero-serv-sub { display: block; height: auto; min-height: 0; max-height: none; }
+  .section.hero-serv-sub > .container { height: auto; }
+  .section.hero-serv-sub > .container { display: flex; flex-direction: column; }
+  .wrapper-hero-background.serv-sub { position: relative; inset: auto; height: 110vw; margin: 0 calc(var(--ds-gutter) * -1); background-position: 50% 30%; background-size: cover; }
+  .wrapper-hero-background.serv-sub::after { background: linear-gradient(0deg, var(--ds-black) 0, rgb(0 0 0 / 0) 40%); }
+  .cont-hero-text.serv-sub { width: 100%; margin-top: -10vw; padding: 0 0 var(--ds-space-8); gap: var(--ds-space-4); }
+  .cont-hero-text.serv-sub h1.hero-about-p { font-size: clamp(2rem, 9vw, 2.75rem); }
+  .wp-but-hero, .wp-but-hero a.button { width: 100%; }
+
+  :is(.cont-new.go, .cont-new.gap-48) > .cont-h-more { grid-template-columns: minmax(0, 1fr); padding: var(--ds-space-6) 0; }
+  .cont-h-more .wp-h-more, .cont-h-more .wp-p-more { grid-column: 1; }
+
+  .section.cust-tattoo { background-position: 20% 0; }
+  .section.cust-tattoo::before { background: linear-gradient(0deg, var(--ds-black) 0, rgb(0 0 0 / .8) 100%); }
+  .section.cust-tattoo > .wrapper-button-review { grid-template-columns: minmax(0, 1fr); }
+  .section.cust-tattoo > .wrapper-button-review > a { grid-column: 1; }
+
+  .cont-exmp .wp-exmp { gap: var(--ds-space-1); padding: var(--ds-space-1); }
+  /* Related services: Webflow turns the grid into a swipe row of all nine; one card and a peek of the next */
+  .grid-serv.page-tst { gap: var(--ds-space-2); scroll-snap-type: x mandatory; scroll-padding-left: 0; -webkit-overflow-scrolling: touch; }
+  .grid-serv.page-tst > .card-serv-new { flex: 0 0 78%; width: 78%; scroll-snap-align: start; }
+  .cont-exmp .arrow-exmpl { width: 1rem; }
+}
+
+/* ---------- "Was ist …" read lighter: same words, broken into chapters ----------
+   Facts become one horizontal strip on top; the article runs full width with the lead paragraph large,
+   then every sub-heading on the left and its paragraph on the right, a hairline between chapters. */
+.cont-new.what { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-8); }
+.cont-new.what > .card-info {
+  position: static;
+  order: -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-4);
+}
+.cont-new.what > .card-info .wp-text-info { padding: 0; border-top: 0; }
+.cont-new.what > .card-info .wp-text-info + .wp-text-info { padding-left: var(--ds-space-4); border-left: 1px solid var(--ds-line-subtle); }
+.cont-new.what .wp-h-sub-serv { max-width: none; }
+.wp-h-sub-serv .w-richtext.w-richtext {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: clamp(2rem, 6vw, 6rem);
+}
+.wp-h-sub-serv .w-richtext > h2 { grid-column: 1 / -1; max-width: 60rem; }
+.wp-h-sub-serv .w-richtext > :is(h2 + p, h2 + p + p) {
+  grid-column: 1 / -1;
+  max-width: 52rem;
+  margin-bottom: var(--ds-space-8);
+  color: var(--ds-black);
+  font-size: var(--ds-fs-h4);
+  line-height: 1.45;
+}
+.wp-h-sub-serv .w-richtext > h2 + p:has(+ p) { margin-bottom: var(--ds-space-3); }
+.wp-h-sub-serv .w-richtext > h3 {
+  grid-column: 1;
+  margin: 0;
+  padding: var(--ds-space-6) 0;
+  border-top: 1px solid var(--ds-line-subtle-light);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+}
+.wp-h-sub-serv .w-richtext > h3 + p {
+  grid-column: 2;
+  padding: var(--ds-space-6) 0 0;
+  border-top: 1px solid var(--ds-line-subtle-light);
+}
+.wp-h-sub-serv .w-richtext > h3 + p + p { grid-column: 2; padding-top: var(--ds-space-3); }
+.wp-h-sub-serv .w-richtext > :is(h3 + p, h3 + p + p) { max-width: 40rem; padding-bottom: var(--ds-space-6); }
+.wp-h-sub-serv .w-richtext > h3 + p:has(+ p) { padding-bottom: 0; }
+
+@media screen and (max-width: 767px) {
+  .cont-new.what > .card-info { grid-template-columns: minmax(0, 1fr); }
+  .cont-new.what > .card-info .wp-text-info + .wp-text-info { padding: var(--ds-space-3) 0 0; border-left: 0; border-top: 1px solid var(--ds-line-subtle); }
+  .wp-h-sub-serv .w-richtext.w-richtext { grid-template-columns: minmax(0, 1fr); }
+  .wp-h-sub-serv .w-richtext > :is(h3, h3 + p, h3 + p + p) { grid-column: 1; }
+  .wp-h-sub-serv .w-richtext > h3 { padding-bottom: var(--ds-space-2); }
+  .wp-h-sub-serv .w-richtext > h3 + p { padding-top: 0; border-top: 0; }
+}
+
+/* ---------- Hero: the intro paragraph at body size whatever Webflow class it carries ---------- */
+.cont-hero-text.serv-sub p.text-size-20, .cont-hero-text.serv-sub .wrapper-main-p p { max-width: 36rem; color: var(--inner-muted); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); }
+/* A dash with a forced break made a line of its own: the part after the dash becomes a quieter second line */
+.cont-hero-text.serv-sub h1 .cust-h { display: inline; }
+.cont-hero-text.serv-sub h1 br { display: none; }
+.cont-hero-text.serv-sub h1 .cust-h > em::before { content: "\A"; white-space: pre; }
+.cont-hero-text.serv-sub h1 .cust-h > em, .cont-hero-text.serv-sub h1 .cust-h ~ em { color: var(--inner-muted); font-size: .5em; line-height: 1.1; letter-spacing: -.02em; }
+
+/* ---------- Long intro: shown in full, no half-cut line, no "Alles anzeigen" ---------- */
+.wp-h-sub-serv.see-all .wp-text-open { height: auto !important; overflow: visible; } /* Webflow writes height:200px inline */
+.wp-h-sub-serv.see-all .wp-but-open { display: none; }
+
+/* ---------- Training tiers (client edits 39–41, 2026-12-02): the offer, then four cards.
+   Each card: title, lessons as a bar of theory / practice squares (the timeline), price, benefits, bonus and gift as chips.
+   Hover lifts the card and turns its price red. In Webflow: a Div per tier with these classes, a hover state on .ds-tier. ---------- */
+.section.cust-tattoo.study .cont-new.faq > div:empty { display: none; }
+.section.cust-tattoo.study > .wrapper-button-review { display: flex; justify-content: flex-start; }
+.section.cust-tattoo.study .cont-new.faq { display: flex; flex-direction: column; gap: var(--ds-space-8); }
+.section.cust-tattoo.study .wp-text-faq.ds-tiers { display: flex; flex-direction: column; gap: var(--ds-space-6); width: 100%; max-width: none; margin: 0; }
+.ds-offer {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--ds-space-6);
+  padding: var(--ds-space-6) var(--ds-space-8); border-radius: var(--ds-radius); background: var(--ds-accent); color: var(--ds-white);
+}
+.ds-offer-amt { font-size: var(--ds-fs-h2); line-height: 1; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+.ds-offer .ds-offer-text:is(p, #ds-x) { color: var(--ds-white);
+  margin: 0; font-size: var(--ds-fs-lead); line-height: var(--ds-lh-lead); }
+.ds-offer-text strong { text-transform: uppercase; letter-spacing: .04em; }
+.ds-offer a.button .main-button:is(div, #ds-x) { background-color: var(--ds-white) !important; border-color: var(--ds-white) !important; color: var(--ds-black) !important; }
+.ds-offer a.button:is(:hover, :focus-visible) .main-button:is(div, #ds-x) { background-color: var(--ds-black) !important; border-color: var(--ds-black) !important; color: var(--ds-white) !important; }
+.ds-tier-legend { display: flex; align-items: center; gap: var(--ds-space-2); color: var(--inner-muted); font-size: var(--ds-fs-xs); text-transform: uppercase; letter-spacing: .06em; }
+.ds-tier-legend span { width: 10px; height: 10px; border-radius: 2px; }
+.ds-tier-legend span.ds-p { margin-left: var(--ds-space-4); }
+.ds-tier-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-2); align-items: stretch; }
+.ds-tier {
+  display: flex; flex-direction: column; padding: var(--ds-space-6); border: 1px solid transparent; border-radius: var(--ds-radius);
+  background: var(--ds-surface); color: var(--inner-muted); font-size: var(--ds-fs-sm); line-height: var(--ds-lh-sm);
+  transition: transform var(--ds-dur) var(--ds-ease), border-color var(--ds-dur) var(--ds-ease), background-color var(--ds-dur) var(--ds-ease);
+}
+.ds-tier:hover { transform: translateY(-6px); border-color: var(--ds-accent-on-dark); background: #161616; }
+.ds-tier > .text-size-60 { margin: 0 0 var(--ds-space-2); color: var(--ds-white); font-size: var(--ds-fs-h4); line-height: var(--ds-lh-h4); font-weight: 600; }
+.ds-tier-lessons { margin: 0 0 var(--ds-space-3); }
+.ds-tier-bar, .ds-tier-legend { --t: rgb(255 255 255 / .5); /* alpha .5: the light-box fixer in global.js skips it */ --p: var(--ds-accent-on-dark); }
+.ds-tier-bar { display: flex; flex-wrap: wrap; gap: 3px; }
+.ds-tier-bar span { width: 12px; height: 12px; border-radius: 2px; transform-origin: bottom; transition: transform var(--ds-dur) var(--ds-ease); }
+.ds-tier-bar .ds-t, .ds-tier-legend .ds-t { background: var(--t); }
+.ds-tier-bar .ds-p, .ds-tier-legend .ds-p { background: var(--p); }
+.ds-tier:hover .ds-tier-bar span { transform: scaleY(1.35); }
+.ds-tier .txt-price {
+  margin: var(--ds-space-6) 0 var(--ds-space-4); padding-bottom: var(--ds-space-4); border-bottom: 1px solid var(--ds-line-subtle);
+  color: var(--ds-white); font-size: var(--ds-fs-h3); line-height: 1; font-weight: 600; text-decoration: none; transition: color var(--ds-dur) var(--ds-ease);
+}
+.ds-tier:hover .txt-price { color: var(--ds-accent-on-dark); }
+.ds-tier-label { margin-bottom: var(--ds-space-2); color: var(--ds-white); font-size: var(--ds-fs-xs); text-transform: uppercase; letter-spacing: .06em; }
+.ds-tier-list { margin: 0 0 var(--ds-space-4); padding: 0; list-style: none; }
+.ds-tier-list li { position: relative; padding-left: var(--ds-space-4); margin-bottom: var(--ds-space-1); }
+.ds-tier-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--ds-accent-on-dark); }
+.ds-tier-perk {
+  margin-top: auto; padding: var(--ds-space-3) var(--ds-space-4); border-radius: var(--ds-radius);
+  background: rgb(246 48 47 / .14); border: 1px solid rgb(246 48 47 / .5); color: var(--ds-white);
+}
+.ds-tier-perk span { display: block; margin-bottom: 2px; color: var(--ds-accent-on-dark); font-size: var(--ds-fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+@media screen and (max-width: 1023px) {
+  .ds-tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-offer { grid-template-columns: auto 1fr; }
+  .ds-offer a.button { grid-column: 1 / -1; justify-self: start; }
+}
+@media screen and (max-width: 767px) {
+  .ds-tier-grid { grid-template-columns: minmax(0, 1fr); }
+  .ds-offer { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-3); padding: var(--ds-space-6); }
+  .ds-tier:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ds-tier, .ds-tier-bar span { transition: none; } .ds-tier:hover { transform: none; } }
+
+/* ---------- One artist: heading on the left, the card on the right, name and button under the photo ---------- */
+.section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: var(--ds-space-6) clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team {
+  min-height: 0;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  padding: 0;
+  background-color: var(--ds-surface);
+}
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team { position: relative; inset: auto; z-index: auto; width: 100%; aspect-ratio: 4 / 5; height: auto; overflow: hidden; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team img { width: 100%; height: 100%; object-fit: cover; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .cont-text-card-team { position: static; flex: none; height: auto; justify-content: flex-start; align-items: stretch; gap: var(--ds-space-3); padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-4); background: none; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .button { width: 100%; }
+@media screen and (max-width: 767px) {
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Related services: the page scroll drives the row sideways, no scrollbar (leistungen.js) ---------- */
+.ds-hrow { overflow: visible !important; scrollbar-width: none; will-change: transform; }
+.ds-hrow > .card-serv-new { flex: 0 0 clamp(20rem, 30vw, 28rem); width: clamp(20rem, 30vw, 28rem); }
+.ds-hstage { position: sticky; top: 0; box-sizing: border-box; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: visible; } /* cards run out to the screen edge; the section clips */
+.ds-hsec { overflow: clip; }
+.page-wrapper:has(.ds-hsec) { overflow: clip; } /* hidden made it a scroll box and the stage would not stick */
+
+/* FAQ: plain black. The same sketch already backs the block above, and the neon question marks fought the text */
+.section.faq.cust.cust { background-image: none; background-color: var(--ds-black); }
+
+/* Batch 8 (backup: ../service.before-batch8.css) */
+/* FAQ without its own background picture */
+.section.faq.scar:is(.scar, #ds-x):is(.scar, #ds-x), .section.faq:is(.faq, #ds-x):is(.faq, #ds-x) { background-image: none; }
+/* Three-step example: the card is as tall as its pictures, same small margin on every side */
+.cont-exmp .wp-exmp.auto { align-self: start; }
+/* Before/after (client call 2026-11-17): no drag slider any more. Both photos stand side by side on one
+   dark plate with the red arrow disc on the seam, the same look as the pairs in "Galerie der Werke".
+   CSS only: the slider markup and its script stay; the inline width the script sets is overridden. */
+.cont-example .example-wp:is(div, #ds-x):is(div, #ds-x) {
+  position: relative; display: flex; align-items: stretch; gap: .5rem; padding: .5rem; height: 41.2vw; max-height: 44rem;
+  background-color: var(--c-surface); border: 1px solid var(--c-line); border-radius: .75rem; overflow: hidden; cursor: auto;
+}
+.cont-example .example-wp > :is(.im-before-wp, .im-after-wp):is(div, #ds-x) {
+  position: relative !important; inset: auto !important; flex: 1 1 0; min-width: 0; width: auto !important; height: auto !important;
+  border-radius: .5rem; overflow: hidden; clip-path: none !important;
+}
+.cont-example .example-wp > :is(.im-before-wp, .im-after-wp) > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.cont-example .example-wp > .line-switch:is(div, #ds-x):is(div, #ds-x) { display: none; }
+.cont-example .example-wp::after {
+  content: ""; position: absolute; inset: auto; left: 50%; top: 50%; z-index: 2; box-sizing: border-box; width: 3.5rem; height: 3.5rem; padding: 0; margin: 0; transform: translate(-50%, -50%);
+  border-radius: 50%; background: rgb(224 11 11 / .78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 5.5 19.5 12 13 18.5'/%3E%3C/svg%3E") center / 1.25rem no-repeat;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: none;
+}
+@media screen and (max-width: 767px) {
+  .cont-example .example-wp:is(div, #ds-x):is(div, #ds-x) { height: 72vw; gap: .375rem; padding: .375rem; }
+  .cont-example .example-wp::after { width: 2.5rem; height: 2.5rem; background-size: 1rem; }
+}
+
+/* ==========================================================================
+   "A design that suits you" (.section.cust-tattoo): the section picture is a card in columns 1-5,
+   text and button in columns 7-12. Chosen from four variants; the full set is in
+   ../service.before-blkchoice.css
+   ========================================================================== */
+@media screen and (min-width: 992px) {
+  .section.cust-tattoo .wrapper-button-review:is(div, #ds-x):is(div, #ds-x) { display: block; margin-top: var(--ds-space-6); }
+  .section.cust-tattoo .wrapper-button-review > a { display: inline-flex; margin: 0; }
+  .section.cust-tattoo:not(.study) .wp-text-faq p:is(p, #ds-x):is(p, #ds-x) { margin: 0; color: var(--c-white-muted); }
+  .section.cust-tattoo .wp-text-faq h2:is(h2, #ds-x):is(h2, #ds-x) { margin: 0; }
+  .section.cust-tattoo:is(.cust-tattoo, #ds-x):is(.cust-tattoo, #ds-x) { background-size: 0 0; background-repeat: no-repeat; }
+  .section.cust-tattoo .cont-new.faq:is(.faq, #ds-x):is(.faq, #ds-x) { grid-template-columns: var(--span-5) minmax(0, 1fr); column-gap: calc(var(--step) + var(--g)); align-items: stretch; background-image: inherit; background-size: 0 0; background-repeat: no-repeat; }
+  .section.cust-tattoo .cont-new.faq > div:first-child { min-height: 30rem; border-radius: var(--ds-radius); background-image: inherit; background-size: cover; background-position: 30% 50%; background-repeat: no-repeat; }
+  .section.cust-tattoo:not(.study) .wp-text-faq:is(div, #ds-x):is(div, #ds-x) { justify-content: flex-end; gap: var(--ds-space-3); width: auto; max-width: none; }
+  .section.cust-tattoo .wp-text-faq p + h2:is(h2, #ds-x):is(h2, #ds-x) { margin-top: var(--ds-space-6); }
+  .section.cust-tattoo .wrapper-button-review > a { margin-left: calc(6 * var(--step)); }
+}
+
+/* Related services ("Additional Services"): no grey plate, like the style cards:
+   a rounded picture, then title, text and button on the page itself */
+.grid-serv.page-tst .card-serv-new:is(.card-serv-new, #ds-x),
+.grid-serv.page-tst .card-serv-new:is(.card-serv-new, #ds-x):is(:hover, :focus-visible) { overflow: visible; background-color: transparent; border-radius: 0; }
+.grid-serv.page-tst .card-serv-new .bg-card-serv:is(.bg-card-serv, #ds-x) { overflow: hidden; border-radius: var(--ds-radius, 4.762px); }
+.grid-serv.page-tst .card-serv-new .wp-txt-card-serv:is(.wp-txt-card-serv, #ds-x) { padding-left: 0; padding-right: 0; padding-bottom: 0; }
+.grid-serv.page-tst .card-serv-new:is(:hover, :focus-visible) h3 { color: var(--ds-accent-on-dark, #ff3b3b); }
+
+/* Facts strip: "Preis" starts on the line of the heading under it (column 4), "Tätowierer" the same
+   distance further, so the three facts are evenly spaced; the divider sits one gap before each text */
+@media screen and (min-width: 992px) {
+  .cont-new.what > .card-info:is(.card-info, #ds-x) {
+    grid-template-columns: calc(var(--off-3) - var(--ds-space-4)) var(--off-3) minmax(0, 1fr);
+    column-gap: 0; padding-left: 0; padding-right: 0;
+  }
+}
+
+/* Gift voucher photo: grows on scroll (after Osmo's "Scaling element on scroll"). The photo keeps its final
+   place, so nothing below moves; global.js only feeds --p (0 → 1) and the photo goes from a small upright
+   card to the full content width. Without the script (or with reduced motion) --p is 1: the photo stands full size. */
+.cont-new.centr:has(> .wp-im-gift) { display: block; }
+.cont-new.centr > .wp-im-gift:is(.wp-im-gift, #ds-x) {
+  --s0: .6; --c0: 30%;
+  --s: calc(var(--s0) + (1 - var(--s0)) * var(--p, 1));
+  position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: visible; border-radius: 0;
+  transform: scale(var(--s)); transform-origin: 50% 50%;
+  clip-path: inset(0 calc((1 - var(--p, 1)) * var(--c0)) round calc(var(--ds-radius, 4px) / var(--s)));
+  will-change: transform, clip-path;
+}
+.cont-new.centr > .wp-im-gift img:is(img, #ds-x) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+@media screen and (max-width: 767px) {
+  .cont-new.centr > .wp-im-gift:is(.wp-im-gift, #ds-x) { --s0: .78; --c0: 10%; aspect-ratio: 4 / 5; }
+}
+
+/* client call 2026-11-17: Iryna does not like the drag-to-compare before/after block ("to play with it");
+   the gallery of pairs on cards below stays. Hidden with CSS only, the markup and its text stay on the page. */
+/* only where the pairs gallery has several before/after cards (Cover-up); the scar and touch-up pages keep it, their gallery has one pair */
+/* (was: hidden on Cover-up; now shown everywhere as pairs, see "Before/after" above) */
+
+/* ---------- One artist, desktop (client edits 6 + 29, 2026-12-02): no empty black field. The photo takes ~58 % of the
+   width and fades into black on its left edge (the soft transition the client likes); the heading sits on the left over
+   the fade, name and role under the photo. In Webflow: grid 42 % / 58 %, image 4:3 with a left-to-right gradient overlay. */
+@media screen and (min-width: 992px) {
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); column-gap: 0; align-items: end;
+  }
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) > div:first-child { position: relative; z-index: 1; padding-bottom: var(--ds-space-16); margin-right: 0; padding-right: var(--ds-space-8); }
+  /* QA 29: the heading must end before the photo (no text over the image) */
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team { background-color: transparent; }
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team {
+    aspect-ratio: 4 / 3; border-radius: var(--ds-radius);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%); mask-image: linear-gradient(90deg, transparent 0, #000 38%);
+  }
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team img { object-position: 50% 30%; }
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .cont-text-card-team { padding-left: 38%; }
+}
+
+/* ---------- Gift voucher photo (client edit 38, 2026-12-02): bigger and more of an accent from the start. It used to open as a
+   small card (60 % scale, cut 30 % at the sides) in a field of black; now it starts at 88 % and opens to the full width. ---------- */
+.cont-new.centr > .wp-im-gift:is(.wp-im-gift, #ds-x):is(.wp-im-gift, #ds-x) { --s0: .88; --c0: 8%; }
+
+/* ---------- "weitere Dienstleistungen" (client edit 3, 2026-12-02): every card the same size. The Gutschein card carried
+   Webflow's combo class .big and came out ~25 % larger. In Webflow: remove the "big" combo class from that card. ---------- */
+.ds-hrow > .card-serv-new.big:is(.card-serv-new, #ds-x) { flex: 0 0 clamp(20rem, 30vw, 28rem); width: clamp(20rem, 30vw, 28rem); max-width: none; }
+/* (QA 04.12) Webflow's .zoom.big also sets min-width 40vw (the others 31.4vw), which won over the width above */
+.ds-hrow > .card-serv-new.zoom.big:is(.card-serv-new, #ds-x):is(.card-serv-new, #ds-x) { min-width: 31.4vw; }
+.ds-hrow > .card-serv-new.big .bg-card-serv:is(.bg-card-serv, #ds-x) { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+
+/* Service text rows on the grid (Denys, 2026-12-04, Walk-in Day): the text block spans columns 4-12; questions take
+   columns 4-6, answers 7-12, the gap is the grid gap. In Webflow: rich text grid 9 x 1fr, gap 1rem. */
+@media screen and (min-width: 992px) {
+  .wp-h-sub-serv .w-richtext.w-richtext:is(div, #ds-x) { grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--g); }
+  .wp-h-sub-serv .w-richtext > h3:is(h3, #ds-x) { grid-column: 1 / span 3; }
+  .wp-h-sub-serv .w-richtext > :is(h3 + p, h3 + p + p):is(p, #ds-x) { grid-column: 4 / -1; max-width: none; }
+}
+
+/* "Weitere Dienstleistungen" (Denys, 2026-12-04): the cards in the side-scrolling row all sit on one top line;
+   the Webflow scroll interaction nudged each card by a few px. */
+.ds-hrow > .card-serv-new:is(a, #ds-x) { transform: none !important; }
+
+/* Hero subheading (Denys, 2026-12-04, Ausbildung): the line after the place name is a real subheading right under the
+   H1 (block, half size, muted, tight), not a second line far below; its leading dash stays in the H1 text for search
+   but is not shown. The intro is two short paragraphs. In Webflow: span "h1-sub" inside the H1, display block. */
+.cont-hero-text h1 .ds-h1-sub:is(span, #ds-x) { display: block; margin-top: var(--ds-space-3); color: inherit; font-size: .5em; line-height: 1.1; letter-spacing: -.02em; font-weight: inherit; }
+.cont-hero-text h1 .ds-dash { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cont-hero-text .wrapper-main-p > p + p:is(p, #ds-x) { margin-top: var(--ds-space-3); }
+
+/* Ausbildung tiers (Denys, 2026-12-04): bonus / gift read as a plus, not as an error. A light panel with dark text and
+   a small red tag; Theorie squares are white (full value), Praxis red. In Webflow: perk Div white bg, 4px corners, tag text red. */
+.ds-tier-perk:is(div, p, #ds-x):is(div, p, #ds-x) { background: var(--ds-white) !important; border: 0 !important; border-radius: var(--ds-radius) !important; color: var(--ds-black) !important; }
+.ds-tier-perk:is(div, p, #ds-x) span:is(span, #ds-x) { color: var(--ds-accent, #e00b0b) !important; }
+.ds-tier-bar, .ds-tier-legend { --t: rgb(255 255 255 / .96); } /* alpha < 1: the light-box fixer in global.js leaves it white */
+:is(.ds-tier-bar, .ds-tier-legend) .ds-t:is(span, #ds-x):is(span, #ds-x) { background: var(--c-white) !important; }
+
+/* ---------- One artist (2026-12-04, Denys): name and role sit INSIDE the photo card, bottom-left over a fade, the same as
+   the team slider cards; the card is a taller portrait (columns 8-12) and Nataly's crop keeps her head and the tablet in frame.
+   The button stays under the card. In Webflow: card relative, text block absolute bottom, gradient overlay on the picture. */
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team:is(.card-team, #ds-x):is(.card-team, #ds-x) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--ds-space-4); background: transparent; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team:is(div, #ds-x):is(div, #ds-x) {
+  grid-area: 1 / 1; position: relative; aspect-ratio: 4 / 5; border-radius: var(--ds-radius); -webkit-mask-image: none; mask-image: none;
+}
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team::after {
+  content: ""; position: absolute; inset: 45% 0 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(0deg, rgb(0 0 0 / .82) 0, rgb(0 0 0 / .4) 50%, transparent);
+}
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team img:is(img, #ds-x):is(img, #ds-x):is(img, #ds-x):is(img, #ds-x) { object-position: 50% 24%; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .cont-text-card-team:is(div, #ds-x):is(div, #ds-x) { display: contents; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .wp-text-card-team {
+  grid-area: 1 / 1; align-self: end; position: relative; z-index: 2; padding: var(--ds-space-6); pointer-events: none;
+}
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team > .cont-text-card-team > .button { grid-row: 2; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .wp-text-card-team .text-card-crew { color: var(--c-white); }
+@media screen and (min-width: 992px) {
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)):is(div, #ds-x) {
+    grid-template-columns: minmax(0, 1fr) var(--span-5); column-gap: calc(var(--step) + var(--g)); align-items: end;
+  }
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .cont-text-card-team { padding-left: 0; }
+}
+
+/* Ausbildung (2026-12-04, Denys): the Kontakt button sits on the page centre (the custom-design block's column-7 offset
+   must not reach it); the −200 € offer text runs in two lines */
+.section.cust-tattoo.study .wrapper-button-review:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { display: flex; justify-content: center; }
+.section.cust-tattoo.study .wrapper-button-review > a:is(a, #ds-x):is(a, #ds-x) { margin-left: 0; margin-right: 0; }
+.ds-offer .ds-offer-text:is(p, #ds-x):is(p, #ds-x) { max-width: 26em; }
+
+/* "Ein Design, das zu dir passt" (2026-12-04, Denys): the text starts at the picture's top edge (first heading's cap line on
+   the picture top), the button stays under it; the sketch picture is replaced by Nataly drawing on the tablet (client photo).
+   In Webflow: text column align top, heading margin-top as below, the picture Div gets the new background image. */
+@media screen and (min-width: 992px) {
+  .section.cust-tattoo:not(.study) .wp-text-faq:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { justify-content: flex-start; }
+  .section.cust-tattoo:not(.study) .wp-text-faq > h2:first-child:is(h2, #ds-x):is(h2, #ds-x):is(h2, #ds-x) { margin-top: var(--ds-capfix, calc(.36em - .5lh)); }
+  .section.cust-tattoo:not(.study) .cont-new.faq > div:first-child:is(div, #ds-x) { min-height: 34rem; background-position: 50% 28%; }
+  /* the button's bottom edge sits on the picture's bottom edge: text block top, button bottom, picture between */
+  .section.cust-tattoo:not(.study):is(section, #ds-x):is(section, #ds-x) { display: grid; }
+  .section.cust-tattoo:not(.study) > :is(.cont-new.faq, .wrapper-button-review) { grid-area: 1 / 1; }
+  .section.cust-tattoo:not(.study) > .wrapper-button-review:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { align-self: end; z-index: 1; margin-top: 0; pointer-events: none; }
+  .section.cust-tattoo:not(.study) > .wrapper-button-review > a { pointer-events: auto; }
+}
+.section.cust-tattoo:not(.study) .cont-new.faq > div:first-child:is(div, #ds-x):is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc04956.webp"); }
+.section.cust-tattoo:not(.study):is(section, #ds-x):is(section, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc04956.webp"); }
+.section.cust-tattoo:not(.study) .cont-new.faq > div:first-child { position: relative; overflow: hidden; }
+
+/* "Tätowierer, / die diesen Service anbieten" (2026-12-04): one heading, one style (H2 token), no second size and no gap
+   between the two lines. In Webflow: both Divs get the H2 class, margins 0. */
+.section.red.gl-pad > .cont-new.gap-24 > div:first-child > .hero-about-p:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) {
+  margin: 0; font-size: var(--home-h2); line-height: var(--ds-h2-lh); font-weight: 700; letter-spacing: -.035em;
+}
+.section.red.gl-pad > .cont-new.gap-24 > div:first-child > .hero-about-p :is(em, strong) { font-style: normal; font-weight: inherit; }
+.section.red.gl-pad > .cont-new.gap-24 > div:first-child:has(> .hero-about-p + .hero-about-p):is(div, #ds-x):is(div, #ds-x) { display: block; }
+.section.red.gl-pad > .cont-new.gap-24 > div:first-child > .wp-name-s:is(div, #ds-x):is(div, #ds-x) { margin-bottom: 12px; }
+.section.red.gl-pad > .cont-new.gap-24 > div:first-child > .hero-about-p:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { display: inline; }
+.section.red.gl-pad > .cont-new.gap-24 > div:first-child > .hero-about-p + .hero-about-p::before { content: " "; }
+
+/* Ausbildung tiers, round 2 (Denys 05.12):
+   - the white bonus / gift plate sits 5px in from the card's sides and foot (the card's padding given back);
+   - its tag carries a small gift icon (drawn with a mask, so it takes the tag's colour);
+   - hover: no red outline; the whole card turns red and everything on it inverts to stay readable
+     (white text, white Theorie squares, black Praxis squares, white bullets and rule; the white plate stays as it is). */
+.ds-tier:is(div, #ds-x):is(div, #ds-x) { --tier-pad: var(--ds-space-6); padding: var(--tier-pad); padding-bottom: 4px; } /* 4px + the 1px border = 5px */
+.ds-tier:not(:has(.ds-tier-perk)):is(div, #ds-x):is(div, #ds-x) { padding-bottom: var(--tier-pad); }
+.ds-tier > .ds-tier-perk:is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { margin: auto calc(4px - var(--tier-pad)) 0; }
+.ds-tier-perk span:is(span, #ds-x):is(span, #ds-x) { display: flex; align-items: center; gap: .375rem; }
+.ds-tier-perk span::before {
+  content: ""; flex: none; width: 1em; height: 1em; background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13'/%3E%3Cpath d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/%3E%3Cpath d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13'/%3E%3Cpath d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/%3E%3Cpath d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ds-tier:is(div, #ds-x):is(div, #ds-x) { border-color: transparent; transition: transform var(--ds-dur) var(--ds-ease), background-color var(--ds-dur) var(--ds-ease), color var(--ds-dur) var(--ds-ease); }
+.ds-tier:hover:is(div, #ds-x):is(div, #ds-x) { border-color: transparent; background-color: var(--ds-accent); color: var(--c-white); }
+.ds-tier:hover :is(.text-size-60, .ds-tier-lessons, .ds-tier-label, .ds-tier-list li, .txt-price):is(*, #ds-x):is(*, #ds-x) { color: var(--c-white) !important; }
+.ds-tier:hover .txt-price:is(div, #ds-x):is(div, #ds-x) { border-bottom-color: rgb(255 255 255 / .4); }
+.ds-tier:hover .ds-tier-list li::before { background: var(--c-white); }
+.ds-tier:hover .ds-tier-bar .ds-p:is(span, #ds-x):is(span, #ds-x) { background: var(--c-black) !important; }
+.ds-tier:hover .ds-tier-bar .ds-t:is(span, #ds-x):is(span, #ds-x):is(span, #ds-x) { background: var(--c-white) !important; }
+
+/* Denys 06.12 fluid T10: one artist ("Tätowierer, die diesen Service anbieten", cover-up / Ausbildung) below 992.
+   The shared mobile rule (global.css) stacked it into one full-width column, so on tablets the single portrait was taller
+   than the screen. 768-991: heading and card side by side again, the card 5 of 12 columns; below 768 the stacked card is
+   capped at 26rem (the desktop card width), so it never outgrows one view. Webflow: one-artist grid at Tablet
+   2 columns (1fr, 5 columns); at Mobile Landscape card max-width 26rem. */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)):is(div, #ds-x):is(div, #ds-x) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--span-5)); }
+  .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) > .card-team:is(div, #ds-x):is(div, #ds-x) { grid-row: 1; grid-column: 2; }
+}
+@media screen and (max-width: 767px) {
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team:is(div, a, #ds-x) { max-width: 26rem; }
+}
+
+/* Denys 07.12, panel picks: service page heroes, DE + EN, desktop: text 7 columns wide, 2rem higher.
+   Four pages have their own picks (each from the export he sent on that page, 18:05 to 18:17); the text there is 6 columns wide and the
+   photo runs to the hero's foot:
+   Cover-up     photo 22.webp (20:31, all widths), 9 columns, point 51% 99%
+   Custom       107% of the screen tall, photo 8 columns, point 59% 28%, veils 18% shorter; "A design that suits you" photo 54% 62%,
+                the heading after it 5 columns
+   Touch-up     107% tall, photo dsc05654 (20:41, all widths), 8 columns, zoom 125% at 44% 44%, veils 25% shorter
+   Gift voucher 107% tall, photo img_0869 (20:43), 9 columns, point 42% 85%, veils 25% shorter; short left fade, so the logo on the box stays readable
+   Consultation "Kostenlose Beratung im Studio": heading and text 6 columns each.
+   The same on every service page: the one-artist block has its text on top, without the empty space it carried (64px under the heading,
+   a full heading line above the small tag); crops of three photos in the service cards. --se-gs = the veil shift already in here, for the preview panel only.
+   Webflow: the same numbers on the combo classes (cover / cust / auff / gift) at Desktop. */
+/* Voucher hero photo, all widths, Denys 07.12 20:43 */
+.section.hero-serv-sub .wrapper-hero-background.serv-sub.gift:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/img_0869.webp"); background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; }
+@media screen and (min-width: 992px) {
+  .section.hero-serv-sub .cont-hero-text.serv-sub:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { width: var(--span-7); max-width: none; margin-bottom: 2rem; }
+  .section.hero-serv-sub:has(.serv-sub:is(.cover, .cust, .auff, .gift)) .cont-hero-text.serv-sub:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { width: var(--span-6); }
+  .section.hero-serv-sub:has(.serv-sub:is(.cust, .auff, .gift)):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { min-height: 107svh; }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub:is(.cover, .cust, .auff, .gift):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { top: 0; bottom: auto; height: 100%; max-height: none; }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.cover:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { width: calc(var(--ds-gutter) + 9 * var(--col) + 8 * var(--g)); max-width: none; background-position: 51% 99%; }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.cust:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { --se-gs: -18; width: calc(var(--ds-gutter) + 8 * var(--col) + 7 * var(--g)); max-width: none; background-position: 59% 28%; }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.cust:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background-image: linear-gradient(0deg, #000 -18%, rgb(0 0 0 / .85) 4%, rgb(0 0 0 / .45) 37%, transparent 82%); }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.cust:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::after { background-image: linear-gradient(0deg, rgb(0 0 0 / .92) -18%, rgb(0 0 0 / .6) 27%, rgb(0 0 0 / .25) 82%); }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.auff:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { --se-gs: -25; width: calc(var(--ds-gutter) + 8 * var(--col) + 7 * var(--g)); max-width: none; background-size: max(125%, 89.2svh) auto; background-position: 44% 44%; }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.auff:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background-image: linear-gradient(0deg, #000 -25%, rgb(0 0 0 / .85) -3%, rgb(0 0 0 / .45) 30%, transparent 75%); }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.auff:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::after { background-image: linear-gradient(0deg, rgb(0 0 0 / .92) -25%, rgb(0 0 0 / .6) 20%, rgb(0 0 0 / .25) 75%); }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.gift:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { --se-gs: -25; left: auto; right: 0; width: calc(var(--ds-gutter) + 9 * var(--col) + 8 * var(--g)); max-width: none; background-position: 42% 85%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.gift:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background-image: linear-gradient(0deg, #000 -25%, rgb(0 0 0 / .85) -3%, rgb(0 0 0 / .45) 30%, transparent 75%); }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.gift:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::after { background-image: linear-gradient(0deg, rgb(0 0 0 / .92) -25%, rgb(0 0 0 / .6) 20%, rgb(0 0 0 / .25) 75%); }
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) > div:first-child:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { align-self: start; padding-bottom: 0; }
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) > div:first-child > .wp-name-s:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { display: flex; margin-bottom: 1.25rem; }
+  .section.hero-serv-sub:has(.serv-sub.cons) ~ .section .cont-h-more:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); }
+  .section.cust-tattoo:not(.study) .cont-new.faq > div:first-child:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-position: 54% 62%; }
+  .section.cust-tattoo:not(.study) + .section.gl-pad .wp-h-more:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { width: var(--span-5); max-width: none; }
+  .card-serv-new .bg-card-serv img[src*="dsc05006-2"]:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { object-position: 52% 20%; }
+  .card-serv-new .bg-card-serv img[src*="dsc05151"]:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { object-position: 51% 26%; }
+  .card-serv-new .bg-card-serv img[src*="dsc04990"]:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { object-position: 62% 65%; }
+}
+.section.hero-serv-sub .wrapper-hero-background.serv-sub.cover:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/22.webp"); } /* Cover-up hero photo, Denys 07.12 20:31 */
+/* Consultation hero, Denys 07.12 20:37: photo dsc04956 (all widths); desktop: 8 columns on the right, full height, point 51% 45% */
+.section.hero-serv-sub .wrapper-hero-background.serv-sub.cons:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc04956.webp"); }
+@media screen and (min-width: 992px) {
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.cons:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { left: auto; right: 0; top: 0; bottom: auto; height: 100%; max-height: none; width: calc(var(--ds-gutter) + 8 * var(--col) + 7 * var(--g)); max-width: none; background-position: 51% 45%;
+    --se-gs: -18; filter: brightness(.9); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 35%); mask-image: linear-gradient(90deg, transparent 0, #000 35%); } /* light, left fade and veils as on Custom */
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.cons:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background-image: linear-gradient(0deg, #000 -18%, rgb(0 0 0 / .85) 4%, rgb(0 0 0 / .45) 37%, transparent 82%); }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.cons:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::after { background-image: linear-gradient(0deg, rgb(0 0 0 / .92) -18%, rgb(0 0 0 / .6) 27%, rgb(0 0 0 / .25) 82%); }
+}
+.section.hero-serv-sub .wrapper-hero-background.serv-sub.auff:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc05654.webp"); } /* Touch-up hero photo, Denys 07.12 20:41 */
+/* Training hero, Denys 07.12 23:40: photo ausbildung-hero, graduate with her certificate and Nataly (all widths); desktop (23:44): 9 columns on the right, full height, point 50% 75% */
+.section.hero-serv-sub .wrapper-hero-background.serv-sub.study:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/ausbildung-hero.webp"); }
+@media screen and (min-width: 992px) {
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.study:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { left: auto; right: 0; top: 0; bottom: auto; height: 100%; max-height: none; width: calc(var(--ds-gutter) + 9 * var(--col) + 8 * var(--g)); max-width: none; background-position: 50% 75%; }
+}
+
+/* Training page, Denys 07.12 23:33 */
+/* Lesson squares: always 12 x 12, also on hover (they used to stretch to 16px and jump up into the text); 8px under the text.
+   Webflow: no hover transform on the squares. */
+.ds-tier .ds-tier-bar:is(div, #ds-x):is(div, #ds-x) { margin-top: 8px; }
+.ds-tier .ds-tier-bar span:is(span, #ds-x):is(span, #ds-x) { flex: none; transform: none; transition: none; }
+/* The cursor dot was red on the red card and the red offer, so it ate letters: black there. */
+body:has(:is(.ds-tier, .ds-offer):hover):not(:has(.ds-offer a.button:hover)) .ds-dot:not(.is-close) { background-color: #000; border-color: #000; }
+/* Header over the red offer: "All services" stays in the hero instead of riding over the offer (as on phones);
+   the booking button is black while it passes over the offer (class from leistungen.js). */
+@media screen and (min-width: 992px) {
+  html:has(.ds-offer) .ds-back:is(a, #ds-x):is(a, #ds-x) { position: absolute; top: 5.25rem; height: 2rem; padding: 0 .75rem 0 .625rem; }
+html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-color: #000; border-radius: var(--ds-radius); }
+  html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) > div:is(div, #ds-x):is(div, #ds-x) { background-color: #000 !important; border-color: #000 !important; color: #fff !important; }
+}
+/* Hero photo lighter than the other heroes' dark setting, so both faces and the certificate read; shorter veils, as on Custom. */
+@media screen and (min-width: 768px) {
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.study:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { filter: brightness(1) saturate(.95); }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.study:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background-image: linear-gradient(0deg, #000 -18%, rgb(0 0 0 / .8) 4%, rgb(0 0 0 / .25) 37%, transparent 70%); }
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.study:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::after { background-image: linear-gradient(0deg, rgb(0 0 0 / .85) -18%, rgb(0 0 0 / .3) 27%, rgb(0 0 0 / .1) 82%); }
+}
+@media screen and (min-width: 992px) {
+  .section.hero-serv-sub .wrapper-hero-background.serv-sub.study:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { --se-gs: -18; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 35%); mask-image: linear-gradient(90deg, transparent 0, #000 35%); }
+}
+/* Touch-up page: three facts (touch-up, correction, artist), the correction has a note under its price, so all start at the top. */
+.card-info:has(.ds-info-note) > .wp-text-info:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { align-self: stretch; justify-content: flex-start; align-content: start; }
+.card-info:has(.ds-info-note):is(div, #ds-x):is(div, #ds-x) { align-items: start; }
+.ds-info-note { max-width: 18rem; color: var(--c-white-muted); }
+
+/* Lesson squares on the red card: theory white, practice black (Denys 08.12 00:05); they change colour together with the card (global.css, "Card colour fill") */
+.ds-tier .ds-tier-bar:is(div, #ds-x):is(div, #ds-x) { align-items: center; line-height: 0; }
+.ds-tier .ds-tier-bar span:is(span, #ds-x):is(span, #ds-x):is(span, #ds-x) { transition: background-color var(--dur, .4s) cubic-bezier(.4, 0, .2, 1); }
+
+/* Bonus / gift plate on hover (Denys 08.12 00:03): the 5px gap closes and the plate's own rounding goes, so the white fills the card's foot and
+   takes the card's outer corners. The white grows as a shadow, so no text moves; at rest the plate stays 5px in.
+   Webflow: on card hover, box-shadow 0 0 0 6px white and radius 0 on the plate; overflow hidden on the card. */
+.ds-tier:has(> .ds-tier-perk):is(div, #ds-x):is(div, #ds-x) { clip-path: inset(0 round var(--ds-radius)); }
+.ds-tier > .ds-tier-perk:is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { box-shadow: 0 0 0 0 var(--ds-white); transition: box-shadow var(--dur, .4s) cubic-bezier(.4, 0, .2, 1), border-radius var(--dur, .4s) cubic-bezier(.4, 0, .2, 1); }
+.ds-tier:hover > .ds-tier-perk:is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { box-shadow: 0 0 0 6px var(--ds-white); border-radius: 0 !important; }
+@media (prefers-reduced-motion: reduce) { .ds-tier > .ds-tier-perk:is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { transition: none; } }
+
+/* Training offer bar, Denys 08.12 00:01: the text 3 columns wide, desktop */
+@media screen and (min-width: 992px) { .ds-offer .ds-offer-text:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { width: var(--span-3); max-width: none; } }

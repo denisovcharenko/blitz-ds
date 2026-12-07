@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Build dist/ from the local Blitz copy (blitz-local/site).
+
+    python3 -I tools/build.py <path to blitz-local/site> <version, e.g. v0.2.0>
+
+What it does
+- dist/blitz-ds.css  = _ds/ds.css + type.css + global.css           (every page, <head>)
+- dist/blitz-ds.js   = _ds/global.js without preview-only blocks     (every page, <head>, defer)
+- dist/pages/*.css|js = the per-page files                           (only the pages that use them)
+- dist/media/  = videos/images that live in _ds/ (hero videos, footer, reviews, shop hero)
+- dist/client/ = every /_client/ file the CSS, JS or pages refer to
+- Local paths (/_client/, /_ds/<media>, /_assets/cdn.prod.website-files.com/) become absolute
+  jsDelivr / Webflow CDN URLs pinned to <version>.
+- Never shipped: toggle.js, settings-panel.js, pattern-panel.js, *.before-*, styleguide, _review,
+  and every block in global.js that only runs on localhost / LAN preview hosts.
+"""
+import re, shutil, sys
+from pathlib import Path
+
+SITE = Path(sys.argv[1]).resolve()
+VER = sys.argv[2]
+DS = SITE / "_ds"
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+BASE = f"https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@{VER}/dist/"
+WF_CDN = "https://cdn.prod.website-files.com/"
+MEDIA_EXT = (".mp4", ".webm", ".jpg", ".jpeg", ".png", ".webp", ".svg")
+PAGE_FILES = ["about", "artist", "blog", "club", "faq", "home", "inner", "kontakt", "legal",
+              "leistungen", "portfolio", "post", "preise", "scar", "service", "shop", "stile"]
+LOCAL_GUARD = re.compile(r"if \(!\s*/\^\(localhost")
+
+used_client = set()
+
+
+def rewrite(text):
+    def client(m):
+        used_client.add(m.group(1))
+        return BASE + "client/" + m.group(1)
+    text = re.sub(r"/_client/([A-Za-z0-9_./-]+\.(?:webp|jpg|jpeg|png|mp4|webm))", client, text)
+    # dir prefixes used by JS that builds file names ('/_client/video/price-hero-' + ...)
+    text = re.sub(r"(['\"])/_client/", lambda m: m.group(1) + BASE + "client/", text)
+    text = re.sub(r"/_ds/([A-Za-z0-9_-]+\.(?:webp|jpg|jpeg|png|mp4|webm))",
+                  lambda m: BASE + "media/" + m.group(1), text)
+    text = text.replace("/_assets/cdn.prod.website-files.com/", WF_CDN)
+    return text
+
+
+def strip_preview(js):
+    """Drop top-level IIFEs that return early unless the host is localhost / LAN (preview tools)."""
+    lines = js.split("\n")
+    out, i, dropped = [], 0, 0
+    while i < len(lines):
+        if lines[i].startswith("(function"):
+            j = i
+            while j < len(lines) and not lines[j].startswith("})("):
+                j += 1
+            block = lines[i:j + 1]
+            head = "\n".join(block[:4])
+            if (LOCAL_GUARD.search(head) and "return" in head) or "get('dsf')" in head:
+                # also drop the comment lines right above it
+                while out and out[-1].startswith(("//", "/*", "   ")) and not out[-1].startswith("    "):
+                    out.pop()
+                dropped += 1
+                i = j + 1
+                continue
+            out.extend(block)
+            i = j + 1
+            continue
+        out.append(lines[i])
+        i += 1
+    return "\n".join(out), dropped
+
+
+GRID_TOGGLE = re.compile(r"  // Review aid only: press G.*?\n  \}\);\n", re.S)
+
+
+def main():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    (DIST / "pages").mkdir(parents=True)
+    css = "\n".join((DS / f).read_text(encoding="utf-8") for f in ("ds.css", "type.css", "global.css"))
+    (DIST / "blitz-ds.css").write_text(rewrite(css), encoding="utf-8")
+    js, dropped = strip_preview((DS / "global.js").read_text(encoding="utf-8"))
+    js, n = GRID_TOGGLE.subn("", js)
+    if n != 1:
+        raise SystemExit("grid toggle block not found: check global.js")
+    (DIST / "blitz-ds.js").write_text(rewrite(js), encoding="utf-8")
+    for name in PAGE_FILES:
+        for ext in (".css", ".js"):
+            src = DS / (name + ext)
+            if src.exists():
+                (DIST / "pages" / (name + ext)).write_text(rewrite(src.read_text(encoding="utf-8")), encoding="utf-8")
+    # media from _ds
+    (DIST / "media").mkdir()
+    for f in DS.iterdir():
+        if f.suffix.lower() in MEDIA_EXT and ".before-" not in f.name:
+            shutil.copy2(f, DIST / "media" / f.name)
+    # client files referenced by pages too (markup moves to Webflow, files stay on the CDN)
+    for page in SITE.rglob("index.html"):
+        rel = page.relative_to(SITE).parts[0]
+        if rel.startswith("_") or rel == "styleguide":
+            continue
+        for m in re.finditer(r"/_client/([A-Za-z0-9_./-]+\.(?:webp|jpg|jpeg|png|mp4|webm))", page.read_text(encoding="utf-8")):
+            used_client.add(m.group(1))
+    # JS builds some names at runtime: ship whole video folder
+    for f in (SITE / "_client" / "video").glob("*"):
+        used_client.add("video/" + f.name)
+    missing = []
+    for rel in sorted(used_client):
+        src = SITE / "_client" / rel
+        if not src.exists():
+            missing.append(rel); continue
+        dst = DIST / "client" / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+    left = []
+    for f in DIST.rglob("*"):
+        if f.suffix in (".css", ".js"):
+            t = f.read_text(encoding="utf-8")
+            for pat in ("/_client/", "/_assets/", "settings-panel", "pattern-panel"):
+                if pat in t:
+                    left.append(f"{f.relative_to(DIST)}: {pat}")
+    print(f"{VER}: dropped {dropped} preview blocks, {len(used_client) - len(missing)} client files, missing {missing}")
+    print("left local refs:", left or "none")
+
+
+main()
