@@ -1,3 +1,4 @@
+var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'';
 // Behaviour of the global controls. Meant to move to Webflow's site-wide custom code.
 
 /* A space next to a no-break space (Webflow copy has 588 of them, "Design, \u00a0professionelle"): where the line breaks at
@@ -897,7 +898,7 @@ document.querySelectorAll('.card-team').forEach(function (c) {
 var a = c.querySelector('a[href$="/natali"]'), img = c.querySelector('.bg-card-team img');
 if (!a || !img) return;
 img.removeAttribute('srcset'); img.removeAttribute('sizes');
-img.src = 'https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc05006-2.webp'; // client edit 29 (2026-12-02): the new photo of Natali; on Webflow the uploaded asset
+img.src = __dsB+'client/photo/dsc05006-2.webp'; // client edit 29 (2026-12-02): the new photo of Natali; on Webflow the uploaded asset
 });
 });
 (function () {
@@ -2913,10 +2914,10 @@ mo.observe(sec, { childList: true, subtree: true });
   if (sizes.length !== 4) return;
   var en = /^\/en(\/|$)/.test(location.pathname);
   var PICS = [
-    ['https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_other_img_1690.webp', en ? 'Small tattoo, 2 to 3 cm' : 'Kleines Tattoo, 2 bis 3 cm'],
-    ['https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_other_img_8688.webp', en ? 'Medium tattoo on the forearm' : 'Mittelgroßes Tattoo am Unterarm'],
-    ['https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_other_img_4751.webp', en ? 'Large colour tattoo on the shoulder' : 'Großes Farbtattoo auf der Schulter'],
-    ['https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/cases/case12.webp', en ? 'Extra large tattoo across the back' : 'Sehr großes Tattoo über den Rücken']
+    [__dsB+'client/natali/natali_other_img_1690.webp', en ? 'Small tattoo, 2 to 3 cm' : 'Kleines Tattoo, 2 bis 3 cm'],
+    [__dsB+'client/natali/natali_other_img_8688.webp', en ? 'Medium tattoo on the forearm' : 'Mittelgroßes Tattoo am Unterarm'],
+    [__dsB+'client/natali/natali_other_img_4751.webp', en ? 'Large colour tattoo on the shoulder' : 'Großes Farbtattoo auf der Schulter'],
+    [__dsB+'client/cases/case12.webp', en ? 'Extra large tattoo across the back' : 'Sehr großes Tattoo über den Rücken']
   ];
   var wrap = collection.parentElement;
   wrap.setAttribute('data-follower-wrap', '');
@@ -3232,7 +3233,7 @@ mo.observe(sec, { childList: true, subtree: true });
   var sec = document.querySelector('.section.go');
   if (!sec) return;
   var local = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
-  var src = local ? 'https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/cases/case04.webp' : (window.dsGoImage || ''); // on Webflow: the uploaded asset's URL
+  var src = local ? __dsB+'client/cases/case04.webp' : (window.dsGoImage || ''); // on Webflow: the uploaded asset's URL
   if (!src) return;
   var box = document.createElement('div'); box.className = 'ds-go-vid'; box.setAttribute('aria-hidden', 'true');
   var im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.className = 'is-on';

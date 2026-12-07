@@ -107,7 +107,7 @@ body:has(.section.hero-shop) .header-2026 .cont-but-nav a.button:hover .arrow { 
 .section.hero-shop .cont-hero-text:has(> .ds-mq)::after {
   content: ""; position: absolute; z-index: 1; left: 50%; top: calc(50% + 2.5rem);
   height: var(--merch-h); aspect-ratio: 1705 / 1645; transform: translate(-50%, -50%);
-  background: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/media/shop-hero-merch.webp") center / contain no-repeat;
+  background: url("../media/shop-hero-merch.webp") center / contain no-repeat;
   filter: drop-shadow(0 2rem 2.5rem rgb(0 0 0 / .35)); pointer-events: none;
 }
 .section.hero-shop .cont-hero-text.ds-has-set::after { content: none; }

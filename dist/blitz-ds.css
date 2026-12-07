@@ -2711,17 +2711,17 @@ html.ds-has-dot .ds-panel__veil { cursor: none; }
 
 /* client 2026-11-17: own photos for the template heroes (Webflow: swap the background image on these combo classes) */
 .wrapper-hero-background:is(.about, .serv, .walk-in, .cust, .cover, .cover-scar, .auff, .cons, .gift, .study, .faq):is(div, #ds-x) { background-size: cover; background-repeat: no-repeat; }
-.wrapper-hero-background.about:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/interior/studio_dsc04606.webp"); background-position: 50% 55%; }
-.wrapper-hero-background.serv:not(.serv-sub):is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/img_7413.webp"); background-position: 50% 35%; }
-.wrapper-hero-background.serv-sub.walk-in:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/interior/studio_dsc04578.webp"); background-position: 50% 50%; }
-.wrapper-hero-background.serv-sub.cust:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc05006-2.webp"); background-position: 50% 30%; }
-.wrapper-hero-background.serv-sub.cover:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc04814.webp"); background-position: 50% 40%; }
-.wrapper-hero-background.serv-sub.cover-scar:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_scar_img_0248.webp"); background-position: 50% 50%; }
-.wrapper-hero-background.serv-sub.auff:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc04990.webp"); background-position: 50% 45%; }
-.wrapper-hero-background.serv-sub.cons:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/interior/studio_dsc04580.webp"); background-position: 50% 55%; }
-.wrapper-hero-background.serv-sub.gift:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/img_4019.webp"); background-position: 50% 50%; }
-.wrapper-hero-background.serv-sub.study:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc05151.webp"); background-position: 50% 35%; }
-.wrapper-hero-background.faq:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/interior/studio_dsc04598.webp"); background-position: 50% 50%; }
+.wrapper-hero-background.about:is(div, #ds-x) { background-image: url("client/interior/studio_dsc04606.webp"); background-position: 50% 55%; }
+.wrapper-hero-background.serv:not(.serv-sub):is(div, #ds-x) { background-image: url("client/photo/img_7413.webp"); background-position: 50% 35%; }
+.wrapper-hero-background.serv-sub.walk-in:is(div, #ds-x) { background-image: url("client/interior/studio_dsc04578.webp"); background-position: 50% 50%; }
+.wrapper-hero-background.serv-sub.cust:is(div, #ds-x) { background-image: url("client/photo/dsc05006-2.webp"); background-position: 50% 30%; }
+.wrapper-hero-background.serv-sub.cover:is(div, #ds-x) { background-image: url("client/photo/dsc04814.webp"); background-position: 50% 40%; }
+.wrapper-hero-background.serv-sub.cover-scar:is(div, #ds-x) { background-image: url("client/natali/natali_scar_img_0248.webp"); background-position: 50% 50%; }
+.wrapper-hero-background.serv-sub.auff:is(div, #ds-x) { background-image: url("client/photo/dsc04990.webp"); background-position: 50% 45%; }
+.wrapper-hero-background.serv-sub.cons:is(div, #ds-x) { background-image: url("client/interior/studio_dsc04580.webp"); background-position: 50% 55%; }
+.wrapper-hero-background.serv-sub.gift:is(div, #ds-x) { background-image: url("client/photo/img_4019.webp"); background-position: 50% 50%; }
+.wrapper-hero-background.serv-sub.study:is(div, #ds-x) { background-image: url("client/photo/dsc05151.webp"); background-position: 50% 35%; }
+.wrapper-hero-background.faq:is(div, #ds-x) { background-image: url("client/interior/studio_dsc04598.webp"); background-position: 50% 50%; }
 .section .wrapper-hero-background:is(.about, .serv, .walk-in, .cust, .cover, .cover-scar, .auff, .cons, .gift, .study, .faq):is(div, #ds-x):is(div, #ds-x) { filter: brightness(.58) saturate(.95); opacity: 1; }
 /* portrait shots: on wide screens they stand at full height on the right instead of being blown up and cut */
 @media (min-width: 992px) {
@@ -2738,7 +2738,7 @@ html.ds-has-dot .ds-panel__veil { cursor: none; }
 /* Reviews: red section, white review cards (client 2026-11-17) */
 .main-wrapper > .section-reviews:is(.section-reviews, #ds-x):is(.section-reviews, #ds-x) { background-color: var(--c-accent); box-shadow: none; }
 /* 2026-11-19 (user): the red photo that was under the footer is the reviews' ground now */
-.main-wrapper > .section-reviews:is(.section-reviews, #ds-x):is(.section-reviews, #ds-x):is(.section-reviews, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/media/footer-red.webp"); background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-blend-mode: normal; }
+.main-wrapper > .section-reviews:is(.section-reviews, #ds-x):is(.section-reviews, #ds-x):is(.section-reviews, #ds-x) { background-image: url("media/footer-red.webp"); background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-blend-mode: normal; }
 .section-reviews :is(#ds-x, .ti-widget) .ti-review-item > .ti-inner { background: var(--c-white) !important; border-color: transparent !important; }
 .section-reviews :is(#ds-x, .ti-widget) .ti-review-item > .ti-inner:hover { border-color: rgb(0 0 0 / .2) !important; }
 .section-reviews :is(#ds-x, .ti-widget) .ti-review-item > .ti-inner :is(.ti-name, .ti-review-content, .ti-review-text-container, .ti-inner *):not(.ti-star):not(svg *) { color: var(--c-ink) !important; }
@@ -2752,7 +2752,7 @@ html.ds-has-dot .ds-panel__veil { cursor: none; }
 .section.go:is(section, #ds-x):is(section, #ds-x) {
   position: relative;
   background-color: var(--c-black);
-  background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_main_img_1690.webp");
+  background-image: url("client/natali/natali_main_img_1690.webp");
   background-size: 52% auto;
   background-position: 100% 58%;
   background-repeat: no-repeat;
@@ -3257,7 +3257,7 @@ a.button:not(.header-2026 *) .ds-roll:is(span, #ds-x):is(span, #ds-x):is(span, #
 @media (min-width: 768px) {
   .wrapper-hero-background.serv-sub.gift:is(div, #ds-x):is(div, #ds-x) {
     --gz: max(122.85vw, 150svh);
-    background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/img_4019-hero.webp"); background-size: auto var(--gz);
+    background-image: url("client/photo/img_4019-hero.webp"); background-size: auto var(--gz);
     background-position: calc(75vw - var(--gz) * .6996) calc(40svh - var(--gz) * .53);
   }
   /* the photo runs to the hero's foot (it was 56vw tall) and is lighter, so the figure reads; the black veil under the text stays */

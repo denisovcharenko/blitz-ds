@@ -366,7 +366,7 @@
 
 /* Hero, Denys 07.12 21:09: photo dsc04811 (all widths); desktop: 9 columns on the right, full height, point 49% 73%, both veils 7% longer.
    Webflow: the same numbers on the same classes at Desktop. */
-.section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc04811.webp"); background-size: cover; background-position: 60% 73%; background-repeat: no-repeat; }
+.section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("../client/photo/dsc04811.webp"); background-size: cover; background-position: 60% 73%; background-repeat: no-repeat; }
 @media screen and (min-width: 992px) {
   .section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { --se-gs: 7; left: auto; right: 0; top: 0; bottom: auto; height: 100%; max-height: none; width: calc(var(--ds-gutter) + 9 * var(--col) + 8 * var(--g)); max-width: none; background-position: 49% 73%; }
   .section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background-image: linear-gradient(0deg, #000 7%, rgb(0 0 0 / .85) 29%, rgb(0 0 0 / .45) 62%, transparent 107%); }
@@ -376,8 +376,8 @@
 /* Denys 07.12: a studio clip (IMG_5017.MOV) runs in the Preise hero, DE + EN. Same build as Über uns: still frame 0 as the background,
    then the clip fades in over it (preise.js). Layout and veils stay. Portrait screens get the 9:16 file. The clip is daylight, so it is dimmed.
    Webflow: Background Video + the still as the background. */
-.section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { isolation: isolate; filter: brightness(.7) saturate(.8); background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/video/price-hero-wide-first.jpg"); background-position: 50% 50%; }
-@media (max-aspect-ratio: 1/1) { .section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/video/price-hero-tall-first.jpg"); } }
+.section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { isolation: isolate; filter: brightness(.7) saturate(.8); background-image: url("../client/video/price-hero-wide-first.jpg"); background-position: 50% 50%; }
+@media (max-aspect-ratio: 1/1) { .section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("../client/video/price-hero-tall-first.jpg"); } }
 .wrapper-hero-background.price > .ds-pr-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity var(--dur-in, 1.2s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); pointer-events: none; }
 .wrapper-hero-background.price > .ds-pr-video.is-on { opacity: 1; }
 /* Denys 07.12 21:29: the clip over the full width (12 columns) instead of 9 */
@@ -385,7 +385,7 @@
 
 /* "Unsere Stile" (Denys 07.12): Fineline, Comic, Dotwork and Realismus use the client's bright originals; the other 16 files are
    darkened in the image itself, so these are toned to match. Webflow: Filter > Brightness 65% on these four images. */
-.cont-card-cost > .card-cost .bg-card-studio img:is([src*="https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/"], [src*="luis_w05"]) { filter: brightness(.65); }
+.cont-card-cost > .card-cost .bg-card-studio img:is([src*="../client/natali/"], [src*="luis_w05"]) { filter: brightness(.65); }
 
 /* Artist prices in three categories (client edit 34, 2026-12-07): Artist / Senior / Master. Category, price, title and text stand
    over the artist's photo; the level is one to three red squares (the section-tag square). Rows line up across the cards (subgrid).

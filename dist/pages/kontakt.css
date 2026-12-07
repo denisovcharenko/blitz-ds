@@ -97,7 +97,7 @@
 .wp-directions h3.text-color-red::before { content: ""; flex: none; width: .375rem; height: .375rem; background-color: currentColor; }
 
 /* Form photo: the studio room (user, 2026-11-19: variant A) — shows the place people will come to */
-.cont-new.form .wp-im-form:is(div, #ds-x) { background-color: var(--c-black); background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/interior/studio_dsc04575.webp"); background-size: cover; background-repeat: no-repeat; background-position: 55% 50%; }
+.cont-new.form .wp-im-form:is(div, #ds-x) { background-color: var(--c-black); background-image: url("../client/interior/studio_dsc04575.webp"); background-size: cover; background-repeat: no-repeat; background-position: 55% 50%; }
 
 /* "Schreib uns" 50 / 50 (Denys, 2026-12-04): form on columns 1-6, photo on 7-12; the photo starts on the heading's cap line
    and ends with the send button. In Webflow: grid 12 x 1fr, gap 1rem; form spans 6, image spans 6. */

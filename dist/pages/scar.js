@@ -1,3 +1,4 @@
+var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'../';
 // Scar cover-up hero: the scar holds for a moment after the page opens, then the tattoo runs down the arm.
 // Mouse over the photo shows the scar again, a tap switches. Reduced motion: the tattoo only (scar.css).
 // The scar photo is the real one (natali_scar_img_0246) warped onto the tattoo photo: blitz-tools/scar-align.
@@ -25,7 +26,7 @@
   var started = false;
   function start() {
     if (started) return; started = true;
-    var im = new Image(); im.src = 'https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_scar_img_0248.webp';
+    var im = new Image(); im.src = __dsB+'client/natali/natali_scar_img_0248.webp';
     im.decode().catch(function () {}).then(function () { setTimeout(function () { if (!played) { played = true; set(true); } }, 1100); });
   }
   if (root.classList.contains('ds-pre') || root.classList.contains('ds-shutter-in') || document.querySelector('div.ds-pre')) {

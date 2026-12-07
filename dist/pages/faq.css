@@ -51,7 +51,7 @@
 .wp-block-qestions .answer:is(.answer, #ds-x) { font-size: var(--ds-fs-sm); line-height: 1.55; font-weight: 400; letter-spacing: 0; }
 
 /* Hero photo, Denys 07.12 21:09: studio_dsc04580 (all widths) */
-.wrapper-hero-background.faq:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/interior/studio_dsc04580.webp"); }
+.wrapper-hero-background.faq:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("../client/interior/studio_dsc04580.webp"); }
 
 /* Index on the left, Denys 07.12: the red line of the blog's contents list (.ds-toc__link) marks the group on screen. Same line, same motion,
    same 1rem indent. The state .is-active comes from faq.js. */

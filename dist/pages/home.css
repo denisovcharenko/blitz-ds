@@ -1159,7 +1159,7 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
    (hero-ink-first.jpg, exactly frame 0 of hero-ink.mp4, Denys 07.12), so the preloader's last card is that still frame: it grows into the hero and the clip fades in
    over the same picture. In Webflow: Background Video element with this poster, the poster also as the section background. */
 .section-hero .wrapper-hero-background:is(.wrapper-hero-background, #ds-x) {
-  background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/media/hero-ink-first.jpg"); background-size: cover; background-position: 85% 35%; background-repeat: no-repeat;
+  background-image: url("../media/hero-ink-first.jpg"); background-size: cover; background-position: 85% 35%; background-repeat: no-repeat;
 }
 .section-hero .ds-hero-video { object-position: 85% 35%; filter: none; transition: opacity var(--dur-in, 1.2s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); } /* Denys 07.12: the clip fades in over its own first frame */
 
@@ -1232,7 +1232,7 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
   .section-price .button-price:is(div, #ds-x):is(div, #ds-x) { display: none; }
 }
 /* Nataly: one client photo everywhere (2026-12-04). Replaces the old Webflow nataly.avif on the home crew card. */
-.section-crew .card-crew-third:is(a, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc05006-2.webp"); }
+.section-crew .card-crew-third:is(a, #ds-x) { background-image: url("../client/photo/dsc05006-2.webp"); }
 .section-crew .card-crew-third:is(a, #ds-x)::before { background-position: 50% 12%; }
 
 /* Home, "So funktioniert die Terminreservierung" (Denys 2026-12-04): the kicker is the system tag (red square + label),
@@ -1291,7 +1291,7 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
   .section-hero .wrapper-hero-background:is(.wrapper-hero-background, #ds-x)::before {
     content: ""; position: absolute; inset: 0 0 13% 13%; width: auto; height: auto; margin: 0; opacity: 1; transform: none; pointer-events: none;
     z-index: 0; transition: opacity var(--dur-out, .8s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); /* Denys 07.12: under the clip (the shared hero fade gave it z-index 1, so it hid the clip's fade-in) */
-    background: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/media/hero-ink-first.jpg") 85% 35% / cover no-repeat;
+    background: url("../media/hero-ink-first.jpg") 85% 35% / cover no-repeat;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%), linear-gradient(0deg, transparent 0, #000 25%);
     -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 30%), linear-gradient(0deg, transparent 0, #000 25%);
     mask-composite: intersect;

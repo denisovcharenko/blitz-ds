@@ -1,3 +1,4 @@
+var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'../';
 // FAQ, on top of global.js. Denys 07.12: the index on the left marks the group on screen, like the blog's contents list.
 // Webflow's own .w--current drops out between the groups and lights the next one after a click, so the state is set here (.is-active).
 (function () {

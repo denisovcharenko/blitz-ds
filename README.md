@@ -2,11 +2,11 @@
 
 The design layer for the Blitz Tattoo Studio website. The site is built in Webflow, and these files add the redesign on top of it. They change no text and no markup.
 
-The files are served by jsDelivr. Always load a pinned version tag, never `@latest`:
+The files are served by jsDelivr. Always load a pinned commit SHA (or version tag), never `@latest`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/blitz-ds.css">
-<script src="https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/blitz-ds.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@<commit-sha>/dist/blitz-ds.css">
+<script src="https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@<commit-sha>/dist/blitz-ds.js" defer></script>
 ```
 
 | File | Where it loads |

@@ -1,3 +1,4 @@
+var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'../';
 // Hero promises as a fact row: four items on the column grid, numbered, no motion.
 // The items are moved, not copied, so the page text is unchanged.
 (function () {

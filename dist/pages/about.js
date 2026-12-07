@@ -1,3 +1,4 @@
+var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'../';
 // The "Mehr über uns" texts start with a run of non-breaking spaces, once used as a visual indent.
 // Only that whitespace goes: the words stay. In Webflow, delete those spaces in the Designer instead.
 (function () {
@@ -67,7 +68,7 @@
   if (!bg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var tall = matchMedia('(max-aspect-ratio: 1/1)'), v = document.createElement('video'), started = false, seen = true;
-  function src() { return 'https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/video/about-hero-' + (tall.matches ? 'tall' : 'wide') + '.mp4'; }
+  function src() { return __dsB+'client/video/about-hero-' + (tall.matches ? 'tall' : 'wide') + '.mp4'; }
   v.className = 'ds-ab-video'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
   v.src = src();

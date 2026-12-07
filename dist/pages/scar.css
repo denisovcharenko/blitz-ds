@@ -1,11 +1,11 @@
 /* Scar cover-up hero: the photo is the scarred arm, the tattoo (.ds-scar-tat, same frame) wipes in along the forearm.
    The layer lies under the hero's gradients and takes its size and position from the hero background. */
 @property --sp { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-.wrapper-hero-background.serv-sub.cover-scar:is(div, #ds-x):is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_scar_aligned_before.webp"); }
+.wrapper-hero-background.serv-sub.cover-scar:is(div, #ds-x):is(div, #ds-x) { background-image: url("../client/natali/natali_scar_aligned_before.webp"); }
 .ds-scar-tat {
   --sp: var(--sp0, 0%);
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/natali/natali_scar_img_0248.webp");
+  background-image: url("../client/natali/natali_scar_img_0248.webp");
   background-size: inherit; background-position: inherit; background-repeat: inherit;
   -webkit-mask-image: linear-gradient(143.6deg, #000 calc(var(--sp) - 12%), transparent var(--sp));
   mask-image: linear-gradient(143.6deg, #000 calc(var(--sp) - 12%), transparent var(--sp));

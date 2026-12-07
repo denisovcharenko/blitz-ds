@@ -643,8 +643,8 @@
   .section.cust-tattoo:not(.study) > .wrapper-button-review:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { align-self: end; z-index: 1; margin-top: 0; pointer-events: none; }
   .section.cust-tattoo:not(.study) > .wrapper-button-review > a { pointer-events: auto; }
 }
-.section.cust-tattoo:not(.study) .cont-new.faq > div:first-child:is(div, #ds-x):is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc04956.webp"); }
-.section.cust-tattoo:not(.study):is(section, #ds-x):is(section, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc04956.webp"); }
+.section.cust-tattoo:not(.study) .cont-new.faq > div:first-child:is(div, #ds-x):is(div, #ds-x) { background-image: url("../client/photo/dsc04956.webp"); }
+.section.cust-tattoo:not(.study):is(section, #ds-x):is(section, #ds-x) { background-image: url("../client/photo/dsc04956.webp"); }
 .section.cust-tattoo:not(.study) .cont-new.faq > div:first-child { position: relative; overflow: hidden; }
 
 /* "Tätowierer, / die diesen Service anbieten" (2026-12-04): one heading, one style (H2 token), no second size and no gap
@@ -707,7 +707,7 @@
    a full heading line above the small tag); crops of three photos in the service cards. --se-gs = the veil shift already in here, for the preview panel only.
    Webflow: the same numbers on the combo classes (cover / cust / auff / gift) at Desktop. */
 /* Voucher hero photo, all widths, Denys 07.12 20:43 */
-.section.hero-serv-sub .wrapper-hero-background.serv-sub.gift:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/img_0869.webp"); background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; }
+.section.hero-serv-sub .wrapper-hero-background.serv-sub.gift:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("../client/photo/img_0869.webp"); background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; }
 @media screen and (min-width: 992px) {
   .section.hero-serv-sub .cont-hero-text.serv-sub:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { width: var(--span-7); max-width: none; margin-bottom: 2rem; }
   .section.hero-serv-sub:has(.serv-sub:is(.cover, .cust, .auff, .gift)) .cont-hero-text.serv-sub:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { width: var(--span-6); }
@@ -732,18 +732,18 @@
   .card-serv-new .bg-card-serv img[src*="dsc05151"]:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { object-position: 51% 26%; }
   .card-serv-new .bg-card-serv img[src*="dsc04990"]:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { object-position: 62% 65%; }
 }
-.section.hero-serv-sub .wrapper-hero-background.serv-sub.cover:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/22.webp"); } /* Cover-up hero photo, Denys 07.12 20:31 */
+.section.hero-serv-sub .wrapper-hero-background.serv-sub.cover:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("../client/photo/22.webp"); } /* Cover-up hero photo, Denys 07.12 20:31 */
 /* Consultation hero, Denys 07.12 20:37: photo dsc04956 (all widths); desktop: 8 columns on the right, full height, point 51% 45% */
-.section.hero-serv-sub .wrapper-hero-background.serv-sub.cons:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc04956.webp"); }
+.section.hero-serv-sub .wrapper-hero-background.serv-sub.cons:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("../client/photo/dsc04956.webp"); }
 @media screen and (min-width: 992px) {
   .section.hero-serv-sub .wrapper-hero-background.serv-sub.cons:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { left: auto; right: 0; top: 0; bottom: auto; height: 100%; max-height: none; width: calc(var(--ds-gutter) + 8 * var(--col) + 7 * var(--g)); max-width: none; background-position: 51% 45%;
     --se-gs: -18; filter: brightness(.9); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 35%); mask-image: linear-gradient(90deg, transparent 0, #000 35%); } /* light, left fade and veils as on Custom */
   .section.hero-serv-sub .wrapper-hero-background.serv-sub.cons:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background-image: linear-gradient(0deg, #000 -18%, rgb(0 0 0 / .85) 4%, rgb(0 0 0 / .45) 37%, transparent 82%); }
   .section.hero-serv-sub .wrapper-hero-background.serv-sub.cons:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::after { background-image: linear-gradient(0deg, rgb(0 0 0 / .92) -18%, rgb(0 0 0 / .6) 27%, rgb(0 0 0 / .25) 82%); }
 }
-.section.hero-serv-sub .wrapper-hero-background.serv-sub.auff:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/dsc05654.webp"); } /* Touch-up hero photo, Denys 07.12 20:41 */
+.section.hero-serv-sub .wrapper-hero-background.serv-sub.auff:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("../client/photo/dsc05654.webp"); } /* Touch-up hero photo, Denys 07.12 20:41 */
 /* Training hero, Denys 07.12 23:40: photo ausbildung-hero, graduate with her certificate and Nataly (all widths); desktop (23:44): 9 columns on the right, full height, point 50% 75% */
-.section.hero-serv-sub .wrapper-hero-background.serv-sub.study:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/photo/ausbildung-hero.webp"); }
+.section.hero-serv-sub .wrapper-hero-background.serv-sub.study:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("../client/photo/ausbildung-hero.webp"); }
 @media screen and (min-width: 992px) {
   .section.hero-serv-sub .wrapper-hero-background.serv-sub.study:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { left: auto; right: 0; top: 0; bottom: auto; height: 100%; max-height: none; width: calc(var(--ds-gutter) + 9 * var(--col) + 8 * var(--g)); max-width: none; background-position: 50% 75%; }
 }

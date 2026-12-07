@@ -1,3 +1,4 @@
+var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'../';
 // Preise, on top of global.js
 // ---------- Hero clip (Denys 07.12): a studio clip. The still (frame 0, preise.css) shows first; the clip loads behind the
 // preloader / shutter and starts once the page shows. Portrait screens get the 9:16 file. Reduced motion / data saver: still only.
@@ -6,7 +7,7 @@
   if (!bg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var tall = matchMedia('(max-aspect-ratio: 1/1)'), v = document.createElement('video'), started = false, seen = true;
-  function src() { return 'https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@v0.2.0/dist/client/video/price-hero-' + (tall.matches ? 'tall' : 'wide') + '.mp4'; }
+  function src() { return __dsB+'client/video/price-hero-' + (tall.matches ? 'tall' : 'wide') + '.mp4'; }
   v.className = 'ds-pr-video'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
   v.src = src();

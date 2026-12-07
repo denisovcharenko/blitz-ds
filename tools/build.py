@@ -18,7 +18,7 @@ import re, shutil, sys
 from pathlib import Path
 
 SITE = Path(sys.argv[1]).resolve()
-VER = sys.argv[2]
+VER = sys.argv[2] if len(sys.argv) > 2 else "rel"
 DS = SITE / "_ds"
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
@@ -32,7 +32,23 @@ LOCAL_GUARD = re.compile(r"if \(!\s*/\^\(localhost")
 used_client = set()
 
 
-def rewrite(text):
+def rewrite(text, kind="css", depth=0):
+    """CSS: urls relative to the file. JS: prefixed with __dsB, the dist/ root found from the script's own src."""
+    text = _rewrite(text)
+    if kind == "css":
+        text = text.replace(BASE, "../" * depth)
+    else:
+        text = re.sub(r"(['\"])" + re.escape(BASE), lambda m: "__dsB+" + m.group(1), text)
+        if BASE in text:
+            raise SystemExit("unquoted CDN path left in JS")
+        text = JS_HEAD.format(up="../" * depth) + text
+    return text
+
+
+JS_HEAD = "var __dsB=((document.currentScript||{{}}).src||'').replace(/[^/]*$/,'')+'{up}';\n"
+
+
+def _rewrite(text):
     def client(m):
         used_client.add(m.group(1))
         return BASE + "client/" + m.group(1)
@@ -79,17 +95,17 @@ def main():
         shutil.rmtree(DIST)
     (DIST / "pages").mkdir(parents=True)
     css = "\n".join((DS / f).read_text(encoding="utf-8") for f in ("ds.css", "type.css", "global.css"))
-    (DIST / "blitz-ds.css").write_text(rewrite(css), encoding="utf-8")
+    (DIST / "blitz-ds.css").write_text(rewrite(css, "css", 0), encoding="utf-8")
     js, dropped = strip_preview((DS / "global.js").read_text(encoding="utf-8"))
     js, n = GRID_TOGGLE.subn("", js)
     if n != 1:
         raise SystemExit("grid toggle block not found: check global.js")
-    (DIST / "blitz-ds.js").write_text(rewrite(js), encoding="utf-8")
+    (DIST / "blitz-ds.js").write_text(rewrite(js, "js", 0), encoding="utf-8")
     for name in PAGE_FILES:
         for ext in (".css", ".js"):
             src = DS / (name + ext)
             if src.exists():
-                (DIST / "pages" / (name + ext)).write_text(rewrite(src.read_text(encoding="utf-8")), encoding="utf-8")
+                (DIST / "pages" / (name + ext)).write_text(rewrite(src.read_text(encoding="utf-8"), ext[1:], 1), encoding="utf-8")
     # media from _ds
     (DIST / "media").mkdir()
     for f in DS.iterdir():
