@@ -108,6 +108,8 @@ def main():
                 (DIST / "pages" / (name + ext)).write_text(rewrite(src.read_text(encoding="utf-8"), ext[1:], 1), encoding="utf-8")
     # boot.js: the one script Webflow loads (sync, in <head>); it writes every other tag for the page
     shutil.copy2(Path(__file__).with_name("boot.js"), DIST / "boot.js")
+    # Home merch marquee photos: global.js reads them from dist/img/<uuid>.webp next to blitz-ds.js
+    shutil.copytree(Path(__file__).parent.parent / "assets" / "img", DIST / "img")
     # media from _ds
     (DIST / "media").mkdir()
     for f in DS.iterdir():
