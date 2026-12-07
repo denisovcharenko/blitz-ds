@@ -106,6 +106,8 @@ def main():
             src = DS / (name + ext)
             if src.exists():
                 (DIST / "pages" / (name + ext)).write_text(rewrite(src.read_text(encoding="utf-8"), ext[1:], 1), encoding="utf-8")
+    # boot.js: the one script Webflow loads (sync, in <head>); it writes every other tag for the page
+    shutil.copy2(Path(__file__).with_name("boot.js"), DIST / "boot.js")
     # media from _ds
     (DIST / "media").mkdir()
     for f in DS.iterdir():
