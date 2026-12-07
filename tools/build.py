@@ -87,7 +87,7 @@ def strip_preview(js):
     return "\n".join(out), dropped
 
 
-GRID_TOGGLE = re.compile(r"  // Review aid only: press G.*?\n  \}\);\n", re.S)
+GRID_TOGGLE = re.compile(r"// Column grid overlay:.*?\n\}\)\(\);\n", re.S)  # preview only: never on Webflow (Denys 08.12)
 
 
 def main():
@@ -95,7 +95,7 @@ def main():
         shutil.rmtree(DIST)
     (DIST / "pages").mkdir(parents=True)
     css = "\n".join((DS / f).read_text(encoding="utf-8") for f in ("ds.css", "type.css", "global.css"))
-    (DIST / "blitz-ds.css").write_text(rewrite(css, "css", 0), encoding="utf-8")
+    (DIST / "blitz-ds.css").write_text(rewrite(css, "css", 0) + "\n.ds-grid{display:none!important}\n", encoding="utf-8")
     js, dropped = strip_preview((DS / "global.js").read_text(encoding="utf-8"))
     js, n = GRID_TOGGLE.subn("", js)
     if n != 1:

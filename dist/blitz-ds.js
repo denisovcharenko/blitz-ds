@@ -308,14 +308,6 @@ var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'';
   addEventListener('resize', set);
 })();
 
-// Column grid overlay: 12 empty columns, purely decorative
-(function () {
-  var g = document.createElement('div');
-  g.className = 'ds-grid';
-  g.setAttribute('aria-hidden', 'true');
-  for (var i = 0; i < 12; i++) g.appendChild(document.createElement('span'));
-  document.body.appendChild(g);
-})();
 
 // All-black site: colours drawn for a light ground are switched to their on-dark versions.
 // 1) light cards and fields become dark surfaces; 2) dark text on a dark ground becomes white

@@ -3512,3 +3512,5 @@ body:has(:is(.page-bl .w-dyn-item:nth-child(3n + 2) .card-blog, .section-club .c
 /* the red booking button turns black while it stands over a red card (class from global.js) */
 html.ds-over-red .header-2026 a.button.hidden-m:is(a, #ds-x) { background-color: #000; border-radius: var(--ds-radius); }
 html.ds-over-red .header-2026 a.button.hidden-m:is(a, #ds-x) > div:is(div, #ds-x):is(div, #ds-x) { background-color: #000 !important; border-color: #000 !important; color: #fff !important; }
+
+.ds-grid{display:none!important}
