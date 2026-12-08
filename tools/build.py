@@ -50,7 +50,33 @@ def rewrite(text, kind="css", depth=0):
 JS_HEAD = "var __dsB=((document.currentScript||{{}}).src||'').replace(/[^/]*$/,'')+'{up}';\n"
 
 
+_ASSET_NAMES = None
+
+
+def asset_names():
+    """Webflow asset id -> file name, from the image URLs in the local pages. The TEST site is a copy with new asset
+    ids, so a CSS rule keyed by id (img[src*="<id>"]) must also match the file name, which stays the same."""
+    global _ASSET_NAMES
+    if _ASSET_NAMES is None:
+        _ASSET_NAMES = {}
+        pat = re.compile(r"([0-9a-f]{24})_([^\"'\s?/]+?)(?:-p-\d+)?\.(?:webp|jpe?g|png|avif|gif|svg)")
+        for page in SITE.rglob("*.html"):
+            for i, n in pat.findall(page.read_text(encoding="utf-8", errors="ignore")):
+                _ASSET_NAMES.setdefault(i, n)
+    return _ASSET_NAMES
+
+
+def by_file_name(text):
+    def sub(m):
+        name = asset_names().get(m.group(2))
+        if not name:
+            return m.group(0)
+        return ':is([src*="%s"], [src*="_%s."])' % (m.group(2), name)
+    return re.sub(r'\[src\*=(["\'])([0-9a-f]{24})\1\]', sub, text)
+
+
 def _rewrite(text):
+    text = by_file_name(text)
     # attribute selectors match the served URL, which ends in .../dist/client/...: keep them path-independent
     text = re.sub(r'(\[src\*=["\'])/_client/', r'\1/client/', text)
     def client(m):
