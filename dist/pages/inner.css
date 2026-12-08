@@ -383,7 +383,7 @@
 /* Service covers (Denys 07.12): each service card shows the hero photo of the page it opens (list: blitz-tools/service_covers.py).
    Focal points for the square cards and the Leistungen list; the same on hover. Webflow: image position per card. */
 .card-serv-new .bg-card-serv img[src*="studio_dsc04578"]:is(img, #ds-k):is(img, #ds-k):is(img, #ds-k) { object-position: 62% 50%; }
-.card-serv-new .bg-card-serv img[src*="photo/22."]:is(img, #ds-k):is(img, #ds-k):is(img, #ds-k) { object-position: 50% 60%; }
+.card-serv-new .bg-card-serv img:is([src*="photo/22."], [src*="_22."]):is(img, #ds-k):is(img, #ds-k):is(img, #ds-k) { object-position: 50% 60%; }
 .card-serv-new .bg-card-serv img[src*="dsc05654"]:is(img, #ds-k):is(img, #ds-k):is(img, #ds-k) { object-position: 50% 48%; }
 .card-serv-new .bg-card-serv img[src*="img_0869"]:is(img, #ds-k):is(img, #ds-k):is(img, #ds-k) { object-position: 50% 75%; }
 .card-serv-new .bg-card-serv img[src*="ausbildung-hero"]:is(img, #ds-k):is(img, #ds-k):is(img, #ds-k) { object-position: 50% 20%; }

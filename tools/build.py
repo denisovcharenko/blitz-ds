@@ -72,7 +72,11 @@ def by_file_name(text):
         if not name:
             return m.group(0)
         return ':is([src*="%s"], [src*="_%s."])' % (m.group(2), name)
-    return re.sub(r'\[src\*=(["\'])([0-9a-f]{24})\1\]', sub, text)
+    text = re.sub(r'\[src\*=(["\'])([0-9a-f]{24})\1\]', sub, text)
+    # rules keyed by a local folder path ([src*="photo/22."]) never match a Webflow asset URL (.../<id>_22.webp):
+    # also match the file name after the asset id
+    return re.sub(r'(?<!:is\()\[src\*=(["\'])(?:/?_?client/)?(?:[\w-]+/)+([\w.-]+?\.)\1\]',
+                  lambda m: ':is(%s, [src*="_%s"])' % (m.group(0), m.group(2)), text)
 
 
 def _rewrite(text):
