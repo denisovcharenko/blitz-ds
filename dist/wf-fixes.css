@@ -1,0 +1,108 @@
+/* Blitz, Webflow only: the first paint already has the finished layout (2026-12-08).
+   Every rule except no. 2 switches itself off once the scripts have run: home.js moves the facts into .ds-facts,
+   blitz-ds.js adds .ds-current / .ds-hdr-ready. Loaded last (after the page CSS). */
+
+/* 1. Hero facts: the wrapper draws the .ds-facts row (button on top, facts under it) until home.js builds it */
+.section-hero .container-hero-button:has(> .item-hero):is(div, #ds-x) {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 2 / span 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: none;
+  gap: 0 var(--g);
+  align-items: stretch;
+  justify-content: normal;
+  padding: 0 var(--ds-gutter) var(--ds-space-8);
+  counter-reset: fact;
+}
+.section-hero .container-hero-button:has(> .item-hero) > .wrapper-hero-button:is(div, #ds-x) {
+  order: -1;
+  grid-column: 1 / -1 !important;
+  grid-row: auto !important;
+  margin-inline: calc(-1 * var(--ds-gutter));
+  margin-bottom: var(--ds-space-8);
+}
+.section-hero .container-hero-button > .item-hero:is(div, #ds-x) {
+  order: 0;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-self: stretch;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--ds-space-6);
+  width: auto;
+  padding: var(--ds-space-3) 0 0;
+  border: 0;
+  border-top: 1px solid var(--ds-line-subtle);
+  background: none;
+  counter-increment: fact;
+}
+.section-hero .container-hero-button > .item-hero::before {
+  content: counter(fact, decimal-leading-zero);
+  color: var(--c-white-dim);
+  font-size: .75rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.section-hero .container-hero-button > .item-hero > div:last-child:is(div, #ds-x) {
+  max-width: 16rem;
+  margin: 0;
+  color: var(--ds-white);
+  font-size: var(--ds-fs-sm);
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: -.005em;
+  text-transform: none;
+}
+/* home.js turns each <br> into a space; here the <br> is drawn as an empty picture one space wide */
+.section-hero .container-hero-button > .item-hero br {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E");
+  width: .205em;
+  height: 1px;
+}
+.section-hero .container-hero-button > .item-hero br ~ br,
+.section-hero .container-hero-button > .item-hero:has(br ~ br) + .line-hero + .item-hero br { width: 0; }
+@media (max-width: 767px) {
+  .section-hero .container-hero-button:has(> .item-hero):is(div, #ds-x) {
+    order: 2;
+    grid-row: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--ds-space-6);
+    padding-bottom: var(--ds-space-6);
+  }
+  .section-hero .container-hero-button:has(> .item-hero) > .wrapper-hero-button:is(div, #ds-x) { margin-bottom: calc(var(--ds-space-4) - var(--ds-space-6)); }
+  .section-hero .container-hero-button > .item-hero:is(div, #ds-x) { gap: var(--ds-space-3); }
+}
+@media (max-width: 767px) {
+  .section-hero .cont-hero-map > div.capptalize-aa { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* 2. Button labels: the hover roll splits them into letters (no kerning); no kerning from the start */
+.section-hero .wrapper-hero-button a.button, .header-2026 .cont-but-nav a.button { font-kerning: none; font-variant-ligatures: none; }
+
+/* 3. Menu: the same dark glass as the finished pill, and the current page / language lit */
+@media (min-width: 992px) {
+  .header-2026 .cont-header:not(.ds-hdr-ready) > .cont-nav-menu:is(nav, #ds-x)::before {
+    background-color: var(--c-overlay);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+.header-2026.header-2026:not(:has(.ds-current)) :is(.wp-link-nav > .link-nav, .drop-link > .link-nav, .link-lang).w--current:is(a, #ds-x) { color: var(--ds-white); }
+@media (max-width: 991px) {
+  .header-2026.header-2026:not(:has(.ds-current)) .wp-nav-menu > .wp-link-nav > .link-nav.w--current:is(a, #ds-x) { color: var(--ds-accent-on-dark, #f6302f); }
+}
+
+/* 4. Up arrow: hidden until blitz-ds.js decides (.ds-at-top) */
+.header-2026:not(:has(.ds-current)) ~ .fixed-arrow:is(a, #ds-x) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+/* 5. Home crew roles: one letter spacing for every card */
+.section-crew .custom-text-crew strong:is(strong, #ds-x, #ds-y) { letter-spacing: inherit; }
+/* Webflow-only fixes, appended to blitz-ds.css by tools/build.py. */
+
+/* Home studio slider ("Wir gestalten ... Kunst"): every slide one size. The photos have different aspect ratios,
+   and Webflow sizes each by its own ratio; fill the slide frame instead (same as .slider-case). */
+.slider.about .wrapper-image-slide > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }

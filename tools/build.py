@@ -114,6 +114,7 @@ def main():
     shutil.copy2(Path(__file__).with_name("boot.js"), DIST / "boot.js")
     # Home merch marquee photos: global.js reads them from dist/img/<uuid>.webp next to blitz-ds.js
     shutil.copytree(Path(__file__).parent.parent / "assets" / "img", DIST / "img")
+    shutil.copy(Path(__file__).with_name("wf-fixes.css"), DIST / "wf-fixes.css")
     # media from _ds
     (DIST / "media").mkdir()
     for f in DS.iterdir():
