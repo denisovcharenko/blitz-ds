@@ -110,7 +110,7 @@ def main():
     js, n = GRID_TOGGLE.subn("", js)
     if n != 1:
         raise SystemExit("grid toggle block not found: check global.js")
-    (DIST / "blitz-ds.js").write_text(rewrite(js, "js", 0) + (Path(__file__).with_name("wf-fixes.js")).read_text(encoding="utf-8"), encoding="utf-8")
+    (DIST / "blitz-ds.js").write_text((Path(__file__).with_name("wf-pre.js")).read_text(encoding="utf-8") + rewrite(js, "js", 0) + (Path(__file__).with_name("wf-fixes.js")).read_text(encoding="utf-8"), encoding="utf-8")
     for name in PAGE_FILES:
         for ext in (".css", ".js"):
             src = DS / (name + ext)
