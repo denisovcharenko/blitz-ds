@@ -81,7 +81,9 @@
 }
 
 /* 2. Button labels: the hover roll splits them into letters (no kerning); no kerning from the start */
-.section-hero .wrapper-hero-button a.button, .header-2026 .cont-but-nav a.button { font-kerning: none; font-variant-ligatures: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .section-hero .wrapper-hero-button a.button, .header-2026 .cont-but-nav a.button { font-kerning: none; font-variant-ligatures: none; }
+}
 
 /* 3. Menu: the same dark glass as the finished pill, and the current page / language lit */
 @media (min-width: 992px) {
