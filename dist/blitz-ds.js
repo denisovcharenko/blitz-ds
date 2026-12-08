@@ -714,7 +714,7 @@ var els = document.querySelectorAll('.main-wrapper *');
 var picks = [];
 for (var i = 0; i < els.length; i++) {
 var e = els[i];
-if (e.closest('.section-contact, .ti-widget, .w-embed, form, script, style, svg, .ds-grid')) continue;
+if (e.closest('.section-contact, .ti-widget, .w-embed:not(:has(> section)), form, script, style, svg, .ds-grid')) continue;
 var own = false;
 for (var k = 0; k < e.childNodes.length; k++) { var n = e.childNodes[k]; if (n.nodeType === 3 && n.data.trim()) { own = true; break; } }
 if (!own) continue;

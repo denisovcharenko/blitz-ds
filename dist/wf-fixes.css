@@ -108,3 +108,7 @@
 /* Home studio slider ("Wir gestalten ... Kunst"): every slide one size. The photos have different aspect ratios,
    and Webflow sizes each by its own ratio; fill the slide frame instead (same as .slider-case). */
 .slider.about .wrapper-image-slide > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* "Unsere Stile": the four client photos are toned down in preise.css by their local folder path, which Webflow
+   asset URLs do not have; match them by file name instead (Fineline, Comic, Realismus; Dotwork = luis_w05). */
+.cont-card-cost > .card-cost .bg-card-studio img:is([src*="natali_other_img_5915"], [src*="comic_bart_img_4985"], [src*="natali_main_img_8582"], [src*="luis_w05"]) { filter: brightness(.65); }

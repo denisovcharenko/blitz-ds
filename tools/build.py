@@ -101,6 +101,12 @@ def main():
     css = "\n".join((DS / f).read_text(encoding="utf-8") for f in ("ds.css", "type.css", "global.css"))
     (DIST / "blitz-ds.css").write_text(rewrite(css, "css", 0) + "\n.ds-grid{display:none!important}\n" + (Path(__file__).with_name("global-styles-embed.css")).read_text(encoding="utf-8"), encoding="utf-8")
     js, dropped = strip_preview((DS / "global.js").read_text(encoding="utf-8"))
+    # Webflow: DS sections that only exist as an HTML embed (.w-embed > section) still get the type roles (ds-t-*),
+    # as they do in the preview where they are plain HTML
+    SKIP = "if (e.closest('.section-contact, .ti-widget, .w-embed, form,"
+    if js.count(SKIP) != 1:
+        raise SystemExit("type-role skip line not found: check global.js")
+    js = js.replace(SKIP, "if (e.closest('.section-contact, .ti-widget, .w-embed:not(:has(> section)), form,")
     js, n = GRID_TOGGLE.subn("", js)
     if n != 1:
         raise SystemExit("grid toggle block not found: check global.js")
