@@ -323,7 +323,7 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
   aspect-ratio: 3 / 1;
   margin-top: var(--ds-space-6);
   background:
-    url("https://cdn.prod.website-files.com/67ab1cdc35957b3f4f5c5836/6a5fa36a26d4b5bc7df81105_f3a9a042-23c7-4aff-a3d7-55e86ca72eca.webp") 4.5% 50% / auto 100% no-repeat,
+    url("../../wf-upload/f3a9a042-23c7-4aff-a3d7-55e86ca72eca.webp") 4.5% 50% / auto 100% no-repeat,
     url("https://cdn.prod.website-files.com/67ab1cdc35957b3f4f5c5836/6a5fa36a1635bdb3e9f7e65e_a8eae842-6d3f-4139-86c9-fa558a3c0651.webp") 50% 50% / auto 100% no-repeat,
     url("https://cdn.prod.website-files.com/67ab1cdc35957b3f4f5c5836/6a5fa36984f25c4ed3f221c6_1109a354-9370-44a4-b11e-f61f1e518be1.webp") 95.5% 50% / auto 100% no-repeat;
   /* The photos' black is not pure black: fade each one out so no rectangle shows */

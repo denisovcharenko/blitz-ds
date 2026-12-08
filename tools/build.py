@@ -88,6 +88,11 @@ def _rewrite(text):
     text = re.sub(r"/_ds/([A-Za-z0-9_-]+\.(?:webp|jpg|jpeg|png|mp4|webm))",
                   lambda m: BASE + "media/" + m.group(1), text)
     text = text.replace("/_assets/cdn.prod.website-files.com/", WF_CDN)
+    # images edited in the preview under their live file name: the live CDN still serves the old file, so serve
+    # the edited copy from wf-upload/ (same name)
+    for f in (ROOT / "wf-upload").iterdir():
+        text = re.sub(re.escape(WF_CDN) + r"[0-9a-f]{24}/[0-9a-f]{24}_" + re.escape(f.name),
+                      BASE + "../wf-upload/" + f.name, text)
     return text
 
 
