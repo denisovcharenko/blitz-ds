@@ -41,6 +41,8 @@ def rewrite(text, kind="css", depth=0):
         text = re.sub(r"(['\"])" + re.escape(BASE), lambda m: "__dsB+" + m.group(1), text)
         if BASE in text:
             raise SystemExit("unquoted CDN path left in JS")
+        # files that only exist locally were swapped for a Webflow-side hook (window.dsX); we host them, so use them
+        text = re.sub(r"local \? (__dsB\+'[^']+') : \(window\.\w+ \|\| ''\)", r"\1", text)
         text = JS_HEAD.format(up="../" * depth) + text
     return text
 
@@ -49,6 +51,8 @@ JS_HEAD = "var __dsB=((document.currentScript||{{}}).src||'').replace(/[^/]*$/,'
 
 
 def _rewrite(text):
+    # attribute selectors match the served URL, which ends in .../dist/client/...: keep them path-independent
+    text = re.sub(r'(\[src\*=["\'])/_client/', r'\1/client/', text)
     def client(m):
         used_client.add(m.group(1))
         return BASE + "client/" + m.group(1)

@@ -385,7 +385,7 @@
 
 /* "Unsere Stile" (Denys 07.12): Fineline, Comic, Dotwork and Realismus use the client's bright originals; the other 16 files are
    darkened in the image itself, so these are toned to match. Webflow: Filter > Brightness 65% on these four images. */
-.cont-card-cost > .card-cost .bg-card-studio img:is([src*="../client/natali/"], [src*="luis_w05"]) { filter: brightness(.65); }
+.cont-card-cost > .card-cost .bg-card-studio img:is([src*="/client/natali/"], [src*="luis_w05"]) { filter: brightness(.65); }
 
 /* Artist prices in three categories (client edit 34, 2026-12-07): Artist / Senior / Master. Category, price, title and text stand
    over the artist's photo; the level is one to three red squares (the section-tag square). Rows line up across the cards (subgrid).

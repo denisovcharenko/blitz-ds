@@ -3225,7 +3225,7 @@ mo.observe(sec, { childList: true, subtree: true });
   var sec = document.querySelector('.section.go');
   if (!sec) return;
   var local = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
-  var src = local ? __dsB+'client/cases/case04.webp' : (window.dsGoImage || ''); // on Webflow: the uploaded asset's URL
+  var src = __dsB+'client/cases/case04.webp'; // on Webflow: the uploaded asset's URL
   if (!src) return;
   var box = document.createElement('div'); box.className = 'ds-go-vid'; box.setAttribute('aria-hidden', 'true');
   var im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.className = 'is-on';
