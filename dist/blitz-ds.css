@@ -3513,6 +3513,9 @@ body:has(:is(.page-bl .w-dyn-item:nth-child(3n + 2) .card-blog, .section-club .c
 html.ds-over-red .header-2026 a.button.hidden-m:is(a, #ds-x) { background-color: #000; border-radius: var(--ds-radius); }
 html.ds-over-red .header-2026 a.button.hidden-m:is(a, #ds-x) > div:is(div, #ds-x):is(div, #ds-x) { background-color: #000 !important; border-color: #000 !important; color: #fff !important; }
 
+/* "Alle Leistungen anzeigen" in the header menu (08.12): capitals, so the roll mask ends on the line's bottom, as on the page buttons */
+.header-2026 .wp-drop-nav a.button .ds-roll:is(span, #ds-x):is(span, #ds-x):is(span, #ds-x) { clip-path: inset(-.15em -.05em 0); }
+
 .ds-grid{display:none!important}
 /* Webflow 'global-styles' embed (as on the live site / local preview). The test site's copy also had 3
    .header-2026:has(> .w-nav-overlay[style*="block"]) selectors that made every frame restyle the page;

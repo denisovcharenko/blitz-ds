@@ -74,3 +74,12 @@
 .section.galery :is(.column-galery, .wp-im-gal):is(*, #ds-x, #ds-y) { transform: none !important; }
 html.ds-gal-px .section.galery .wp-im-gal:is(div, #ds-x) { overflow: hidden; }
 html.ds-gal-px .section.galery .wp-im-gal img:is(img, #ds-x) { scale: 1.25; translate: 0 var(--px, 0px); will-change: translate; }
+
+/* Phones (08.12): Webflow lays the third column out as a 2-column grid, but it sat in the left half only, so its photos were tiny.
+   It now takes the full width under the first two columns, same gaps, all photos 3:4. Webflow, mobile portrait: .column-galery.third column span 2. */
+@media screen and (max-width: 479px) {
+  .section.galery .cont-galery:is(.cont-galery, #ds-x):is(div, #ds-x) { row-gap: var(--g, 1.25rem); }
+  .section.galery .cont-galery > .column-galery.third:is(div, #ds-x):is(div, #ds-x) { grid-column: 1 / -1; gap: var(--g, 1.25rem); }
+  .section.galery .column-galery.third .wp-im-gal:is(div, #ds-x) { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+  .section.galery .column-galery.third .wp-im-gal img:is(img, #ds-x) { width: 100%; height: 100%; object-fit: cover; }
+}
