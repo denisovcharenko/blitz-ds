@@ -315,3 +315,6 @@
   .page-wrapper > .footer:is(.footer, #ds-x):is(.footer, #ds-x) { padding-bottom: var(--ds-gutter); }
   .footer .container-footer.mobile.ds-ft-credit .wrapper-link-footer > div:last-child:is(div, #ds-x):is(div, #ds-x) { margin-bottom: 0; }
 }
+
+/* merged hero titles (wf-fixes.js): one flowing, balanced paragraph */
+.main-wrapper .cont-hero-text-ab > .ds-hero-one:is(p, #ds-x):is(p, #ds-x) { display: block; width: 100%; margin: 0; text-wrap: balance; }

@@ -1692,6 +1692,35 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
 // Hero heading: masked line reveal (Osmo "Masked Text Reveal", GSAP SplitText: lines slide up out of their own mask).
 // Plays once the page shows: after the preloader hands over, after the shutter opens, or straight away.
 // The heading's text stays as it is for SEO; SplitText keeps it readable for screen readers (aria-label on the h1).
+/* Hero titles built from separate Webflow parts (Über uns "Tattoo Studio in / Dresden / für individuelle / Tattoos / mit Charakter",
+   Preise "Tattoo Preise Dresden - / transparent und fair"): each part sat on its own line, so the title read as fragments on phones
+   (Denys 09.12). The parts become one paragraph that wraps on its own and balanced; each part keeps its colour. The SEO h1 is
+   separate and untouched. Runs before the title is split into lines for the reveal. */
+(function () {
+  [].slice.call(document.querySelectorAll('.main-wrapper .cont-hero-text-ab')).forEach(function (box) {
+    var parts = [].slice.call(box.querySelectorAll('.hero-about-p, .text-hero-about')).filter(function (el) {
+      return el.offsetParent !== null && !el.parentNode.closest('.hero-about-p, .text-hero-about');
+    });
+    if (parts.length < 2) return;
+    var one = document.createElement('p');
+    one.className = parts[0].className + ' ds-hero-one';
+    parts.forEach(function (el, i) {
+      var s = document.createElement('span');
+      s.style.color = getComputedStyle(el).color;
+      while (el.firstChild) s.appendChild(el.firstChild);
+      [].slice.call(s.querySelectorAll('br')).forEach(function (br) { br.replaceWith(' '); });
+      if (i) one.appendChild(document.createTextNode(' '));
+      one.appendChild(s);
+    });
+    var row = parts[0]; while (row.parentNode !== box) row = row.parentNode;
+    box.insertBefore(one, row);
+    parts.forEach(function (el) {
+      var p = el.parentNode; el.remove();
+      while (p && p !== box && !p.children.length && !p.textContent.trim()) { var up = p.parentNode; p.remove(); p = up; }
+    });
+  });
+})();
+
 (function () {
   var root = document.documentElement;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('ds-hx'); return; }
