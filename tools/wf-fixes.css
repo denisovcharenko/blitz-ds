@@ -135,15 +135,19 @@
 .card-serv-new .bg-card-serv.ds-scar-card.is-scar:is(div, #ds-x):is(div, #ds-x) { --csp: var(--sp0, 0%); }
 /* Price model cards (Ganze Sitzung / Projektpreis): no index numbers (Denys 09.12); the title moves up to the card top */
 .ds-pm-card > .ds-pm-n:is(*, #ds-x) { display: none; }
-/* side by side (>=768px) both titles start on one line: the badge leaves the flow (top left of the red card), both titles below it */
-@media (min-width: 768px) {
-  .ds-pmodel .ds-pm-card { position: relative; }
-  .ds-pmodel .ds-pm-card.is-hot > .ds-pm-tag:is(*, #ds-x):is(*, #ds-x) { position: absolute; top: clamp(1.5rem, 2.4vw, 2.5rem); left: clamp(1.5rem, 2.4vw, 2.5rem); right: auto; margin: 0; }
-  .ds-pmodel .ds-pm-card > h3:is(h3, #ds-x):is(h3, #ds-x):is(h3, #ds-x) { margin-top: 3.5rem; }
+/* Both titles on one top line at the card top (Denys 09.12 "fix the visual"): side by side (>=992px) the badge sits top right of the
+   red card, level with the title; below 992px the cards stack and the badge goes above the title. Badge in sentence case. */
+.ds-pmodel .ds-pm-card { position: relative; }
+.ds-pmodel .ds-pm-card > h3:is(h3, #ds-x):is(h3, #ds-x):is(h3, #ds-x) { margin-top: 0; }
+.ds-pmodel .ds-pm-tag:is(*, #ds-x):is(*, #ds-x) { text-transform: none; letter-spacing: 0; }
+@media (min-width: 992px) {
+  .ds-pmodel .ds-pm-card.is-hot > .ds-pm-tag:is(*, #ds-x):is(*, #ds-x) { position: absolute; top: clamp(1.5rem, 2.4vw, 2.5rem); right: clamp(1.5rem, 2.4vw, 2.5rem); left: auto; margin: 0; }
 }
-@media (max-width: 767px) {
-  .ds-pmodel .ds-pm-card:not(.is-hot) > h3:is(h3, #ds-x):is(h3, #ds-x):is(h3, #ds-x) { margin-top: 0; }
+@media (max-width: 991px) {
+  .ds-pmodel .ds-pm-grid:is(div, #ds-x):is(div, #ds-x) { grid-template-columns: minmax(0, 1fr); }
+  .ds-pmodel .ds-pm-card.is-hot > .ds-pm-tag:is(*, #ds-x):is(*, #ds-x) { position: static; align-self: flex-start; margin: 0 0 var(--ds-space-4); }
 }
+
 /* Footer credit "website by OD" (Denys 09.12, from artakia): copyright left, OD mark right, one line */
 .container-footer.ds-ft-credit { position: relative; }
 .container-footer > .ds-od { position: absolute; right: 0; }
