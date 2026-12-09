@@ -3554,3 +3554,27 @@ mo.observe(sec, { childList: true, subtree: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
   addEventListener('load', add);
 })();
+
+/* Studio photo sliders (Denys 09.12): the photos drift a little while the page scrolls, inside their frame
+   (the img is scaled 1.12 in wf-fixes.css, so ±5% of the frame height never shows an edge). One rAF per scroll, translate only. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var boxes, tick = false;
+  function frame() {
+    tick = false;
+    var vh = innerHeight;
+    boxes.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+      s.style.setProperty('--ds-plx', (Math.max(-1, Math.min(1, p)) * r.height * -.05).toFixed(1) + 'px');
+    });
+  }
+  function req() { if (!tick) { tick = true; requestAnimationFrame(frame); } }
+  function init() {
+    boxes = [].slice.call(document.querySelectorAll('.slider.about'));
+    if (!boxes.length) return;
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
