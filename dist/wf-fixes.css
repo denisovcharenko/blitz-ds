@@ -137,7 +137,8 @@
 .ds-pm-card > .ds-pm-n:is(*, #ds-x) { display: none; }
 .ds-pmodel .ds-pm-card > .ds-pm-n + h3:is(h3, #ds-x):is(h3, #ds-x), .ds-pmodel .ds-pm-card > h3:first-child:is(h3, #ds-x):is(h3, #ds-x) { margin-top: 0; }
 /* Footer credit "website by OD" (Denys 09.12, from artakia): copyright left, OD mark right, one line */
-.ds-ft-credit { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4, 16px); width: 100%; }
+.container-footer.ds-ft-credit { position: relative; }
+.container-footer > .ds-od { position: absolute; right: 0; }
 .ds-od { display: inline-flex; align-items: center; color: var(--c-white-dim); text-decoration: none; transition: color var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
 .ds-od-logo { height: .875rem; width: auto; transition: transform .6s cubic-bezier(.34, 1.4, .64, 1), color var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
 @media (hover: hover) and (pointer: fine) {

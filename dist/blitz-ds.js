@@ -3517,11 +3517,14 @@ mo.observe(sec, { childList: true, subtree: true });
   function add() {
     document.querySelectorAll('.container-footer > .capptalize-aa').forEach(function (c) {
       if (c.parentElement.querySelector('.ds-od')) return;
-      var row = document.createElement('div'); row.className = 'ds-ft-credit';
-      c.parentNode.insertBefore(row, c); row.appendChild(c);
+      // the footer grid stays as it is: the mark sits at the right edge, level with the copyright line
+      var row = c.parentElement; row.classList.add('ds-ft-credit');
       var a = document.createElement('a');
       a.className = 'ds-od'; a.href = 'https://t.me/den1design'; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Website by OD');
       a.setAttribute('data-cursor-text', 'website by OD'); a.innerHTML = OD; row.appendChild(a);
+      function place() { a.style.top = (c.offsetTop + (c.offsetHeight - a.offsetHeight) / 2).toFixed(1) + 'px'; }
+      place(); addEventListener('resize', place); addEventListener('load', place);
+      if (window.ResizeObserver) new ResizeObserver(place).observe(c);
     });
     cursor();
   }
