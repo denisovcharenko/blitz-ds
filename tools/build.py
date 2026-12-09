@@ -134,6 +134,8 @@ def main():
         shutil.rmtree(DIST)
     (DIST / "pages").mkdir(parents=True)
     css = "\n".join((DS / f).read_text(encoding="utf-8") for f in ("ds.css", "type.css", "global.css"))
+    # Denys 09.12: two-part buttons keep the cut inner corners on phones too (drop the old phone-only 4px rule if the preview still has it)
+    css = css.replace(":is(.header-2026, .main-wrapper) :is(a.button, a.button-case) > div:is(div, #ds-x) { border-radius: 4px !important; }", "")
     (DIST / "blitz-ds.css").write_text(rewrite(css, "css", 0) + "\n.ds-grid{display:none!important}\n" + (Path(__file__).with_name("global-styles-embed.css")).read_text(encoding="utf-8"), encoding="utf-8")
     js, dropped = strip_preview((DS / "global.js").read_text(encoding="utf-8"))
     # Webflow: DS sections that only exist as an HTML embed (.w-embed > section) still get the type roles (ds-t-*),

@@ -2033,8 +2033,7 @@ html:root { font-size: clamp(14px, max(min(4.1026vw, 16px), calc(10px + .4167vw)
   .header-2026 .wp-nav-menu > .wp-link-nav:is(div, #ds-x) { border-top: 1px solid var(--ds-line-subtle); border-bottom: 0; }
   .header-2026 .wp-nav-menu > .wp-link-nav:last-child:is(div, #ds-x) { border-bottom: 1px solid var(--ds-line-subtle); }
 
-  /* buttons: all four corners rounded on phones (the cut corner stays a desktop detail) */
-  :is(.header-2026, .main-wrapper) :is(a.button, a.button-case) > div:is(div, #ds-x) { border-radius: 4px !important; }
+  /* buttons keep the cut inner corners on phones too (Denys 09.12) */
 
   /* buttons sized to their label, never stretched across the screen; pairs share one line */
   .main-wrapper :is(.wrapper-button-promotion, .wp-buttons-go, .wp-but-hero):is(div, #ds-x) {

@@ -115,3 +115,19 @@
 
 /* Blog cards: the date keeps the preview weight (600) on Webflow too. */
 .page-bl .card-blog .ds-blog-date:is(*, #ds-x, #ds-y, #ds-k) { font-weight: 600 !important; }
+
+/* ---- Denys 09.12 (also to be applied in the preview _ds files, same rules) ---- */
+/* Training card: no darkening layer on the photo (big /leistungen row and small "more services" cards) */
+.card-serv-new .bg-card-serv > .black-overlay:is(*, #ds-x) { display: none; }
+/* Service subpages: the outline "Tattoo-Termin buchen" button under the text sat under the text block (.cont-new z-index 2) */
+@media (min-width: 992px) {
+  .section.cust-tattoo:not(.study) > .wrapper-button-review:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { z-index: 3; }
+}
+/* Hero fact row: label + value start on one top line in every column (Webflow .wp-text-info pushed them to the bottom) */
+.card-info .wp-text-info:is(*, #ds-x):is(*, #ds-x) { justify-content: flex-start; }
+/* Pre-footer CTA (.section.go): heading -> text as tight as the "Unsere Stile" head (11px desktop, 15px phone, box to box).
+   One token; the head is a flex column with a 16px row gap, the margin brings it to the token. */
+:root { --ds-gap-cta-lead: 11px; }
+@media (max-width: 767px) { :root { --ds-gap-cta-lead: 15px; } }
+.section.go .cont-new.go > :is(.wp-h-team, .wp-h-go):is(div, #ds-x):is(div, #ds-x) { margin-bottom: 0; }
+.main-wrapper .section.go :is(.cont-h-team, .cont-new.go) > :is(.wp-h-team, .wp-h-go) + :is(.wp-p-team, [class*="wp-p"]):is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { margin-top: calc(var(--ds-gap-cta-lead) - var(--ds-space-4)); }
