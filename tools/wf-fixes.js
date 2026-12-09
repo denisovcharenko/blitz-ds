@@ -78,7 +78,11 @@
       var a = document.createElement('a');
       a.className = 'ds-od'; a.href = 'https://t.me/den1design'; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Website by OD');
       a.setAttribute('data-cursor-text', 'website by OD'); a.innerHTML = OD; row.appendChild(a);
-      function place() { a.style.top = (c.offsetTop + (c.offsetHeight - a.offsetHeight) / 2).toFixed(1) + 'px'; }
+      // phones hide the copyright line: the mark then sits at the bottom right of the footer
+      function place() {
+        if (!c.offsetParent) { a.style.top = 'auto'; a.style.bottom = '0'; return; }
+        a.style.bottom = ''; a.style.top = (c.offsetTop + (c.offsetHeight - a.offsetHeight) / 2).toFixed(1) + 'px';
+      }
       place(); addEventListener('resize', place); addEventListener('load', place);
       if (window.ResizeObserver) new ResizeObserver(place).observe(c);
     });

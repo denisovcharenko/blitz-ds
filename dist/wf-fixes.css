@@ -135,7 +135,15 @@
 .card-serv-new .bg-card-serv.ds-scar-card.is-scar:is(div, #ds-x):is(div, #ds-x) { --csp: var(--sp0, 0%); }
 /* Price model cards (Ganze Sitzung / Projektpreis): no index numbers (Denys 09.12); the title moves up to the card top */
 .ds-pm-card > .ds-pm-n:is(*, #ds-x) { display: none; }
-.ds-pmodel .ds-pm-card > .ds-pm-n + h3:is(h3, #ds-x):is(h3, #ds-x), .ds-pmodel .ds-pm-card > h3:first-child:is(h3, #ds-x):is(h3, #ds-x) { margin-top: 0; }
+/* side by side (>=768px) both titles start on one line: the badge leaves the flow (top left of the red card), both titles below it */
+@media (min-width: 768px) {
+  .ds-pmodel .ds-pm-card { position: relative; }
+  .ds-pmodel .ds-pm-card.is-hot > .ds-pm-tag:is(*, #ds-x):is(*, #ds-x) { position: absolute; top: clamp(1.5rem, 2.4vw, 2.5rem); left: clamp(1.5rem, 2.4vw, 2.5rem); right: auto; margin: 0; }
+  .ds-pmodel .ds-pm-card > h3:is(h3, #ds-x):is(h3, #ds-x):is(h3, #ds-x) { margin-top: 3.5rem; }
+}
+@media (max-width: 767px) {
+  .ds-pmodel .ds-pm-card:not(.is-hot) > h3:is(h3, #ds-x):is(h3, #ds-x):is(h3, #ds-x) { margin-top: 0; }
+}
 /* Footer credit "website by OD" (Denys 09.12, from artakia): copyright left, OD mark right, one line */
 .container-footer.ds-ft-credit { position: relative; }
 .container-footer > .ds-od { position: absolute; right: 0; }
@@ -161,7 +169,8 @@
    photo above the text instead (Denys 09.12) */
 @media (max-width: 991px) {
   .section.cust-tattoo:not(.study):is(section, #ds-x):is(section, #ds-x):is(section, #ds-x) { background-image: none; }
-  .section.cust-tattoo:not(.study) > div:first-child:is(div, #ds-x):is(div, #ds-x) { display: block; width: 100%; aspect-ratio: 4 / 5; margin-bottom: var(--ds-space-8); border-radius: var(--ds-radius, 4px); background: url("client/photo/dsc04956.webp") 20% 0 / cover no-repeat; }
+  .section.cust-tattoo:not(.study) > .cont-new.faq:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { background-image: none; }
+  .section.cust-tattoo:not(.study) > .cont-new.faq > div:first-child:is(div, #ds-x):is(div, #ds-x) { display: block; width: 100%; aspect-ratio: 4 / 5; margin-bottom: var(--ds-space-8); border-radius: var(--ds-radius, 4px); background: url("client/photo/dsc04956.webp") 20% 0 / cover no-repeat; }
 }
 /* Studio photo sliders (home "…zeitlose Kunst", Über uns): soft parallax inside the fixed frame (wf-fixes.js sets --ds-plx) */
 .slider.about .wrapper-image-slide { overflow: hidden; }
