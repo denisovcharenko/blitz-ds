@@ -49,9 +49,12 @@
       if (!s) return;
       var t = Date.parse(s);
       if (isNaN(t)) {
-        var m = s.match(/^(\d{1,2})\.?\s+([A-Za-zäÄ]+)\s+(\d{4})$/);
-        if (!m || !M[m[2].toLowerCase()]) return;
-        t = Date.parse(M[m[2].toLowerCase()] + ' ' + m[1] + ', ' + m[3]);
+        // "27. Oktober 2026" or Webflow's "Oktober 27, 2026"
+        var m = s.match(/^(\d{1,2})\.?\s+([A-Za-zäÄ]+)\s+(\d{4})$/), day, mon, yr;
+        if (m) { day = m[1]; mon = m[2]; yr = m[3]; }
+        else if ((m = s.match(/^([A-Za-zäÄ]+)\.?\s+(\d{1,2}),?\s+(\d{4})$/))) { day = m[2]; mon = m[1]; yr = m[3]; }
+        if (!mon || !M[mon.toLowerCase()]) return;
+        t = Date.parse(M[mon.toLowerCase()] + ' ' + day + ', ' + yr);
         if (isNaN(t)) return;
       } else if (el.getAttribute('data-ds-d')) { el.setAttribute('data-ds-d2', '1'); return; }
       el.setAttribute('data-ds-d', '1'); el.setAttribute('data-ds-d2', '1');
