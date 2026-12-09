@@ -93,7 +93,7 @@ var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'../';
     var tat = box.querySelector('img[src*="natali_scar_img_0248"]');
     if (!tat) return;
     var scar = tat.cloneNode(false);
-    scar.alt = ''; scar.setAttribute('aria-hidden', 'true'); scar.src = __dsB+'client/natali/natali_scar_aligned_before.webp';
+    scar.alt = ''; scar.removeAttribute('srcset'); scar.removeAttribute('sizes'); scar.setAttribute('aria-hidden', 'true'); scar.src = __dsB+'client/natali/natali_scar_aligned_before.webp';
     scar.classList.add('ds-scar-under'); box.insertBefore(scar, tat);
     // where the tattoo starts and ends on the wipe's line, for the part of the photo the card shows (as in scar.js)
     var IW = 1086, IH = 1448, DX = .5934, DY = .8049, FROM = 480, TO = 1410;

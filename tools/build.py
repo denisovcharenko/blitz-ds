@@ -150,7 +150,14 @@ def main():
         for ext in (".css", ".js"):
             src = DS / (name + ext)
             if src.exists():
-                (DIST / "pages" / (name + ext)).write_text(rewrite(src.read_text(encoding="utf-8"), ext[1:], 1), encoding="utf-8")
+                out = rewrite(src.read_text(encoding="utf-8"), ext[1:], 1)
+                if name == "leistungen" and ext == ".js":
+                    # Webflow images carry a srcset of the tattoo photo: the cloned scar photo must drop it, or it shows the tattoo again
+                    OLD = "scar.alt = ''; scar.setAttribute('aria-hidden', 'true');"
+                    if out.count(OLD) != 1:
+                        raise SystemExit("scar clone line not found: check leistungen.js")
+                    out = out.replace(OLD, "scar.alt = ''; scar.removeAttribute('srcset'); scar.removeAttribute('sizes'); scar.setAttribute('aria-hidden', 'true');")
+                (DIST / "pages" / (name + ext)).write_text(out, encoding="utf-8")
     # boot.js: the one script Webflow loads (sync, in <head>); it writes every other tag for the page
     shutil.copy2(Path(__file__).with_name("boot.js"), DIST / "boot.js")
     # Home merch marquee photos: global.js reads them from dist/img/<uuid>.webp next to blitz-ds.js
