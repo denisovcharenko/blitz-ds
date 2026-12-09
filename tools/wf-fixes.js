@@ -76,7 +76,7 @@
       var row = document.createElement('div'); row.className = 'ds-ft-credit';
       c.parentNode.insertBefore(row, c); row.appendChild(c);
       var a = document.createElement('a');
-      a.className = 'ds-od'; a.href = 'mailto:denys@ovcharenko.design'; a.setAttribute('aria-label', 'Website by OD');
+      a.className = 'ds-od'; a.href = 'https://t.me/den1design'; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Website by OD');
       a.setAttribute('data-cursor-text', 'website by OD'); a.innerHTML = OD; row.appendChild(a);
     });
     cursor();
