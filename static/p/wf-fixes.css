@@ -318,3 +318,9 @@
 
 /* merged hero titles (wf-fixes.js): one flowing, balanced paragraph */
 .main-wrapper .cont-hero-text-ab > .ds-hero-one:is(p, #ds-x):is(p, #ds-x) { display: block; width: 100%; margin: 0; text-wrap: balance; }
+
+.main-wrapper .cont-hero-text-ab > .ds-hero-one > .ds-hero-part:is(span, #ds-x):is(span, #ds-x) { display: inline; margin: 0; padding: 0; }
+/* Footer bottom row on desktop: space under (c) / OD = side gutter (Denys 09.12, was 1.75rem) */
+@media (min-width: 992px) {
+  .footer .container-footer:not(.mobile):is(.container-footer, #ds-x):is(.container-footer, #ds-x) { padding-bottom: var(--ds-gutter); }
+}

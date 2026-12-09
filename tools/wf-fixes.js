@@ -165,7 +165,7 @@
 /* NOTE: copy also placed in blitz-ds.js before the hero split (order matters) */
 /* Hero titles built from separate Webflow parts (Über uns "Tattoo Studio in / Dresden / für individuelle / Tattoos / mit Charakter",
    Preise "Tattoo Preise Dresden - / transparent und fair"): each part sat on its own line, so the title read as fragments on phones
-   (Denys 09.12). The parts become one paragraph that wraps on its own and balanced; each part keeps its colour. The SEO h1 is
+   (Denys 09.12). The parts become one paragraph that wraps on its own and balanced; each part keeps its classes. The SEO h1 is
    separate and untouched. Runs before the title is split into lines for the reveal. */
 (function () {
   [].slice.call(document.querySelectorAll('.main-wrapper .cont-hero-text-ab')).forEach(function (box) {
@@ -177,7 +177,7 @@
     one.className = parts[0].className + ' ds-hero-one';
     parts.forEach(function (el, i) {
       var s = document.createElement('span');
-      s.style.color = getComputedStyle(el).color;
+      s.className = el.className + ' ds-hero-part'; // its own size and colour rules (big "Dresden", red "Tattoos") keep applying
       while (el.firstChild) s.appendChild(el.firstChild);
       [].slice.call(s.querySelectorAll('br')).forEach(function (br) { br.replaceWith(' '); });
       if (i) one.appendChild(document.createTextNode(' '));
