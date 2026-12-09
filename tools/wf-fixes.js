@@ -71,20 +71,19 @@
 (function () {
   var OD = '<svg class="ds-od-logo" viewBox="0 0 170 150" aria-hidden="true"><path d="M85 0C96.16 0 107.22 1.94 117.53 5.71C127.84 9.48 137.21 15 145.1 21.97C153 28.93 159.26 37.2 163.53 46.3C167.8 55.4 170 65.15 170 75C170 84.85 167.8 94.6 163.53 103.7C159.26 112.8 153 121.07 145.1 128.03C137.21 135 127.84 140.52 117.53 144.29C107.22 148.06 96.16 150 85 150C171.42 137.34 171.42 12.66 85 0Z" fill="currentColor"/><path d="M85 0C73.84 0 62.78 1.94 52.47 5.71C42.16 9.48 32.79 15 24.9 21.97C17 28.93 10.74 37.2 6.47 46.3C2.2 55.4 0 65.15 0 75C0 84.85 2.2 94.6 6.47 103.7C10.74 112.8 17 121.07 24.9 128.03C32.79 135 42.16 140.52 52.47 144.29C62.78 148.06 73.84 150 85 150L85 0Z" fill="currentColor"/></svg>';
   function add() {
-    document.querySelectorAll('.container-footer > .capptalize-aa').forEach(function (c) {
-      if (c.parentElement.querySelector('.ds-od')) return;
-      // the footer grid stays as it is: the mark sits at the right edge, level with the copyright line
-      var row = c.parentElement; row.classList.add('ds-ft-credit');
+    document.querySelectorAll('.container-footer:not(.mobile) > .capptalize-aa, .container-footer.mobile .wrapper-link-footer > div').forEach(function (c) {
+      // two footer rows: desktop (>=992) and .mobile (<992); each gets its own mark, level with its copyright line
+      var row = c.closest('.container-footer'); if (!row || row.querySelector('.ds-od')) return;
+      row.classList.add('ds-ft-credit');
       var a = document.createElement('a');
       a.className = 'ds-od'; a.href = 'https://t.me/den1design'; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Website by OD');
       a.setAttribute('data-cursor-text', 'website by OD'); a.innerHTML = OD; row.appendChild(a);
-      // phones hide the copyright line: the mark then sits at the bottom right of the footer
       function place() {
-        if (!c.offsetParent) { a.style.top = 'auto'; a.style.bottom = '0'; return; }
-        a.style.bottom = ''; a.style.top = (c.offsetTop + (c.offsetHeight - a.offsetHeight) / 2).toFixed(1) + 'px';
+        if (!c.offsetParent) return;
+        a.style.top = (c.getBoundingClientRect().top - row.getBoundingClientRect().top + (c.offsetHeight - a.offsetHeight) / 2).toFixed(1) + 'px';
       }
       place(); addEventListener('resize', place); addEventListener('load', place);
-      if (window.ResizeObserver) new ResizeObserver(place).observe(c);
+      if (window.ResizeObserver) { var ro = new ResizeObserver(place); ro.observe(c); ro.observe(row); }
     });
     cursor();
   }

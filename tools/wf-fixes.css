@@ -182,3 +182,15 @@
 @media (prefers-reduced-motion: reduce) { .slider.about .wrapper-image-slide > img { scale: none; translate: none; } }
 /* Header booking button (preview global.css, 09.12): at 1280-1400px the DE label touched the button edges */
 @media screen and (min-width: 1280px) { .header-2026 .cont-but-nav a.button:is(.button, #ds-x) { min-width: max-content; } }
+
+/* Footer bottom row (Denys 09.12): (c) starts on the E-Mail column (column 7 of 12), OD mark at the right edge */
+@media (min-width: 992px) {
+  .footer .container-footer:not(.mobile).ds-ft-credit > .capptalize-aa:is(div, #ds-x):is(div, #ds-x) { position: absolute; left: calc(50% + .5rem); right: auto; margin: 0; }
+}
+/* Below 992px the footer uses its own .container-footer.mobile: links, then (c) left and OD right on one line */
+@media (max-width: 991px) {
+  .footer .container-footer.mobile.ds-ft-credit:is(div, #ds-x):is(div, #ds-x) { position: relative; }
+  .footer .container-footer.mobile.ds-ft-credit .wrapper-link-footer:is(div, #ds-x):is(div, #ds-x) { justify-content: flex-start; }
+  .footer .container-footer.mobile.ds-ft-credit .wrapper-link-footer > div:is(div, #ds-x):is(div, #ds-x) { text-align: left; }
+  .container-footer.mobile > .ds-od::after { content: ""; position: absolute; inset: -15px -14px; } /* 44px tap area */
+}
