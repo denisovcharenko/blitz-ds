@@ -620,3 +620,33 @@
 .wrapper-hero-background.about > .ds-ab-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity var(--dur-in, 1.2s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); pointer-events: none; }
 .wrapper-hero-background.about > .ds-ab-video.is-on { opacity: 1; }
 .wrapper-hero-background.about { isolation: isolate; }
+
+/* "Unsere Leistungen" head, variant E (Denys 09.12): tag in columns 1-3, title from column 4 with the text under it, the Groß / Klein / Liste
+   switch on the right at the text's last line, the button centred under the cards. The block is one 12-column grid.
+   Webflow: move .wp-but-serv out of the head, after the cards, centred; .wp-text-serv: one column; labels of the switch in sentence case. */
+.cont-new.serv:is(div, #ds-k) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1rem; row-gap: 0; }
+.cont-new.serv:is(div, #ds-k) :is(.cont-text-serv, .wp-text-serv) { display: contents; }
+.cont-new.serv:is(div, #ds-k) :where(.wp-name-s, h2.s-90, .wp-p-serv, .wp-but-serv, .layout-buttons) { position: static !important; inset: auto !important; width: auto !important; max-width: none !important; min-width: 0; margin: 0; }
+.cont-new.serv:is(div, #ds-k) :is(.wp-name-s, .wp-p-serv) > * { margin: 0 !important; }
+.cont-new.serv:is(div, #ds-k) .wp-p-serv > * { text-wrap: pretty; }
+.cont-new.serv:is(div, #ds-k) h2.s-90 br { display: none; }
+.cont-new.serv:is(div, #ds-k) .layout-btn:is(button, #ds-x):is(button, #ds-x) { font-size: .75rem; letter-spacing: 0; text-transform: none; }
+.cont-new.serv:is(div, #ds-k) .layout-btn__label { letter-spacing: 0; text-transform: none; }
+.cont-new.serv:is(div, #ds-k) > .layout-grid { grid-column: 1 / -1; grid-row: 9; margin-top: var(--ds-space-6); }
+.cont-new.serv:is(div, #ds-k) .wp-but-serv { grid-area: 10 / 1 / 11 / -1; justify-self: center; margin-top: var(--ds-space-8); }
+@media screen and (min-width: 992px) {
+  .cont-new.serv:is(div, #ds-k) .wp-name-s { grid-area: 2 / 1 / 3 / 4; margin-top: .25rem; }
+  .cont-new.serv:is(div, #ds-k) h2.s-90 { grid-area: 2 / 4 / 3 / -1; }
+  .cont-new.serv:is(div, #ds-k) .wp-p-serv { grid-area: 3 / 4 / 4 / 9; margin-top: var(--ds-space-4); }
+  .cont-new.serv:is(div, #ds-k) .layout-buttons { grid-area: 3 / 9 / 4 / 13; align-self: end; }
+}
+@media screen and (max-width: 991px) {
+  .cont-new.serv:is(div, #ds-k) .wp-name-s { grid-area: 1 / 1 / 2 / -1; margin-bottom: 1rem; }
+  .cont-new.serv:is(div, #ds-k) h2.s-90 { grid-area: 2 / 1 / 3 / -1; }
+  .cont-new.serv:is(div, #ds-k) .wp-p-serv { grid-area: 3 / 1 / 4 / -1; margin-top: 1rem; }
+  .cont-new.serv:is(div, #ds-k) .layout-buttons { grid-area: 5 / 1 / 6 / -1; margin-top: 1.5rem; }
+  .cont-new.serv:is(div, #ds-k) .layout-btn { flex: 1 1 0; justify-content: center; }
+  .cont-new.serv:is(div, #ds-k) > .layout-grid { margin-top: 1rem; padding-bottom: 0; }
+  .cont-new.serv:is(div, #ds-k) .grid-studio { margin-bottom: 0; } /* Webflow kept room here for the old button */
+  .cont-new.serv:is(div, #ds-k) .wp-but-serv { margin-top: 1.5rem; }
+}
