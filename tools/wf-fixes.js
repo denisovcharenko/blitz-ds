@@ -34,3 +34,31 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+// Webflow-only: on the TEST site the blog card dates come out with German month names ("8. Dezember 2026"),
+// which Date.parse can't read, so dates() left them unformatted. Map the month to English, then format per language
+// like the preview does.
+(function () {
+  if (!document.querySelector('.page-bl .card-blog')) return;
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  var M = { januar: 'January', februar: 'February', 'märz': 'March', maerz: 'March', april: 'April', mai: 'May', juni: 'June',
+            juli: 'July', august: 'August', september: 'September', oktober: 'October', november: 'November', dezember: 'December' };
+  function fix() {
+    document.querySelectorAll('.page-bl .ds-blog-date:not([data-ds-d2])').forEach(function (el) {
+      var s = el.textContent.trim();
+      if (!s) return;
+      var t = Date.parse(s);
+      if (isNaN(t)) {
+        var m = s.match(/^(\d{1,2})\.?\s+([A-Za-zäÄ]+)\s+(\d{4})$/);
+        if (!m || !M[m[2].toLowerCase()]) return;
+        t = Date.parse(M[m[2].toLowerCase()] + ' ' + m[1] + ', ' + m[3]);
+        if (isNaN(t)) return;
+      } else if (el.getAttribute('data-ds-d')) { el.setAttribute('data-ds-d2', '1'); return; }
+      el.setAttribute('data-ds-d', '1'); el.setAttribute('data-ds-d2', '1');
+      el.textContent = new Date(t).toLocaleDateString(en ? 'en-US' : 'de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+    });
+  }
+  fix();
+  document.addEventListener('DOMContentLoaded', fix);
+  window.addEventListener('load', fix);
+})();

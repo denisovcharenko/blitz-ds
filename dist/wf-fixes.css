@@ -112,3 +112,6 @@
 /* "Unsere Stile": the four client photos are toned down in preise.css by their local folder path, which Webflow
    asset URLs do not have; match them by file name instead (Fineline, Comic, Realismus; Dotwork = luis_w05). */
 .cont-card-cost > .card-cost .bg-card-studio img:is([src*="natali_other_img_5915"], [src*="comic_bart_img_4985"], [src*="natali_main_img_8582"], [src*="luis_w05"]) { filter: brightness(.65); }
+
+/* Blog cards: the date keeps the preview weight (600) on Webflow too. */
+.page-bl .card-blog .ds-blog-date:is(*, #ds-x, #ds-y, #ds-k) { font-weight: 600 !important; }
