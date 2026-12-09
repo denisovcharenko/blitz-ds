@@ -133,3 +133,6 @@
 .main-wrapper .section.go :is(.cont-h-team, .cont-new.go) > :is(.wp-h-team, .wp-h-go) + :is(.wp-p-team, [class*="wp-p"]):is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { margin-top: calc(var(--ds-gap-cta-lead) - var(--ds-space-4)); }
 /* Scar card on touch screens: leistungen.js toggles .is-scar in a loop (no hover there) */
 .card-serv-new .bg-card-serv.ds-scar-card.is-scar:is(div, #ds-x):is(div, #ds-x) { --csp: var(--sp0, 0%); }
+/* Price model cards (Ganze Sitzung / Projektpreis): no index numbers (Denys 09.12); the title moves up to the card top */
+.ds-pm-card > .ds-pm-n:is(*, #ds-x) { display: none; }
+.ds-pmodel .ds-pm-card > .ds-pm-n + h3:is(h3, #ds-x):is(h3, #ds-x), .ds-pmodel .ds-pm-card > h3:first-child:is(h3, #ds-x):is(h3, #ds-x) { margin-top: 0; }
