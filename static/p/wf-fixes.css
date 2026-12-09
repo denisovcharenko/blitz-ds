@@ -309,3 +309,9 @@
 
 /* Page titles wrap on their own, balanced, no forced breaks (Denys 09.12: home hero H1 looked chopped into fragments) */
 .main-wrapper :is(h1:not(.rich-article h1, .card-policy h1, .card-policy-red), .section-hero .s-h1-new, .hero-about-p) { text-wrap: balance; }
+
+/* Footer on phones/tablets: space under the (c) / OD row = the side gutter (Denys 09.12, was 6rem) */
+@media (max-width: 991px) {
+  .page-wrapper > .footer:is(.footer, #ds-x):is(.footer, #ds-x) { padding-bottom: var(--ds-gutter); }
+  .footer .container-footer.mobile.ds-ft-credit .wrapper-link-footer > div:last-child:is(div, #ds-x):is(div, #ds-x) { margin-bottom: 0; }
+}
