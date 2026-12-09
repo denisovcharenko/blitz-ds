@@ -348,3 +348,6 @@ body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; hei
   .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-l > .ub-eye:is(.ub-eye, #ds-x):is(.ub-eye, #ds-x) { grid-column: 1; grid-row: 2; }
   .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-t:is(.ub-bio-t, #ds-x):is(.ub-bio-t, #ds-x) { grid-column: 1; grid-row: 3; }
 }
+
+/* Tattoo-Stile List view (Denys 09.12): hovering a row no longer dims the other rows (Large / Small keep the dim) */
+[data-layout-status="list"] .grid-studio.gap-mob-10:has(> .card-serv:hover) > .card-serv:not(:hover):is(.card-serv, #ds-x):is(.card-serv, #ds-x) { opacity: 1; }

@@ -3171,7 +3171,7 @@ mo.observe(sec, { childList: true, subtree: true });
     }
     var endRadii = flipElements.map(cornerRadius);
     listFlip = Flip.from(state, {
-      duration: 0.8,
+      duration: 0.5,
       ease: "expo.inOut",
       scale: true,
       onComplete: function () {
@@ -3181,11 +3181,11 @@ mo.observe(sec, { childList: true, subtree: true });
     });
     flipElements.forEach(function (el, index) {
       gsap.fromTo(el, { borderRadius: startRadii[index] / gsap.getProperty(el, "scaleX") },
-        { borderRadius: endRadii[index], duration: 0.8, ease: "expo.inOut", clearProps: "borderRadius" });
+        { borderRadius: endRadii[index], duration: 0.5, ease: "expo.inOut", clearProps: "borderRadius" });
     });
     var tl = listFade = gsap.timeline();
-    tl.to(fadeTargets, { autoAlpha: 0, duration: 0.2, ease: "power1.out" })
-      .to(fadeIn, { autoAlpha: 1, duration: 0.3, ease: "power1.out", stagger: { amount: 0.2 } }, 0.55)
+    tl.to(fadeTargets, { autoAlpha: 0, duration: 0.12, ease: "power1.out" })
+      .to(fadeIn, { autoAlpha: 1, duration: 0.2, ease: "power1.out", stagger: { amount: 0.1 } }, 0.32)
       // hand the texts back to the CSS, so a later Large / Small switch styles them as usual
       .add(function () { gsap.set(fadeTargets.filter(function (el) { return el.getAttribute("data-list-grid-fade") === ""; }), { clearProps: "opacity,visibility" }); });
     return listFlip;
