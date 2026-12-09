@@ -37,5 +37,16 @@ var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'../';
   box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && played) set(false); });
   box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && played) set(true); });
   box.addEventListener('pointerdown', function (e) { box._touch = e.pointerType !== 'mouse'; });
-  box.addEventListener('click', function () { if (box._touch) { played = true; set(!tat.classList.contains('is-on')); } });
+  box.addEventListener('click', function () { if (box._touch) { played = true; set(!tat.classList.contains('is-on')); loop(); } });
+
+  // Touch screens have no hover (Denys 09.12): after the first wipe the photo plays scar <-> tattoo on its own, slowly,
+  // only while the hero is on screen. Tattoo holds 3.2 s, scar 1.6 s; the wipe itself uses the motion tokens (scar.css).
+  var T, seen = true;
+  function loop() {
+    clearTimeout(T);
+    if (!matchMedia('(hover: none)').matches) return;
+    T = setTimeout(function () { if (played && seen) set(!tat.classList.contains('is-on')); loop(); }, tat.classList.contains('is-on') ? 3200 : 1600 + 1200);
+  }
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(box);
+  var first = setInterval(function () { if (played) { clearInterval(first); loop(); } }, 300);
 })();

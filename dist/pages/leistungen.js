@@ -88,7 +88,8 @@ var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'../';
 /* Scar cover-up card (Denys 07.12): the hover of that page's hero. The scar photo lies under the tattoo photo; on hover the tattoo
    wipes off along the arm and comes back on leaving (inner.css). Runs before the drift below, so both photos drift together. */
 (function () {
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll('.card-serv-new:is([href*="narben-cover-up"], [href*="scar-cover-up"]) .bg-card-serv').forEach(function (box) {
     var tat = box.querySelector('img[src*="natali_scar_img_0248"]');
     if (!tat) return;
@@ -106,7 +107,17 @@ var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'../';
       box.style.setProperty('--sp0', Math.max(0, at(FROM)).toFixed(2) + '%');
       box.style.setProperty('--sp1', Math.min(112, at(TO) + 12).toFixed(2) + '%');
     }
-    function ready() { measure(); box.classList.add('ds-scar-card'); }
+    function ready() { measure(); box.classList.add('ds-scar-card'); if (touch) cycle(); }
+    // Touch screens have no hover (Denys 09.12): while the card is on screen it shows the scar and the tattoo in turn
+    // (tattoo 3.2 s, scar 1.6 s), the same wipe as the mouse hover
+    function cycle() {
+      var seen = false, T;
+      if (window.IntersectionObserver) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: .4 }).observe(box); else seen = true;
+      (function tick() {
+        var scarOn = box.classList.contains('is-scar');
+        T = setTimeout(function () { if (seen) box.classList.toggle('is-scar'); tick(); }, scarOn ? 1600 + 1200 : 3200);
+      })();
+    }
     if (window.ResizeObserver) new ResizeObserver(measure).observe(tat); else addEventListener('resize', measure);
     // the hover waits for the scar photo, so it never uncovers an empty frame
     if (scar.complete && scar.naturalWidth) ready(); else scar.addEventListener('load', ready, { once: true });

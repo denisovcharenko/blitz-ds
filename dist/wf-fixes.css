@@ -131,3 +131,5 @@
 @media (max-width: 767px) { :root { --ds-gap-cta-lead: 15px; } }
 .section.go .cont-new.go > :is(.wp-h-team, .wp-h-go):is(div, #ds-x):is(div, #ds-x) { margin-bottom: 0; }
 .main-wrapper .section.go :is(.cont-h-team, .cont-new.go) > :is(.wp-h-team, .wp-h-go) + :is(.wp-p-team, [class*="wp-p"]):is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { margin-top: calc(var(--ds-gap-cta-lead) - var(--ds-space-4)); }
+/* Scar card on touch screens: leistungen.js toggles .is-scar in a loop (no hover there) */
+.card-serv-new .bg-card-serv.ds-scar-card.is-scar:is(div, #ds-x):is(div, #ds-x) { --csp: var(--sp0, 0%); }
