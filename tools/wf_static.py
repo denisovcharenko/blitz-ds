@@ -53,7 +53,7 @@ def head(path):
     c, j = files_for(path)
     boot = open(os.path.join(ROOT, 'dist', 'boot.js'), encoding='utf-8').read().split('\n')
     early = boot[1].replace('\r', '')  # the html class lines (preloader / page cover), must run before first paint
-    o = ['<!-- blitz-ds start -->', '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>', '<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>',
+    o = ['<!-- blitz-ds start -->', '<link rel="preconnect" href="https://cdn.jsdelivr.net">', '<link rel="preconnect" href="https://cdnjs.cloudflare.com">',
          '<script>(function(){var h=document.documentElement;' + early + '})();</script>',
          '<link rel="stylesheet" href="%s">' % url('blitz-ds.css')]
     o += ['<link rel="stylesheet" href="%s">' % url('pages/' + x) for x in c]
@@ -67,3 +67,23 @@ if __name__ == '__main__':
     if a == 'stage': stage()
     elif a == 'pin': pin(sys.argv[2])
     elif a == 'head': print(head(sys.argv[2]))
+
+def site():
+    """One site-head block: the shared files as static tags (the preload scanner sees them), the page's own files
+    from an inline map (no boot.js round trip)."""
+    man = json.load(open(os.path.join(WF, 'manifest.json')))
+    U = {k: url(k) for k in man}
+    boot = open(os.path.join(ROOT, 'dist', 'boot.js'), encoding='utf-8').read().replace('\r', '').split('\n')
+    early, route = boot[1], boot[2] + '\n' + boot[3] + '\n' + boot[4]
+    js = ("(function(){var d=document,h=d.documentElement;" + early + "\n" + route + "\n"
+          "var U=" + json.dumps({k[6:]: v for k, v in U.items() if k.startswith('pages/')}, separators=(',', ':')) + ",o='';"
+          "c.forEach(function(x){o+='<link rel=\"stylesheet\" href=\"'+U[x]+'\">'});"
+          "o+='<link rel=\"stylesheet\" href=\"" + U['wf-fixes.css'] + "\">';"
+          "j.forEach(function(x){o+='<script src=\"'+U[x]+'\" defer><\\/script>'});d.write(o)})();")
+    o = ['<!-- blitz-ds start -->', '<link rel="preconnect" href="https://cdn.jsdelivr.net">',
+         '<link rel="preconnect" href="https://cdnjs.cloudflare.com">',
+         '<link rel="stylesheet" href="%s">' % U['blitz-ds.css'],
+         '<script src="%s" defer></script>' % U['blitz-ds.js'],
+         '<script>' + js + '</script>', '<!-- blitz-ds end -->']
+    return '\n'.join(o)
+if __name__ == '__main__' and sys.argv[1] == 'site': print(site())
