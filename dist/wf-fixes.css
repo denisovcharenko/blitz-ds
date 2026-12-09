@@ -152,11 +152,12 @@
 .container-footer.ds-ft-credit { position: relative; }
 .container-footer > .ds-od { position: absolute; right: 0; }
 .ds-od { display: inline-flex; align-items: center; color: var(--c-white-dim); text-decoration: none; transition: color var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
-.ds-od-by { margin-right: .5em; white-space: nowrap; }
+.ds-od-by { display: block; margin-right: .5em; white-space: nowrap; line-height: 1; text-box: trim-both cap alphabetic; transition: opacity var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
 .ds-od-logo { height: .875rem; width: auto; transition: transform .6s cubic-bezier(.34, 1.4, .64, 1), color var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
 @media (hover: hover) and (pointer: fine) {
   .ds-od:hover { color: var(--c-white); cursor: none; }
-  .ds-od:hover .ds-od-logo { color: var(--c-accent, #ea1010); transform: scale(1.4); }
+  .ds-od:hover .ds-od-logo { color: var(--c-accent, #ea1010); transform: scale(1.2); }
+  .ds-od:hover .ds-od-by { opacity: 0; } /* the cursor label says "website by OD >" on hover, so the static one steps aside (Denys 09.12) */
 }
 .ds-sc { position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none; }
 .ds-sc-in { display: flex; align-items: center; gap: .4em; white-space: nowrap; color: var(--c-white); opacity: 0; transform: translate(calc(-100% - 1rem), -110%); transition: opacity .2s ease .1s; }
