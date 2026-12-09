@@ -65,3 +65,48 @@
   document.addEventListener('DOMContentLoaded', fix);
   window.addEventListener('load', fix);
 })();
+
+/* Footer credit "website by OD" (Denys 09.12, from his artakia footer): OD mark right of the copyright; on a mouse a small
+   label follows the cursor over it and scrambles in. No GSAP here, so position and scramble are plain rAF. */
+(function () {
+  var OD = '<svg class="ds-od-logo" viewBox="0 0 170 150" aria-hidden="true"><path d="M85 0C96.16 0 107.22 1.94 117.53 5.71C127.84 9.48 137.21 15 145.1 21.97C153 28.93 159.26 37.2 163.53 46.3C167.8 55.4 170 65.15 170 75C170 84.85 167.8 94.6 163.53 103.7C159.26 112.8 153 121.07 145.1 128.03C137.21 135 127.84 140.52 117.53 144.29C107.22 148.06 96.16 150 85 150C171.42 137.34 171.42 12.66 85 0Z" fill="currentColor"/><path d="M85 0C73.84 0 62.78 1.94 52.47 5.71C42.16 9.48 32.79 15 24.9 21.97C17 28.93 10.74 37.2 6.47 46.3C2.2 55.4 0 65.15 0 75C0 84.85 2.2 94.6 6.47 103.7C10.74 112.8 17 121.07 24.9 128.03C32.79 135 42.16 140.52 52.47 144.29C62.78 148.06 73.84 150 85 150L85 0Z" fill="currentColor"/></svg>';
+  function add() {
+    document.querySelectorAll('.container-footer > .capptalize-aa').forEach(function (c) {
+      if (c.parentElement.querySelector('.ds-od')) return;
+      var row = document.createElement('div'); row.className = 'ds-ft-credit';
+      c.parentNode.insertBefore(row, c); row.appendChild(c);
+      var a = document.createElement('a');
+      a.className = 'ds-od'; a.href = 'mailto:denys@ovcharenko.design'; a.setAttribute('aria-label', 'Website by OD');
+      a.setAttribute('data-cursor-text', 'website by OD'); a.innerHTML = OD; row.appendChild(a);
+    });
+    cursor();
+  }
+  var made = false;
+  function cursor() {
+    if (made || !document.querySelector('.ds-od') || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    made = true;
+    var sc = document.createElement('div'); sc.className = 'ds-sc'; sc.setAttribute('aria-hidden', 'true');
+    sc.innerHTML = '<div class="ds-sc-in"><span class="ds-sc-t"></span><svg viewBox="0 0 22 39" fill="none" class="ds-sc-ch"><path d="M1.875 36.875L19.375 19.375L1.875 1.875" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+    document.body.appendChild(sc);
+    var t = sc.querySelector('.ds-sc-t'), mx = 0, my = 0, x = 0, y = 0, cur = null, run = 0, CH = 'XYZxy#&@0$€£';
+    function scramble(to) {
+      var id = ++run, n = 0, len = Math.max(to.length, t.textContent.length), steps = 18;
+      (function step() {
+        if (id !== run) return;
+        var k = n / steps, out = '';
+        for (var i = 0; i < len; i++) out += i < Math.floor(k * len) ? (to[i] || '') : (i < to.length ? CH[(Math.random() * CH.length) | 0] : '');
+        t.textContent = out;
+        if (n++ < steps) requestAnimationFrame(step); else t.textContent = to;
+      })();
+    }
+    function over() {
+      var el = document.elementFromPoint(mx, my), h = el && el.closest('[data-cursor-text]');
+      if (h !== cur) { cur = h; sc.classList.toggle('is-on', !!h); scramble(h ? h.getAttribute('data-cursor-text') : ''); }
+    }
+    (function loop() { x += (mx - x) * .22; y += (my - y) * .22; sc.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; requestAnimationFrame(loop); })();
+    addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; over(); }, { passive: true });
+    addEventListener('scroll', over, { passive: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+  addEventListener('load', add);
+})();

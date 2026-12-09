@@ -136,3 +136,16 @@
 /* Price model cards (Ganze Sitzung / Projektpreis): no index numbers (Denys 09.12); the title moves up to the card top */
 .ds-pm-card > .ds-pm-n:is(*, #ds-x) { display: none; }
 .ds-pmodel .ds-pm-card > .ds-pm-n + h3:is(h3, #ds-x):is(h3, #ds-x), .ds-pmodel .ds-pm-card > h3:first-child:is(h3, #ds-x):is(h3, #ds-x) { margin-top: 0; }
+/* Footer credit "website by OD" (Denys 09.12, from artakia): copyright left, OD mark right, one line */
+.ds-ft-credit { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4, 16px); width: 100%; }
+.ds-od { display: inline-flex; align-items: center; color: var(--c-white-dim); text-decoration: none; transition: color var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
+.ds-od-logo { height: .875rem; width: auto; transition: transform .6s cubic-bezier(.34, 1.4, .64, 1), color var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
+@media (hover: hover) and (pointer: fine) {
+  .ds-od:hover { color: var(--c-white); cursor: none; }
+  .ds-od:hover .ds-od-logo { color: var(--c-accent, #ea1010); transform: scale(1.4); }
+}
+.ds-sc { position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none; }
+.ds-sc-in { display: flex; align-items: center; gap: .4em; white-space: nowrap; color: var(--c-white); opacity: 0; transform: translate(calc(-100% - 1rem), -110%); transition: opacity .2s ease .1s; }
+.ds-sc.is-on .ds-sc-in { opacity: 1; transition-delay: 0s; }
+.ds-sc-t { font-size: .75rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.ds-sc-ch { width: .3rem; color: var(--c-accent, #ea1010); }
