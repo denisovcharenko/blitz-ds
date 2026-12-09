@@ -327,3 +327,8 @@
 
 /* over the OD credit the dot opens into a 44px glass ring around the mark, as on artakia.com (Denys 09.12) */
 body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; height: 2.75rem; background-color: rgb(255 255 255 / .15); border-color: rgb(255 255 255 / .5); }
+
+/* Artist Instagram button (Denys 09.12): fills red on hover, all artists DE+EN */
+@media (hover: hover) and (pointer: fine) {
+  .section-slider .ub .ub-ig:is(.ub-ig, #ds-x):is(.ub-ig, #ds-x):is(.ub-ig, #ds-x):is(:hover, :focus-visible) { background-color: var(--c-accent, #ea1010); border-color: var(--c-accent, #ea1010); color: var(--c-white, #fff); }
+}
