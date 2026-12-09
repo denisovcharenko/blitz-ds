@@ -1708,7 +1708,8 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
     ['fontSize', 'lineHeight', 'letterSpacing', 'fontWeight'].forEach(function (k) { one.style[k] = cs0[k]; });
     parts.forEach(function (el, i) {
       var s = document.createElement('span');
-      s.className = el.className + ' ds-hero-part'; // its own size and colour rules (big "Dresden", red "Tattoos") keep applying
+      s.className = el.className + ' ds-hero-part'; // its own colour rules keep applying
+      s.style.fontSize = s.style.lineHeight = s.style.letterSpacing = s.style.fontWeight = 'inherit';
       while (el.firstChild) s.appendChild(el.firstChild);
       [].slice.call(s.querySelectorAll('br')).forEach(function (br) { br.replaceWith(' '); });
       if (i) one.appendChild(document.createTextNode(' '));
