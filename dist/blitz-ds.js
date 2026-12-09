@@ -1704,6 +1704,8 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
     if (parts.length < 2) return;
     var one = document.createElement('p');
     one.className = parts[0].className + ' ds-hero-one';
+    var cs0 = getComputedStyle(parts[0]); // the title keeps the exact type the parts had in their rows
+    ['fontSize', 'lineHeight', 'letterSpacing', 'fontWeight'].forEach(function (k) { one.style[k] = cs0[k]; });
     parts.forEach(function (el, i) {
       var s = document.createElement('span');
       s.className = el.className + ' ds-hero-part'; // its own size and colour rules (big "Dresden", red "Tattoos") keep applying
