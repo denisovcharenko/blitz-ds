@@ -24,7 +24,8 @@ var __dsB=((document.currentScript||{}).src||'').replace(/[^/]*$/,'')+'';
     list.forEach(function (t) { var d = t.data.replace(/[ \u00a0]*(?: \u00a0|\u00a0 )[ \u00a0]*/g, ' '); if (d !== t.data) t.data = d; });
     // Page titles flow on their own (Denys 05.12, Preise: "transparent<br>und fair" broke before "und fair"; the EN pages
     // have no such breaks): a hard break in a display title becomes a space
-    [].slice.call(document.querySelectorAll('.hero-about-p br')).forEach(function (br) {
+    // Denys 09.12: the same for every page H1 (home hero "Tattoo Studio in<br>Dresden<br>…" read as fragments on phones)
+    [].slice.call(document.querySelectorAll('.hero-about-p br, .main-wrapper h1:not(.rich-article h1, .card-policy h1, .card-policy-red) br:not(.ds-h1-sub br), .section-hero .s-h1-new br')).forEach(function (br) {
       var a = br.previousSibling, b = br.nextSibling;
       var sp = !a || !b || (a.nodeType === 3 && /\s$/.test(a.data)) || (b.nodeType === 3 && /^\s/.test(b.data));
       if (!sp) br.parentNode.insertBefore(document.createTextNode(' '), br);

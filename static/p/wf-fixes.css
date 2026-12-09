@@ -305,3 +305,6 @@
   .ds-pmodel .ds-pm-head > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(1.46px - 1.81vw) !important; }
   .section-reviews .wrapper-name-section-reviews:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(15.6px - 2.9vw) !important; }
 }
+
+/* Page titles wrap on their own, balanced, no forced breaks (Denys 09.12: home hero H1 looked chopped into fragments) */
+.main-wrapper :is(h1:not(.rich-article h1, .card-policy h1, .card-policy-red), .section-hero .s-h1-new, .hero-about-p) { text-wrap: balance; }
