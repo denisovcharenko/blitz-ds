@@ -3141,56 +3141,55 @@ mo.observe(sec, { childList: true, subtree: true });
     .catch(function () {})
     .then(initGridLayoutFlip);
 
-  // Osmo "List/Grid Toggle (Flip)": photos ([data-list-grid-flip]) glide with their corner radius, texts
-  // ([data-list-grid-fade]) fade out first and back in once the photos have landed. A value on the fade attribute
-  // shows the element in that view only (the divider line: list). Same timings as the resource (0.8 s expo.inOut).
-  var listFlip = null, listFade = null;
+  // List view switch, Webflow build (Denys 09.12: "List" felt slow): a hand-made FLIP on the 20 photos with the Web
+  // Animations API. Positions are read in two batches only (before / after the switch): GSAP Flip on 100 elements
+  // forced ~850 full-page style recalcs in Chrome (the :has() rules), freezing the page ~10 s. Texts hide at once and
+  // fade back in at 0.32 s; the photos glide 0.5 s (expo.inOut).
+  var listAnims = [], listTimer = 0;
   function listGridSwitch(root, view, setButtons) {
-    var gsap = window.gsap, Flip = window.Flip;
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var cornerRadius = function (el) { return parseFloat(getComputedStyle(el).borderTopLeftRadius); };
-    var shownIn = function (el, v) { return ["", v].indexOf(el.getAttribute("data-list-grid-fade")) > -1; };
+    var EASE = "cubic-bezier(.87, 0, .13, 1)", DUR = 500, FADE_AT = 320;
     var fadeTargets = [].slice.call(root.querySelectorAll("[data-list-grid-fade]"));
     var flipElements = [].slice.call(root.querySelectorAll("[data-list-grid-flip]"));
-    var fadeIn = fadeTargets.filter(function (el) { return shownIn(el, view); });
-    [listFlip, listFade].forEach(function (t) { if (t) { t.progress(1); t.kill(); } }); listFlip = listFade = null;
-    gsap.killTweensOf(fadeTargets, "opacity,visibility");
-    gsap.killTweensOf(flipElements);
-    var opacities = fadeTargets.map(function (el) { return gsap.getProperty(el, "opacity"); });
-    var startRadii = flipElements.map(function (el) { return cornerRadius(el) * gsap.getProperty(el, "scaleX"); });
-    var state = Flip.getState(flipElements.concat(fadeTargets));
-    gsap.set(fadeTargets, { autoAlpha: function (index) { return opacities[index]; } });
-    gsap.set(flipElements, { clearProps: "borderRadius" });
+    listAnims.forEach(function (a) { try { a.finish(); } catch (e) {} }); listAnims = []; clearTimeout(listTimer);
+    if (window.gsap) window.gsap.killTweensOf(fadeTargets.concat(flipElements));
+    var showTexts = function () {
+      fadeTargets.forEach(function (el) { el.style.removeProperty("opacity"); el.style.removeProperty("visibility"); });
+    };
+    var done = function () { if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize(); };
+    // read: first positions and corner radii (one style pass)
+    var first = flipElements.map(function (el) { return el.getBoundingClientRect(); });
+    var r0 = flipElements.map(function (el) { return parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; });
+    // write: hide the texts, switch the view
+    fadeTargets.forEach(function (el) { el.style.opacity = "0"; });
     root.setAttribute("data-layout-status", view); setButtons();
-    // texts the new view hides by its own CSS (the descriptions in Small) are not faded back in
-    fadeIn = fadeIn.filter(function (el) { return el.getBoundingClientRect().height > 0; });
-    if (reduceMotion) {
-      gsap.set(fadeTargets, { autoAlpha: function (index, el) { return fadeIn.indexOf(el) > -1 ? 1 : 0; } });
-      gsap.set(fadeTargets.filter(function (el) { return el.getAttribute("data-list-grid-fade") === ""; }), { clearProps: "opacity,visibility" });
-      return null;
-    }
-    var endRadii = flipElements.map(cornerRadius);
-    listFlip = Flip.from(state, {
-      duration: 0.5,
-      ease: "expo.inOut",
-      scale: true,
-      onComplete: function () {
-        gsap.set(fadeTargets.filter(function (el) { return fadeIn.indexOf(el) < 0; }), { autoAlpha: 0 });
-        if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize();
-      }
+    if (reduceMotion) { showTexts(); done(); return null; }
+    // read: last positions (one style pass)
+    var last = flipElements.map(function (el) { return el.getBoundingClientRect(); });
+    var r1 = flipElements.map(function (el) { return parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; });
+    // write: play
+    flipElements.forEach(function (el, i) {
+      var a = first[i], b = last[i];
+      if (!b.width || !b.height) return;
+      var sx = a.width / b.width, sy = a.height / b.height, dx = a.left - b.left, dy = a.top - b.top;
+      if (Math.abs(dx) < .5 && Math.abs(dy) < .5 && Math.abs(sx - 1) < .005 && Math.abs(sy - 1) < .005) return;
+      listAnims.push(el.animate([
+        { transformOrigin: "0 0", transform: "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")", borderRadius: (r0[i] / sx) + "px / " + (r0[i] / sy) + "px" },
+        { transformOrigin: "0 0", transform: "none", borderRadius: r1[i] + "px" }
+      ], { duration: DUR, easing: EASE }));
     });
-    flipElements.forEach(function (el, index) {
-      gsap.fromTo(el, { borderRadius: startRadii[index] / gsap.getProperty(el, "scaleX") },
-        { borderRadius: endRadii[index], duration: 0.5, ease: "expo.inOut", clearProps: "borderRadius" });
-    });
-    var tl = listFade = gsap.timeline();
-    tl.to(fadeTargets, { autoAlpha: 0, duration: 0.12, ease: "power1.out" })
-      .to(fadeIn, { autoAlpha: 1, duration: 0.2, ease: "power1.out", stagger: { amount: 0.1 } }, 0.32)
-      // hand the texts back to the CSS, so a later Large / Small switch styles them as usual
-      .add(function () { gsap.set(fadeTargets.filter(function (el) { return el.getAttribute("data-list-grid-fade") === ""; }), { clearProps: "opacity,visibility" }); });
-    return listFlip;
+    listTimer = setTimeout(function () {
+      showTexts();
+      fadeTargets.forEach(function (el, i) {
+        listAnims.push(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: Math.min(i, 20) * 5, easing: "ease-out", fill: "backwards" }));
+      });
+      setTimeout(done, DUR - FADE_AT + 50);
+    }, FADE_AT);
+    return {
+      progress: function () { clearTimeout(listTimer); listAnims.forEach(function (a) { try { a.finish(); } catch (e) {} }); showTexts(); return this; },
+      kill: function () { listAnims = []; }
+    };
   }
-
   function initGridLayoutFlip() {
     // the list-only line starts hidden (Osmo: fade targets not shown in the start view)
     var lines = document.querySelectorAll('[data-list-grid-fade="list"]');
@@ -3226,7 +3225,7 @@ mo.observe(sec, { childList: true, subtree: true });
           function setButtons() {
             [].forEach.call(buttons, function (b) { var on = b === btn; b.classList.toggle(ACTIVE_CLASS, on); b.setAttribute("aria-pressed", String(on)); });
           }
-          if (gsap && Flip && (targetLayout === "list" || currentLayout === "list")) { activeTween = listGridSwitch(group, targetLayout, setButtons); return; }
+          if (targetLayout === "list" || currentLayout === "list") { activeTween = listGridSwitch(group, targetLayout, setButtons); return; }
           if (!gsap || !Flip || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             group.setAttribute("data-layout-status", targetLayout); setButtons();
             if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize();
