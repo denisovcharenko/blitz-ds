@@ -324,3 +324,6 @@
 @media (min-width: 992px) {
   .footer .container-footer:not(.mobile):is(.container-footer, #ds-x):is(.container-footer, #ds-x) { padding-bottom: var(--ds-gutter); }
 }
+
+/* the custom cursor dot sat on the OD mark and hid its shape: off while the credit is hovered (09.12) */
+body:has(.ds-od:hover) .ds-dot:is(*, #ds-x) { opacity: 0; }
