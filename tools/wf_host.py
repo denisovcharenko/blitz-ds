@@ -21,6 +21,7 @@ def css(s, in_pages):
     return re.sub(r'url\(\s*(["\']?)([^)"\']+)\1\s*\)', fix, s)
 
 def js(s):
+    s = re.sub(r"own \? own\.src\.replace\(/blitz-ds\\\.js\$/, '(\w+/)'\) : ''", lambda m: "'%s%s'" % (MB, m.group(1)), s)
     return re.sub(r"var __dsB=\(\(document\.currentScript\|\|\{\}\)\.src\|\|''\)\.replace\(/\[\^/\]\*\$/,''\)\+'(\.\./)?';",
                   "var __dsB='%s';" % MB, s)
 

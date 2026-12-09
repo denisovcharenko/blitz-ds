@@ -53,7 +53,7 @@ def head(path):
     c, j = files_for(path)
     boot = open(os.path.join(ROOT, 'dist', 'boot.js'), encoding='utf-8').read().split('\n')
     early = boot[1].replace('\r', '')  # the html class lines (preloader / page cover), must run before first paint
-    o = ['<!-- blitz-ds start -->', '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>',
+    o = ['<!-- blitz-ds start -->', '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>', '<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>',
          '<script>(function(){var h=document.documentElement;' + early + '})();</script>',
          '<link rel="stylesheet" href="%s">' % url('blitz-ds.css')]
     o += ['<link rel="stylesheet" href="%s">' % url('pages/' + x) for x in c]
