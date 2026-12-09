@@ -140,3 +140,22 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Speed (Denys 09.12): warm the next page while the red cover plays. On hover / touch of an internal link, and at the
+   click itself, the next page's HTML is requested in the background, so it is usually there when the cover ends. */
+(function () {
+  var done = {}, rl = document.createElement('link').relList, pf = rl && rl.supports && rl.supports('prefetch');
+  function warm(a) {
+    if (!a || !a.href || a.target === '_blank' || a.hasAttribute('download')) return;
+    var u; try { u = new URL(a.href, location.href); } catch (e) { return; }
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+    var k = u.pathname + u.search; if (done[k]) return; done[k] = 1;
+    if (pf) { var l = document.createElement('link'); l.rel = 'prefetch'; l.href = k; document.head.appendChild(l); }
+    else if (window.fetch) fetch(k, { credentials: 'same-origin' }).catch(function () {});
+  }
+  function on(e) { var a = e.target && e.target.closest && e.target.closest('a[href]'); if (a) warm(a); }
+  document.addEventListener('pointerover', on, { passive: true });
+  document.addEventListener('touchstart', on, { passive: true });
+  document.addEventListener('focusin', on);
+  document.addEventListener('pointerdown', on, { passive: true });
+})();
