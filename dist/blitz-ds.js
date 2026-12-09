@@ -3225,7 +3225,8 @@ mo.observe(sec, { childList: true, subtree: true });
           function setButtons() {
             [].forEach.call(buttons, function (b) { var on = b === btn; b.classList.toggle(ACTIVE_CLASS, on); b.setAttribute("aria-pressed", String(on)); });
           }
-          if (targetLayout === "list" || currentLayout === "list") { activeTween = listGridSwitch(group, targetLayout, setButtons); return; }
+          // every switch (Groß / Klein / Liste) takes the light FLIP: GSAP Flip on the cards froze Chrome (Denys 09.12)
+          activeTween = listGridSwitch(group, targetLayout, setButtons); return;
           if (!gsap || !Flip || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             group.setAttribute("data-layout-status", targetLayout); setButtons();
             if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize();
