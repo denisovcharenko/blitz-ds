@@ -3521,7 +3521,9 @@ mo.observe(sec, { childList: true, subtree: true });
       row.classList.add('ds-ft-credit');
       var a = document.createElement('a');
       a.className = 'ds-od'; a.href = 'https://t.me/den1design'; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Website by OD');
-      a.setAttribute('data-cursor-text', 'website by OD'); a.innerHTML = OD; row.appendChild(a);
+      a.setAttribute('data-cursor-text', 'website by OD'); a.innerHTML = '<span class="ds-od-by">Website by</span>' + OD; row.appendChild(a);
+      var cs = getComputedStyle(c), by = a.firstChild; // label in the same type as the (c) line beside it
+      ['fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'textTransform', 'lineHeight'].forEach(function (k) { by.style[k] = cs[k]; });
       function place() {
         if (!c.offsetParent) return;
         a.style.top = (c.getBoundingClientRect().top - row.getBoundingClientRect().top + (c.offsetHeight - a.offsetHeight) / 2).toFixed(1) + 'px';
