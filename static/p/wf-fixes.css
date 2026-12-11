@@ -356,3 +356,9 @@ body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; hei
 /* Groß / Klein / Liste: the card title's own 0.8 s "transition: all" also slowed its opacity, so titles lagged behind
    the switch fade; keep the size easing, drop opacity from it (09.12) */
 [data-layout-grid-item-title]:is(*, #ds-x) { transition-property: font-size, line-height, letter-spacing, margin, padding; }
+
+/* Walk-in Day hero video (Denys 11.12): first frame of the reel as the still, video fades in over it (domani motion) */
+.wrapper-hero-background.serv-sub.walk-in:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@3bc4c90f12adf3e66ab296083cac6e3f4a0b9f24/dist/media/walkin-h.webp") !important; background-position: 50% 50% !important; overflow: hidden; }
+@media (orientation: portrait) { .wrapper-hero-background.serv-sub.walk-in:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@3bc4c90f12adf3e66ab296083cac6e3f4a0b9f24/dist/media/walkin-v.webp") !important; } }
+.wrapper-hero-background.walk-in > video.ds-hero-video:is(video, #ds-x) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity 1.2s cubic-bezier(.25, 1, .5, 1); pointer-events: none; }
+.wrapper-hero-background.walk-in > video.ds-hero-video.is-on:is(video, #ds-x) { opacity: 1; }

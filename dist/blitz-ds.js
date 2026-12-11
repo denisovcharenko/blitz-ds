@@ -3638,3 +3638,29 @@ mo.observe(sec, { childList: true, subtree: true });
   document.addEventListener('focusin', on);
   document.addEventListener('pointerdown', on, { passive: true });
 })();
+
+/* Walk-in Day (Denys 11.12): hero background = the client's Walk-in reel, muted, looping, inline (iOS).
+   Portrait screens get the vertical 720p file, landscape a centre crop; the poster = first frame, also set as the
+   CSS background, so the swap is seamless and Low Power Mode / reduced motion simply keep the still. */
+(function () {
+  var bg = document.querySelector('.wrapper-hero-background.serv-sub.walk-in');
+  if (!bg || bg.querySelector('video')) return;
+  var B = 'https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@3bc4c90f12adf3e66ab296083cac6e3f4a0b9f24/dist/media/', mm = window.matchMedia, pt = mm('(orientation: portrait)'), rm = mm('(prefers-reduced-motion: reduce)');
+  var v = document.createElement('video');
+  v.className = 'ds-hero-video';
+  v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+  ['muted', 'playsinline', 'webkit-playsinline', 'loop', 'disablepictureinpicture', 'disableremoteplayback'].forEach(function (a) { v.setAttribute(a, ''); });
+  v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+  if (!rm.matches) v.setAttribute('autoplay', '');
+  function play() { if (rm.matches) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function pick() {
+    var k = pt.matches ? 'v' : 'h'; if (v.getAttribute('data-k') === k) return;
+    v.setAttribute('data-k', k); v.classList.remove('is-on'); v.poster = B + 'walkin-' + k + '.webp'; v.src = B + 'walkin-' + k + '.mp4'; play();
+  }
+  v.addEventListener('playing', function () { v.classList.add('is-on'); });
+  if (getComputedStyle(bg).position === 'static') bg.style.position = 'relative';
+  pick(); bg.appendChild(v);
+  if (pt.addEventListener) pt.addEventListener('change', pick); else if (pt.addListener) pt.addListener(pick);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }).observe(bg);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+})();
