@@ -3641,3 +3641,6 @@ html.ds-over-red .header-2026 a.button.hidden-m:is(a, #ds-x) > div:is(div, #ds-x
   .section.go.ds-go-video:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background: none; }
   .section.go.ds-go-video > .cont-new.go > :is(.wp-h-team, .wp-p-team, .wp-buttons-go):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { max-width: none; }
 }
+
+/* Final call photo parallax (Denys 11.12): room to drift inside the frame; global.js moves it with "translate" */
+.ds-go-vid img.ds-go-px:is(*, #ds-k):is(*, #ds-k) { scale: 1.2; will-change: translate; transform: none; }

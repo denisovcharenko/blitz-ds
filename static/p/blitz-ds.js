@@ -3295,6 +3295,23 @@ mo.observe(sec, { childList: true, subtree: true });
   var im = document.createElement('img'); im.src = base + pic[0]; im.alt = ''; im.loading = 'lazy'; im.className = 'is-on';
   im.style.objectPosition = pic[1];
   box.appendChild(im); sec.insertBefore(box, sec.firstChild); sec.classList.add('ds-go-video');
+  // Parallax (Denys 11.12, every block of this kind): the photo, scaled 1.2 in CSS, drifts inside its own frame while the
+  // block is on screen, like the gallery photos. One rAF per scroll, only "translate" is written. Off for reduced motion.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  im.classList.add('ds-go-px');
+  var ticking = false, AMT = 7; // % of the photo's own height each way (the 1.2 scale leaves ~8.3 %)
+  function frame() {
+    ticking = false;
+    var r = box.getBoundingClientRect(), vh = window.innerHeight;
+    if (r.bottom < 0 || r.top > vh) return;
+    var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+    p = Math.max(-1, Math.min(1, p));
+    im.style.translate = '0 ' + (-p * AMT).toFixed(2) + '%';
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  frame();
 })();
 
 
