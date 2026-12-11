@@ -3273,14 +3273,14 @@ mo.observe(sec, { childList: true, subtree: true });
   var base = (typeof __dsB !== 'undefined') ? __dsB + 'client/' : '/_client/';
   // path (DE and EN slug) -> [file, focus point]
   var PICS = {
-    '': ['natali/natali_main_img_1690.webp', '50% 45%'], 'en': ['natali/natali_main_img_1690.webp', '50% 45%'],
+    '': ['natali/natali_other_img_4751.webp', '52% 64%'], 'en': ['natali/natali_other_img_4751.webp', '52% 64%'],
     'uber-uns': ['cases/case15.webp', '50% 45%'], 'en/about-us': ['cases/case15.webp', '50% 45%'],
     'leistungen': ['natali/natali_main_img_1968.webp', '50% 40%'], 'en/services': ['natali/natali_main_img_1968.webp', '50% 40%'],
     'leistungen/custom-tattoo': ['cases/case03.webp', '50% 40%'], 'en/services/custom-design': ['cases/case03.webp', '50% 40%'],
     'leistungen/erstberatung': ['natali/natali_other_img_2192.webp', '50% 45%'], 'en/services/consultation': ['natali/natali_other_img_2192.webp', '50% 45%'],
     'leistungen/cover-up': ['natali/natali_main_img_7945.webp', '50% 35%'], 'en/services/cover-up': ['natali/natali_main_img_7945.webp', '50% 35%'],
     'leistungen/narben-cover-up': ['cases/case06.webp', '50% 45%'], 'en/services/scar-cover-up': ['cases/case06.webp', '50% 45%'],
-    'leistungen/tattoo-auffrischen': ['natali/natali_main_img_8582.webp', '50% 45%'], 'en/services/touch-up': ['natali/natali_main_img_8582.webp', '50% 45%'],
+    'leistungen/tattoo-auffrischen': ['natali/natali_main_img_5428.webp', '50% 50%'], 'en/services/touch-up': ['natali/natali_main_img_5428.webp', '50% 50%'],
     'leistungen/tattoo-ausbildung': ['cases/case04.webp', '50% 45%'], 'en/services/tattoo-training': ['cases/case04.webp', '50% 45%'],
     'leistungen/geschenkgutschein': ['natali/natali_main_img_4468.webp', '50% 45%'], 'en/services/gift-voucher': ['natali/natali_main_img_4468.webp', '50% 45%'],
     'leistungen/walk-in-day': ['natali/natali_other_img_8906.webp', '50% 45%'], 'en/services/walk-in': ['natali/natali_other_img_8906.webp', '50% 45%'],
