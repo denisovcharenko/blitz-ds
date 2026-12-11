@@ -3634,7 +3634,7 @@ html.ds-over-red .header-2026 a.button.hidden-m:is(a, #ds-x) > div:is(div, #ds-x
    Desktop keeps the photo right of the text (from column 9). The wolf rule of 07.12 is gone with the wolf.
    Webflow: Image Div at the top of Section go, height --go-ph, mask bottom; Section go padding-top --go-ph + 2rem at Tablet and below. */
 @media screen and (max-width: 991px) {
-  .section.go.ds-go-video:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { --go-ph: min(78vw, 30rem); padding-top: calc(var(--go-ph) + 1rem); min-height: 0; height: auto; }
+  .section.go.ds-go-video:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { --go-ph: min(133.33vw, 46rem); padding-top: calc(var(--go-ph) + 1rem); min-height: 0; height: auto; }
   .section.go.ds-go-video > .ds-go-vid:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) {
     top: 0; left: 0; right: 0; bottom: auto; width: auto; height: var(--go-ph);
     -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
