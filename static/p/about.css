@@ -615,9 +615,8 @@
 /* Denys 07.12: the studio clip (blitz_2.mp4) runs in the Über uns hero, DE + EN. First its still frame 0 as the background, then the
    clip fades in over it (about.js), as on Home. Wide screens get a 16:9 cut framed shot by shot, portrait screens the original 9:16.
    Veils and text stay as they were; the photo's brightness(1.3) is off. Webflow: Background Video + the still as the section background. */
-.wrapper-hero-background.about:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/client/video/about-hero-wide-first.jpg"); background-position: 50% 50%; background-size: cover; filter: none; }
-@media (max-aspect-ratio: 1/1) { .wrapper-hero-background.about:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/client/video/about-hero-tall-first.jpg"); } }
-.wrapper-hero-background.about > .ds-ab-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity var(--dur-in, 1.2s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); pointer-events: none; }
+.wrapper-hero-background.about:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/media/hero-ink-first.jpg"); background-position: 85% 35%; background-size: cover; filter: none; }
+.wrapper-hero-background.about > .ds-ab-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 85% 35%; opacity: 0; transition: opacity var(--dur-in, 1.2s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); pointer-events: none; }
 .wrapper-hero-background.about > .ds-ab-video.is-on { opacity: 1; }
 .wrapper-hero-background.about { isolation: isolate; }
 

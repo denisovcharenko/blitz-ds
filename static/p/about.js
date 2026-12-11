@@ -68,7 +68,7 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   if (!bg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var tall = matchMedia('(max-aspect-ratio: 1/1)'), v = document.createElement('video'), started = false, seen = true;
-  function src() { return __dsB+'client/video/about-hero-' + (tall.matches ? 'tall' : 'wide') + '.mp4'; }
+  function src() { return __dsB + 'media/hero-ink.mp4'; } // Denys 11.12: the ink clip (was on Home); Home has the studio clip now
   v.className = 'ds-ab-video'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
   v.src = src();
@@ -79,6 +79,5 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   if (document.documentElement.classList.contains('ds-shutter-in') || document.querySelector('div.ds-pre:not(.is-out)')) {
     document.addEventListener('ds-page-in', start, { once: true }); setTimeout(start, 8000);
   } else start();
-  if (tall.addEventListener) tall.addEventListener('change', function () { v.classList.remove('is-on'); v.src = src(); if (started && seen) play(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (!started) return; if (seen) play(); else v.pause(); }).observe(bg);
 })();
