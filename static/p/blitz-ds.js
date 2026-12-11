@@ -3274,8 +3274,8 @@ mo.observe(sec, { childList: true, subtree: true });
   // path (DE and EN slug) -> [file, focus point]
   var PICS = {
     '': ['natali/natali_main_img_1690.webp', '50% 45%'], 'en': ['natali/natali_main_img_1690.webp', '50% 45%'],
-    'uber-uns': ['natali/natali_portrait_dsc04958.webp', '50% 35%'], 'en/about-us': ['natali/natali_portrait_dsc04958.webp', '50% 35%'],
-    'leistungen': ['cases/case12.webp', '50% 40%'], 'en/services': ['cases/case12.webp', '50% 40%'],
+    'uber-uns': ['natali/natali_other_img_8542.webp', '50% 50%'], 'en/about-us': ['natali/natali_other_img_8542.webp', '50% 50%'],
+    'leistungen': ['natali/natali_main_img_4468.webp', '50% 45%'], 'en/services': ['natali/natali_main_img_4468.webp', '50% 45%'],
     'leistungen/custom-tattoo': ['natali/natali_other_img_3407.webp', '50% 40%'], 'en/services/custom-design': ['natali/natali_other_img_3407.webp', '50% 40%'],
     'leistungen/erstberatung': ['natali/natali_other_img_1690.webp', '50% 55%'], 'en/services/consultation': ['natali/natali_other_img_1690.webp', '50% 55%'],
     'leistungen/cover-up': ['natali/natali_main_img_5428.webp', '50% 45%'], 'en/services/cover-up': ['natali/natali_main_img_5428.webp', '50% 45%'],
@@ -3287,7 +3287,7 @@ mo.observe(sec, { childList: true, subtree: true });
     'tattoo-stile': ['natali/natali_main_img_0740.webp', '50% 40%'], 'en/tattoo-style': ['natali/natali_main_img_0740.webp', '50% 40%'],
     'portfolio': ['natali/natali_main_dsc05133.webp', '50% 35%'], 'en/portfolio': ['natali/natali_main_dsc05133.webp', '50% 35%'],
     'faq': ['natali/natali_main_img_1688.webp', '50% 45%'], 'en/faq': ['natali/natali_main_img_1688.webp', '50% 45%'],
-    'preise': ['cases/case11.webp', '50% 35%'], 'en/price': ['cases/case11.webp', '50% 35%']
+    'preise': ['cases/case11.webp', '50% 22%'], 'en/price': ['cases/case11.webp', '50% 22%']
   };
   var key = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\/index\.html$/, '');
   var pic = PICS[key] || PICS[key.indexOf('en/') === 0 || key === 'en' ? 'en' : ''];
