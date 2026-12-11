@@ -103,6 +103,8 @@
   text-transform: none;
 }
 .list-approach { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; margin: 0; padding: 0; }
+/* Webflow IX2 "scroll-items" (tiny only) slides this list sideways in a loop (old mobile carousel): the list is a column now, so it must not move (client bug 11.12) */
+.list-approach:is(*, #ds-x) { transform: none !important; }
 .list-approach .item-approach {
   position: static;
   display: grid;
