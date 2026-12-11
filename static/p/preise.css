@@ -412,3 +412,29 @@
 }
 /* below desktop these texts inherited a bold weight from the section */
 .ds-artist-prices :is(.ds-ap-lead, .ds-ap-txt, .ds-ap-from, .ds-ap-link, .ds-ap-note):is(*, #ds-x) { font-weight: 400; }
+
+/* Price categories without artists (client Ira via Denys 11.12, variant A): general info only, no names/photos/levels per person.
+   Label cols 1–3, heading + lead from column 5 (over the 2nd card), three columns: badge, Number XL "ab 80 €", text. No button. */
+.ds-apa { --ds-apa-line: var(--ds-line-subtle, rgb(128 128 128 / .33)); }
+.ds-apa .cont-new { width: 100%; }
+.ds-apa-grid { display: grid; grid-template-columns: repeat(var(--cols, 12), minmax(0, 1fr)); column-gap: var(--g, 1rem); }
+.ds-apa .ds-ap-h, .ds-apa .ds-ap-lead, .ds-apa .ds-ap-txt { margin: 0; }
+.ds-apa .ds-ap-txt { max-width: 26rem; }
+.ds-apa :is(.ds-ap-lead, .ds-ap-txt):is(*, #ds-x) { font-weight: 400; }
+.ds-apa-head { row-gap: var(--ds-space-4); margin-bottom: var(--ds-space-16); }
+.ds-apa-head > .ds-label { grid-column: 1 / span 3; }
+.ds-apa-head > .ds-ap-h { grid-column: 5 / -1; }
+.ds-apa-head > .ds-ap-lead { grid-column: 5 / span 5; margin-top: calc(var(--ds-gap-title-lead, 2rem) - var(--ds-space-4)); }
+.ds-apa-col { grid-column: span 4; display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-4); padding-top: var(--ds-space-4); border-top: 1px solid var(--ds-apa-line); }
+.ds-apa-xl { display: flex; align-items: baseline; gap: .35em; margin-top: var(--ds-space-8); color: var(--c-white); font-size: var(--ds-num-xl, clamp(56px, 6vw, 100px)); line-height: 1; letter-spacing: -.06em; font-weight: 500; white-space: nowrap; }
+.ds-apa-xl small { font-size: var(--ds-fs-sm); letter-spacing: 0; font-weight: 400; color: var(--c-white-dim); }
+@media (min-width: 768px) and (max-width: 991px) {
+  .ds-apa-head > .ds-label { grid-column: 1 / -1; }
+  .ds-apa-head > :is(.ds-ap-h, .ds-ap-lead) { grid-column: 1 / span 10; }
+}
+@media (max-width: 767px) {
+  .ds-apa-grid > * { grid-column: 1 / -1 !important; }
+  .ds-apa-head { margin-bottom: var(--ds-space-8); }
+  .ds-apa-col { margin-bottom: var(--ds-space-8); }
+  .ds-apa-xl { margin-top: var(--ds-space-4); }
+}
