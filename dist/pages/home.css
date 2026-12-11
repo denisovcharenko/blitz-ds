@@ -1394,6 +1394,10 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
 @media screen and (max-width: 991px) {
   .section-promotions .container-promotion > .wrapper-name-section-promotion:is(div, #ds-x):is(div, #ds-x) { order: -1; margin-left: 0; margin-right: auto; }
 }
+/* 11.12: EN home has .wp-name-s-pad (absolute) where DE has .wrapper-name-section-promotion: on phones the tag sat on the heading. Same flow as DE. */
+@media screen and (max-width: 479px) {
+  .section-promotions .container-promotion > .wp-name-s-pad:is(div, #ds-x):is(div, #ds-x) { position: static; order: -1; margin: 0 auto 16px 0; }
+}
 @media screen and (min-width: 480px) and (max-width: 767px) {
   .section-crew .main-text-crew > .wrapper-name-section:is(div, #ds-x):is(div, #ds-x) { margin-left: var(--ds-gutter); } /* absolute to the section edge: the offset IS the gutter */
 }
