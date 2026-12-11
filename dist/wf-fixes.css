@@ -256,7 +256,7 @@
   .ub-hero .ub-txt > .ub-eye:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(2.31px - 0.72vw) !important; }
   .section.dark .divres__eyebrow:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(14.42px - 0.89vw) !important; }
   .section.go .cont-new.go .wp-name-s:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(7.23px - 0.61vw) !important; }
-  .wp-p-approach > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(23.58px - 5.11vw) !important; }
+  .wp-p-approach > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(7.4px + 0.9vw) !important; }
   .ds-pmodel .ds-pm-head > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(-0.93px - 0.67vw) !important; }
 }
 @media (min-width: 480px) and (max-width: 767px) {
@@ -279,7 +279,7 @@
   .ub-hero .ub-txt > .ub-eye:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: -3.7px !important; }
   .section.dark .divres__eyebrow:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 7px !important; }
   .section.go .cont-new.go .wp-name-s:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 2.9px !important; }
-  .wp-p-approach > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(-10.8px - 0.52vw) !important; }
+  .wp-p-approach > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 15.3px !important; }
   .ds-pmodel .ds-pm-head > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: -6.5px !important; }
 }
 @media (max-width: 479px) {
@@ -302,7 +302,7 @@
   .ub-hero .ub-txt > .ub-eye:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: -3.75px !important; }
   .section.dark .divres__eyebrow:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 6.94px !important; }
   .section.go .cont-new.go .wp-name-s:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(10.27px - 2.33vw) !important; }
-  .wp-p-approach > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(-4.24px - 2.15vw) !important; }
+  .wp-p-approach > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 18px !important; } /* 11.12: same tag→heading gap as «Unsere Leistungen»; the 09.12 value went negative (tag over «Jedes») */
   .ds-pmodel .ds-pm-head > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(1.46px - 1.81vw) !important; }
   .section-reviews .wrapper-name-section-reviews:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(15.6px - 2.9vw) !important; }
 }
