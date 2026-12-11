@@ -362,3 +362,8 @@ body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; hei
 @media (orientation: portrait) { .wrapper-hero-background.serv-sub.walk-in:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@3bc4c90f12adf3e66ab296083cac6e3f4a0b9f24/dist/media/walkin-v.webp") !important; } }
 .wrapper-hero-background.walk-in > video.ds-hero-video:is(video, #ds-x) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity 1.2s cubic-bezier(.25, 1, .5, 1); pointer-events: none; }
 .wrapper-hero-background.walk-in > video.ds-hero-video.is-on:is(video, #ds-x) { opacity: 1; }
+
+/* Denys 11.12: headings are solid, never outlined. The old Webflow phone style (.hero-about-p.s-190.rev, <=479px)
+   drew a white -webkit-text-stroke round the bold glyphs (Über uns «Das sagen unsere Kunden»), so letters looked doubled/smeared on iPhone.
+   Every heading in the page body drops the stroke; intentional outline classes (.stroke, transparent fill) are left alone. */
+.main-wrapper :is(h1, h2, h3, h4, h5, h6):not(.stroke, .numb-card-serv, .numb-item-approach, .text-cust-border):is(*, #ds-x), .hero-about-p.s-190.rev:is(*, #ds-x) { -webkit-text-stroke-width: 0; }
