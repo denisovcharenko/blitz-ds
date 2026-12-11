@@ -3263,16 +3263,37 @@ mo.observe(sec, { childList: true, subtree: true });
 
 // Portfolio gallery drift removed (Denys 2026-12-07: the middle column slid against its neighbours). portfolio.css staggers the rows.
 
-// Final call block (client edit 50, 2026-12-02; photo picked by Denys 2026-12-04: case04, the wolf forearm): the photo on the
-// right half, fading into black; the heading wraps left of it (global.css .ds-go-vid). In Webflow: an Image in a right-hand Div.
+// Final call block (client edit 50, 2026-12-02; Ira 11.12: "nothing over the text, and not the same picture on every page").
+// Each page gets its own client photo, matched to the page where possible and never one the page already shows.
+// Desktop: the photo on the right from column 9, the text left of it. Below 992 px: the photo is a band ABOVE the text
+// (global.css .ds-go-vid, "Ira 11.12"), so no letter sits on the picture. In Webflow: an Image in a Div per page.
 (function () {
   var sec = document.querySelector('.section.go');
   if (!sec) return;
-  var local = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/.test(location.hostname);
-  var src = __dsB+'client/cases/case04.webp'; // on Webflow: the uploaded asset's URL
-  if (!src) return;
+  var base = (typeof __dsB !== 'undefined') ? __dsB + 'client/' : '/_client/';
+  // path (DE and EN slug) -> [file, focus point]
+  var PICS = {
+    '': ['natali/natali_main_img_1690.webp', '50% 45%'], 'en': ['natali/natali_main_img_1690.webp', '50% 45%'],
+    'uber-uns': ['natali/natali_portrait_dsc04958.webp', '50% 35%'], 'en/about-us': ['natali/natali_portrait_dsc04958.webp', '50% 35%'],
+    'leistungen': ['cases/case12.webp', '50% 40%'], 'en/services': ['cases/case12.webp', '50% 40%'],
+    'leistungen/custom-tattoo': ['natali/natali_other_img_3407.webp', '50% 40%'], 'en/services/custom-design': ['natali/natali_other_img_3407.webp', '50% 40%'],
+    'leistungen/erstberatung': ['natali/natali_other_img_1690.webp', '50% 55%'], 'en/services/consultation': ['natali/natali_other_img_1690.webp', '50% 55%'],
+    'leistungen/cover-up': ['natali/natali_main_img_5428.webp', '50% 45%'], 'en/services/cover-up': ['natali/natali_main_img_5428.webp', '50% 45%'],
+    'leistungen/narben-cover-up': ['natali/natali_other_img_2053.webp', '50% 50%'], 'en/services/scar-cover-up': ['natali/natali_other_img_2053.webp', '50% 50%'],
+    'leistungen/tattoo-auffrischen': ['natali/natali_main_img_8582.webp', '50% 45%'], 'en/services/touch-up': ['natali/natali_main_img_8582.webp', '50% 45%'],
+    'leistungen/tattoo-ausbildung': ['natali/natali_main_img_1687.webp', '50% 40%'], 'en/services/tattoo-training': ['natali/natali_main_img_1687.webp', '50% 40%'],
+    'leistungen/geschenkgutschein': ['natali/natali_other_img_6834.webp', '50% 45%'], 'en/services/gift-voucher': ['natali/natali_other_img_6834.webp', '50% 45%'],
+    'leistungen/walk-in-day': ['natali/natali_other_img_0461.webp', '50% 45%'], 'en/services/walk-in': ['natali/natali_other_img_0461.webp', '50% 45%'],
+    'tattoo-stile': ['natali/natali_main_img_0740.webp', '50% 40%'], 'en/tattoo-style': ['natali/natali_main_img_0740.webp', '50% 40%'],
+    'portfolio': ['natali/natali_main_dsc05133.webp', '50% 35%'], 'en/portfolio': ['natali/natali_main_dsc05133.webp', '50% 35%'],
+    'faq': ['natali/natali_main_img_1688.webp', '50% 45%'], 'en/faq': ['natali/natali_main_img_1688.webp', '50% 45%'],
+    'preise': ['cases/case11.webp', '50% 35%'], 'en/price': ['cases/case11.webp', '50% 35%']
+  };
+  var key = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\/index\.html$/, '');
+  var pic = PICS[key] || PICS[key.indexOf('en/') === 0 || key === 'en' ? 'en' : ''];
   var box = document.createElement('div'); box.className = 'ds-go-vid'; box.setAttribute('aria-hidden', 'true');
-  var im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.className = 'is-on';
+  var im = document.createElement('img'); im.src = base + pic[0]; im.alt = ''; im.loading = 'lazy'; im.className = 'is-on';
+  im.style.objectPosition = pic[1];
   box.appendChild(im); sec.insertBefore(box, sec.firstChild); sec.classList.add('ds-go-video');
 })();
 

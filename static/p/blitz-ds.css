@@ -3468,7 +3468,6 @@ html[data-rv="b"] .wp-h-rev.ds-sec-title > .wp-p-rev:is(div, #ds-k):is(div, #ds-
   .section.go.ds-go-video:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { height: auto; min-height: 59svh; max-height: none; }
   .section.go.ds-go-video > .cont-new.go > .wp-h-team:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { width: var(--span-4); max-width: none; }
   .section.go.ds-go-video > .cont-new.go > :is(.wp-p-team, .wp-buttons-go):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { max-width: var(--span-4); }
-  .ds-go-vid img[src*="case04"]:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { object-position: 48% 43% !important; } /* over the preview picker's inline value */
   .wrapper-hero-background.serv-sub.walk-in:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-position: 50% 100%; }
 }
 
@@ -3627,4 +3626,18 @@ html.ds-over-red .header-2026 a.button.hidden-m:is(a, #ds-x) > div:is(div, #ds-x
 
 .burger.w-nav-button.w--open .line-burger {
   transform: translateY(-50%) rotate(-45deg);
+}
+
+/* Final call photo (Ira 11.12: "nothing over the text, not the same picture on every page"; global.js sets one photo per page).
+   Below 992 px the photo no longer lies behind the text: it is a band at the top of the section that melts into the black
+   at its lower edge (same mask as the desktop's side fade), and the tag, heading, text and buttons start under it.
+   Desktop keeps the photo right of the text (from column 9). The wolf rule of 07.12 is gone with the wolf.
+   Webflow: Image Div at the top of Section go, height --go-ph, mask bottom; Section go padding-top --go-ph + 2rem at Tablet and below. */
+@media screen and (max-width: 991px) {
+  .section.go.ds-go-video:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { --go-ph: min(78vw, 30rem); padding-top: calc(var(--go-ph) + 1rem); min-height: 0; height: auto; }
+  .section.go.ds-go-video > .ds-go-vid:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) {
+    top: 0; left: 0; right: 0; bottom: auto; width: auto; height: var(--go-ph);
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+  .section.go.ds-go-video:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background: none; }
+  .section.go.ds-go-video > .cont-new.go > :is(.wp-h-team, .wp-p-team, .wp-buttons-go):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { max-width: none; }
 }
