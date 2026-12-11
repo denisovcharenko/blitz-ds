@@ -131,8 +131,11 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   var v = document.createElement('video');
   v.className = 'ds-hero-video'; v.muted = true; v.loop = true; v.playsInline = true;
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-  v.preload = 'auto'; v.poster = base + 'hero-ink-first.jpg';
-  v.innerHTML = '<source src="' + base + 'hero-ink.mp4" type="video/mp4"><source src="' + base + 'hero-ink.webm" type="video/webm">';
+  // Denys 11.12: the studio clip (was on Über uns) runs here now, the ink clip moved to Über uns. Portrait screens get the 9:16 file.
+  var tall = matchMedia('(max-aspect-ratio: 1/1)');
+  function src(x) { return __dsB + 'client/video/about-hero-' + (tall.matches ? 'tall' : 'wide') + x; }
+  v.preload = 'auto'; v.poster = src('-first.jpg'); v.src = src('.mp4');
+  if (tall.addEventListener) tall.addEventListener('change', function () { v.classList.remove('is-on'); v.poster = src('-first.jpg'); v.src = src('.mp4'); if (started && seen) play(); });
   v.addEventListener('playing', function () { v.classList.add('is-on'); setTimeout(function () { bg.classList.add('ds-clip-in'); }, 1250); }, { once: true });
   bg.insertBefore(v, bg.firstChild);
   // Denys 07.12: first the still (frame 0 of the clip), then the clip. It loads behind the preloader / shutter but starts only
