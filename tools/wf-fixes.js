@@ -221,3 +221,38 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }).observe(bg);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
 })();
+
+// Denys 12.12: the open phone menu is marked on <html> as .ds-nav-open (set the moment Webflow flips the burger's w--open).
+// The menu CSS used :has(.burger.w--open) on html/header, and every open/close then restyled the whole page (~1000 elements)
+// two or three times, which stalled the close on iPhone. A class on <html> restyles only the elements its rules name.
+(function () {
+  var html = document.documentElement;
+  var burgers = document.querySelectorAll('.header-2026 .w-nav-button');
+  if (!burgers.length) return;
+  function sync() {
+    var open = false;
+    for (var i = 0; i < burgers.length; i++) if (burgers[i].classList.contains('w--open')) open = true;
+    if (html.classList.contains('ds-nav-open') !== open) html.classList.toggle('ds-nav-open', open);
+  }
+  var mo = new MutationObserver(sync);
+  for (var i = 0; i < burgers.length; i++) mo.observe(burgers[i], { attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
+
+/* NOTE: copy also placed in blitz-ds.js before the hero split (order matters) */
+/* Club-Karte hero (Denys 12.12): the old Webflow layout split the title, "Club" top-left and "Karte" bottom-right at
+   another size. One title now, in one place, at the page-title size: the second word joins the first, its element goes.
+   EN keeps its SEO h1 ("Club Card", hidden in Webflow): it takes the first word's place, the visible word copies go. */
+(function () {
+  var hero = document.querySelector('.main-wrapper .section-card .container-hero-text.hidden-m');
+  if (!hero) return;
+  var a = hero.querySelector('.wrapper-club-main-text > .s-h1'), b = hero.querySelector('.part-2-card > .s-h1');
+  if (!a || !b) return;
+  var t = a.textContent.trim() + ' ' + b.textContent.trim(), h = hero.querySelector('h1');
+  if (h && h !== a) { h.className = a.className; a.replaceWith(h); }
+  else h = a;
+  h.textContent = t;
+  h.classList.add('ds-club-title');
+  b.remove();
+})();
+
