@@ -221,3 +221,16 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }).observe(bg);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
 })();
+
+// Groß / Klein / Liste below 992px (Denys 12.12): Klein is hidden there (same grid as Groß, only without descriptions).
+// If the page is narrowed to <992 while Klein is on, switch that grid back to Groß.
+(function () {
+  var mq = window.matchMedia('(max-width: 991px)');
+  function fix() {
+    if (!mq.matches) return;
+    [].forEach.call(document.querySelectorAll('[data-layout-group][data-layout-status="small"]'), function (g) {
+      var b = g.querySelector('[data-layout-button="large"]'); if (b) b.click();
+    });
+  }
+  if (mq.addEventListener) mq.addEventListener('change', fix); else if (mq.addListener) mq.addListener(fix);
+})();
