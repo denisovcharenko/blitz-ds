@@ -125,3 +125,28 @@
 .section-card .ds-club-title:is(h1, p, #ds-x):is(h1, p, #ds-x) {
   margin: 0; font-size: var(--ds-h1); line-height: var(--ds-h1-lh); font-weight: 700; letter-spacing: -.035em; text-transform: none; text-wrap: balance; }
 .section-card .part-2-card:is(div, #ds-x) { justify-content: flex-start; }
+
+/* ---------- Benefit cards on phones and tablets (client via Denys 12.12): the IX2 marquee showed ~1.5 cards at a time and made
+   people wait for the 4th. Below 992px the row stands still: a native swipe row (scroll-snap), each card snaps to the gutter,
+   the next one peeks in; the copies Webflow added for the loop are hidden (blitz-ds.js marks them .ds-rail-dup); two arrow
+   buttons (the blog sheet's glass squares) step card by card. Desktop keeps the running row. ---------- */
+.ds-rail-nav { display: none; }
+@media screen and (max-width: 991px) {
+  .section-club .wrapper-stroke:is(div, #ds-x) { width: 100%; overflow: visible; }
+  .section-club .stroke:is(div, #ds-x) {
+    display: flex; align-items: stretch; gap: var(--ds-space-2); width: auto;
+    transform: none !important; /* Webflow IX2 loop writes an inline translate */
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--ds-gutter); padding: 0 var(--ds-gutter);
+    scrollbar-width: none;
+  }
+  .section-club .stroke::-webkit-scrollbar { display: none; }
+  .section-club .stroke > .card-stroke:is(div, #ds-x) {
+    flex: 0 0 min(22rem, calc(100vw - 2 * var(--ds-gutter) - 2.5rem)); width: auto; min-height: 17rem;
+    display: flex; flex-direction: column; justify-content: space-between; gap: var(--ds-space-6);
+    scroll-snap-align: start; transform: none !important;
+  }
+  .section-club .stroke > .card-stroke.ds-rail-dup:is(div, #ds-x) { display: none; }
+  .ds-rail-nav { display: flex; gap: .5rem; margin-top: var(--ds-space-3); padding: 0 var(--ds-gutter); }
+  .ds-rail-nav .ds-panel__step:disabled { opacity: .35; cursor: default; pointer-events: none; }
+}
