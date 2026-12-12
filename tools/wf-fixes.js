@@ -238,3 +238,21 @@
   for (var i = 0; i < burgers.length; i++) mo.observe(burgers[i], { attributes: true, attributeFilter: ['class'] });
   sync();
 })();
+
+/* NOTE: copy also placed in blitz-ds.js before the hero split (order matters) */
+/* Club-Karte hero (Denys 12.12): the old Webflow layout split the title, "Club" top-left and "Karte" bottom-right at
+   another size. One title now, in one place, at the page-title size: the second word joins the first, its element goes.
+   EN keeps its SEO h1 ("Club Card", hidden in Webflow): it takes the first word's place, the visible word copies go. */
+(function () {
+  var hero = document.querySelector('.main-wrapper .section-card .container-hero-text.hidden-m');
+  if (!hero) return;
+  var a = hero.querySelector('.wrapper-club-main-text > .s-h1'), b = hero.querySelector('.part-2-card > .s-h1');
+  if (!a || !b) return;
+  var t = a.textContent.trim() + ' ' + b.textContent.trim(), h = hero.querySelector('h1');
+  if (h && h !== a) { h.className = a.className; a.replaceWith(h); }
+  else h = a;
+  h.textContent = t;
+  h.classList.add('ds-club-title');
+  b.remove();
+})();
+
