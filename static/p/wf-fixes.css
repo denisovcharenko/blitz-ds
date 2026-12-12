@@ -377,3 +377,11 @@ body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; hei
 @media screen and (max-width: 991px) {
   .layout-buttons > .layout-btn[data-layout-button="small"]:is(button, #ds-x):is(button, #ds-x) { display: none; }
 }
+
+/* Denys 12.12: closing the phone menu showed a black screen for ~0.5 s. The black was painted by the overlay (fixed, full screen),
+   which Webflow keeps until its 200 ms slide-up ends (longer on a busy iPhone), while only the links slid away.
+   The black now belongs to the menu sheet itself, so the sheet slides up as one curtain and the page is visible behind it at once. */
+@media screen and (max-width: 991px) {
+  .header-2026 .w-nav-overlay:is(*, #ds-x) { background: transparent; }
+  .header-2026 .w-nav-overlay .cont-nav-menu.w-nav-menu:is(*, #ds-x):is(*, #ds-x) { background: var(--c-black, #000); }
+}

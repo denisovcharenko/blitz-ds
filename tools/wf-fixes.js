@@ -234,3 +234,20 @@
   }
   if (mq.addEventListener) mq.addEventListener('change', fix); else if (mq.addListener) mq.addListener(fix);
 })();
+
+// Denys 12.12: the open phone menu is marked on <html> as .ds-nav-open (set the moment Webflow flips the burger's w--open).
+// The menu CSS used :has(.burger.w--open) on html/header, and every open/close then restyled the whole page (~1000 elements)
+// two or three times, which stalled the close on iPhone. A class on <html> restyles only the elements its rules name.
+(function () {
+  var html = document.documentElement;
+  var burgers = document.querySelectorAll('.header-2026 .w-nav-button');
+  if (!burgers.length) return;
+  function sync() {
+    var open = false;
+    for (var i = 0; i < burgers.length; i++) if (burgers[i].classList.contains('w--open')) open = true;
+    if (html.classList.contains('ds-nav-open') !== open) html.classList.toggle('ds-nav-open', open);
+  }
+  var mo = new MutationObserver(sync);
+  for (var i = 0; i < burgers.length; i++) mo.observe(burgers[i], { attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
