@@ -221,3 +221,33 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }).observe(bg);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
 })();
+
+// Groß / Klein / Liste below 992px (Denys 12.12): Klein is hidden there (same grid as Groß, only without descriptions).
+// If the page is narrowed to <992 while Klein is on, switch that grid back to Groß.
+(function () {
+  var mq = window.matchMedia('(max-width: 991px)');
+  function fix() {
+    if (!mq.matches) return;
+    [].forEach.call(document.querySelectorAll('[data-layout-group][data-layout-status="small"]'), function (g) {
+      var b = g.querySelector('[data-layout-button="large"]'); if (b) b.click();
+    });
+  }
+  if (mq.addEventListener) mq.addEventListener('change', fix); else if (mq.addListener) mq.addListener(fix);
+})();
+
+// Denys 12.12: the open phone menu is marked on <html> as .ds-nav-open (set the moment Webflow flips the burger's w--open).
+// The menu CSS used :has(.burger.w--open) on html/header, and every open/close then restyled the whole page (~1000 elements)
+// two or three times, which stalled the close on iPhone. A class on <html> restyles only the elements its rules name.
+(function () {
+  var html = document.documentElement;
+  var burgers = document.querySelectorAll('.header-2026 .w-nav-button');
+  if (!burgers.length) return;
+  function sync() {
+    var open = false;
+    for (var i = 0; i < burgers.length; i++) if (burgers[i].classList.contains('w--open')) open = true;
+    if (html.classList.contains('ds-nav-open') !== open) html.classList.toggle('ds-nav-open', open);
+  }
+  var mo = new MutationObserver(sync);
+  for (var i = 0; i < burgers.length; i++) mo.observe(burgers[i], { attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
