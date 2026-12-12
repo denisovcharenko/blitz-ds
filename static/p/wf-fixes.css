@@ -371,6 +371,12 @@ body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; hei
 /* Denys 12.12 (iPhone): below 992px every side sheet (artist / team / blog) fills the whole screen, so its 1px left
    border was a stray grey line down the left edge. The border only separates a sheet that leaves page visible beside it. */
 @media screen and (max-width: 991px) { .ds-panel .ds-panel__sheet:is(*, #ds-x) { border-left: 0; } }
+/* Groß / Klein / Liste switch below 992px (Denys 12.12): under 992 the cards are 2 per row on phones and 3 on tablets in
+   BOTH Groß and Klein, so Klein only hid the descriptions while its 3x3 icon promised a denser grid. Below 992 there are
+   two options only, Groß (2x2 icon = 2 per row with descriptions) and Liste; Klein stays on desktop where it is 6 per row. */
+@media screen and (max-width: 991px) {
+  .layout-buttons > .layout-btn[data-layout-button="small"]:is(button, #ds-x):is(button, #ds-x) { display: none; }
+}
 
 /* Denys 12.12: closing the phone menu showed a black screen for ~0.5 s. The black was painted by the overlay (fixed, full screen),
    which Webflow keeps until its 200 ms slide-up ends (longer on a busy iPhone), while only the links slid away.

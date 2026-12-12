@@ -1829,7 +1829,7 @@ mo.observe(sec, { childList: true, subtree: true });
     var queue = [], isRunning = false;
     // Denys 07.12 (dark photos on Portfolio): an item's own CSS transition (lightbox photos: opacity .5s) restarted on every GSAP
     // frame and held the fade back, so it is off until the reveal is done. In Webflow: no opacity transition on revealed items.
-    items.forEach(function (item) { g.set(item, { transition: 'none', autoAlpha: 0, y: T('rvY', 4) + 'em' }); }); // Distance (em)
+    items.forEach(function (item) { item.setAttribute('data-ds-rv', ''); g.set(item, { transition: 'none', autoAlpha: 0, y: T('rvY', 4) + 'em' }); }); // Distance (em)
     // "Once on enter", like ScrollTrigger's onEnter: an item counts once its top has passed the start line,
     // also when a jump (anchor link, End key, reload mid-page) skips it past the screen in one go
     var pending = items.slice(), raf = 0;
@@ -1841,7 +1841,7 @@ mo.observe(sec, { childList: true, subtree: true });
         if (r.top >= line) return true;
         // jumped past (anchor link, FAQ side menu, End key): shown at once, so the queue does not hold back what is on
         // screen (edit 49: after a jump to "Cover Up" its questions waited behind every skipped one)
-        if (r.bottom <= 0) { g.set(item, { autoAlpha: 1, y: '0em', clearProps: 'opacity,visibility,transform,transition' }); return false; }
+        if (r.bottom <= 0) { item.removeAttribute('data-ds-rv'); g.set(item, { autoAlpha: 1, y: '0em', clearProps: 'opacity,visibility,transform,transition' }); return false; }
         queue.push(item);
         if (queue.length > T('rvMax', 12)) reveal(queue.shift()); // Max queue length
         if (!isRunning) { isRunning = true; g.delayedCall(T('rvDelay', .1), revealNext); } // Delay
@@ -1850,9 +1850,11 @@ mo.observe(sec, { childList: true, subtree: true });
       if (!pending.length) { removeEventListener('scroll', kick); removeEventListener('resize', kick); }
     }
     function kick() { if (!raf) raf = requestAnimationFrame(check); }
+    window.dsRevealKick = kick; // Groß / Klein / Liste switch: cards the new layout brings into view fade in from the queue (Denys 12.12)
     addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick);
     function reveal(item) {
       var d = T('rvDur', 1.2);
+      item.removeAttribute('data-ds-rv');
       var fade = item.matches('.wp-im-gal') ? d / 2 : d; // gallery photos on black: half the time, so a quick scroll never shows dark tiles
       g.to(item, { autoAlpha: 1, duration: fade, ease: 'power1.out', clearProps: 'opacity, visibility' });
       g.to(item, { y: '0em', duration: d, ease: 'expo.out', clearProps: 'transform,transition' }); // no spaces: GSAP skips names after one
@@ -1860,7 +1862,7 @@ mo.observe(sec, { childList: true, subtree: true });
     function revealNext() {
       var item = queue.shift();
       // items a fast scroll has already carried above the screen are shown at once and cost no stagger step (edit 49)
-      while (item && item.getBoundingClientRect().bottom <= 0) { g.set(item, { autoAlpha: 1, y: '0em', clearProps: 'opacity,visibility,transform,transition' }); item = queue.shift(); }
+      while (item && item.getBoundingClientRect().bottom <= 0) { item.removeAttribute('data-ds-rv'); g.set(item, { autoAlpha: 1, y: '0em', clearProps: 'opacity,visibility,transform,transition' }); item = queue.shift(); }
       if (!item) { isRunning = false; return; }
       reveal(item);
       g.delayedCall(T('rvStagger', .075), revealNext); // Stagger
@@ -3228,13 +3230,15 @@ mo.observe(sec, { childList: true, subtree: true });
           if (currentLayout === targetLayout) return;
           if (activeTween) { var running = activeTween; activeTween = null; running.progress(1); running.kill(); } // finish a running switch first
           // a stopped Flip leaves the cards pinned (absolute, fixed size): hand them back to the grid
-          [].forEach.call(grid.querySelectorAll("[data-layout-grid-item]"), function (it) {
+          // cards still waiting for their scroll reveal (data-ds-rv) keep its inline opacity / transform: stripping them
+          // made the reveal start from GSAP's cached 4em with no fade, so after a switch the photos jumped (Denys 12.12)
+          [].forEach.call(grid.querySelectorAll("[data-layout-grid-item]:not([data-ds-rv])"), function (it) {
             ["position", "top", "left", "width", "height", "max-width", "max-height", "min-width", "min-height", "grid-area", "padding", "transition", "transform", "translate", "rotate", "scale"].forEach(function (p) { it.style.removeProperty(p); });
           });
           if (gsap) gsap.set(collection, { clearProps: "height" }); group.removeAttribute("data-transitioning");
           // cards Webflow has not revealed yet (they wait for their scroll-in) show at once: in the other layout they
           // move into view and would otherwise leave holes
-          [].forEach.call(grid.querySelectorAll("[data-layout-grid-item]"), function (it) {
+          [].forEach.call(grid.querySelectorAll("[data-layout-grid-item]:not([data-ds-rv])"), function (it) {
             var cs = getComputedStyle(it);
             if (cs.visibility === "hidden" || +cs.opacity < 1) { it.style.opacity = "1"; it.style.visibility = "visible"; it.style.transform = "none"; }
           });
@@ -3242,7 +3246,10 @@ mo.observe(sec, { childList: true, subtree: true });
             [].forEach.call(buttons, function (b) { var on = b === btn; b.classList.toggle(ACTIVE_CLASS, on); b.setAttribute("aria-pressed", String(on)); });
           }
           // every switch (Groß / Klein / Liste) takes the light FLIP: GSAP Flip on the cards froze Chrome (Denys 09.12)
-          activeTween = listGridSwitch(group, targetLayout, setButtons); return;
+          activeTween = listGridSwitch(group, targetLayout, setButtons);
+          // the new layout moves waiting cards up into view: they fade in through the queued reveal, as on first scroll
+          if (window.dsRevealKick) window.dsRevealKick();
+          return;
           if (!gsap || !Flip || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             group.setAttribute("data-layout-status", targetLayout); setButtons();
             if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize();
@@ -3790,6 +3797,19 @@ mo.observe(sec, { childList: true, subtree: true });
   if (pt.addEventListener) pt.addEventListener('change', pick); else if (pt.addListener) pt.addListener(pick);
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }).observe(bg);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+})();
+
+// Groß / Klein / Liste below 992px (Denys 12.12): Klein is hidden there (same grid as Groß, only without descriptions).
+// If the page is narrowed to <992 while Klein is on, switch that grid back to Groß.
+(function () {
+  var mq = window.matchMedia('(max-width: 991px)');
+  function fix() {
+    if (!mq.matches) return;
+    [].forEach.call(document.querySelectorAll('[data-layout-group][data-layout-status="small"]'), function (g) {
+      var b = g.querySelector('[data-layout-button="large"]'); if (b) b.click();
+    });
+  }
+  if (mq.addEventListener) mq.addEventListener('change', fix); else if (mq.addListener) mq.addListener(fix);
 })();
 
 // Denys 12.12: the open phone menu is marked on <html> as .ds-nav-open (set the moment Webflow flips the burger's w--open).
