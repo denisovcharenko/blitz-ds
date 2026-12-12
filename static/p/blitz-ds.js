@@ -3163,9 +3163,16 @@ mo.observe(sec, { childList: true, subtree: true });
       var t = document.getElementById(decodeURIComponent(u.hash.slice(1)));
       if (!t) return;
       e.preventDefault(); e.stopPropagation();
-      var off = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
-      window.dsScrollTo(t.getBoundingClientRect().top + scrollY - off);
+      // Denys 12.12: a link in the open phone menu (FAQ sections while on FAQ) has to close the menu first;
+      // stopping the click kept Webflow from closing it, and the locked page could not scroll, so the tap did nothing
+      var burger = a.closest('.w-nav-menu') && document.querySelector('.header-2026 .w-nav-button.w--open');
+      function go() {
+        var off = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+        window.dsScrollTo(t.getBoundingClientRect().top + scrollY - off);
+      }
+      if (burger) { burger.click(); setTimeout(go, 60); } else go(); // the page unlocks once the menu has let go of it
       history.replaceState(null, '', u.hash);
+      try { dispatchEvent(new HashChangeEvent('hashchange')); } catch (er) {} // the menu marks the current FAQ section on hashchange
     }, true);
   };
   document.head.appendChild(s);

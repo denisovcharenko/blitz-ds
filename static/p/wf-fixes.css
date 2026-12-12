@@ -395,3 +395,25 @@ body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; hei
   .header-2026 .w-nav-overlay:is(*, #ds-x) { background: transparent; }
   .header-2026 .w-nav-overlay .cont-nav-menu.w-nav-menu:is(*, #ds-x):is(*, #ds-x) { background: var(--c-black, #000); }
 }
+
+/* Denys 12.12: in the open phone menu the list scrolled under the transparent bar, so «About us» ran under the logo.
+   While the menu is open the bar gets a black strip (full width, header height) that the list passes under. */
+@media screen and (max-width: 991px) {
+  html.ds-nav-open.ds-nav-open.ds-nav-open .header-2026 .cont-header.cont-header::after {
+    content: ""; display: block; position: absolute; z-index: -1; top: -.5rem; bottom: -.5rem; left: 50%; width: 100vw; transform: translateX(-50%);
+    background: var(--c-black, #000); pointer-events: none;
+  }
+}
+
+/* Denys 12.12: phone menu sub-items in one case, as on desktop. Phones used capitalize, so typed capitals stayed
+   («WALK IN day» → «WALK IN Day», FAQ sections in capitals, services in Title Case). Every sub-item is now in capitals, DE + EN. */
+@media screen and (max-width: 991px) {
+  .header-2026 .wp-nav-menu .wp-drop-nav .link-nav:is(.w-nav-link, .text-color-black):is(*, #ds-x):is(*, #ds-x) { text-transform: uppercase; }
+}
+
+/* Denys 12.12: the phone menu marks the page you are on in red (as HOME already was), also inside the drop-downs:
+   the parent (LEISTUNGEN / SERVICES / FAQ) and the current sub-item. Classes come from blitz-ds.js (ds-current), DE + EN. */
+@media screen and (max-width: 991px) {
+  .header-2026 .wp-nav-menu .drop-link.ds-current > .link-nav:is(*, #ds-x):is(*, #ds-x),
+  .header-2026 .wp-nav-menu .wp-drop-nav .link-nav.ds-current:is(.w-nav-link, .text-color-black):is(*, #ds-x):is(*, #ds-x) { color: var(--ds-accent-on-dark, #f6302f); }
+}
