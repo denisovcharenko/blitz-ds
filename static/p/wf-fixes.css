@@ -368,6 +368,16 @@ body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; hei
    Every heading in the page body drops the stroke; intentional outline classes (.stroke, transparent fill) are left alone. */
 .main-wrapper :is(h1, h2, h3, h4, h5, h6):not(.stroke, .numb-card-serv, .numb-item-approach, .text-cust-border):is(*, #ds-x), .hero-about-p.s-190.rev:is(*, #ds-x) { -webkit-text-stroke-width: 0; }
 
+/* Photo parallax on the page's scroll timeline (client 12.12: image motion lagged on a phone at normal scroll speed). Where the
+   browser has scroll timelines (Safari 26+, Chrome) the drift runs in CSS on the compositor, from the frame's top at the screen
+   bottom (--ds-c0) to its bottom at the screen top (--ds-c1), set by dsSda in blitz-ds.js; the per-frame JS stands down.
+   Same amounts as the JS: studio sliders ±5 %, pre-footer photo ±7 % of its own height. */
+@keyframes ds-plx-studio { from { translate: 0 -5%; } to { translate: 0 5%; } }
+@keyframes ds-plx-go { from { translate: 0 -7%; } to { translate: 0 7%; } }
+@supports (animation-timeline: scroll(root block)) {
+  .slider.about.ds-sda .wrapper-image-slide > img { animation: ds-plx-studio 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) var(--ds-c1); }
+  .ds-go-vid.ds-sda img.ds-go-px { animation: ds-plx-go 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) var(--ds-c1); }
+}
 /* Denys 12.12 (iPhone): below 992px every side sheet (artist / team / blog) fills the whole screen, so its 1px left
    border was a stray grey line down the left edge. The border only separates a sheet that leaves page visible beside it. */
 @media screen and (max-width: 991px) { .ds-panel .ds-panel__sheet:is(*, #ds-x) { border-left: 0; } }

@@ -119,6 +119,11 @@ body:has(.section.hero-shop) .header-2026 .cont-but-nav a.button:hover .arrow { 
 .ds-fly__p { position: absolute; left: 0; top: 0; max-width: none; height: auto; transform-origin: 50% 50%; will-change: transform, width;
   filter: drop-shadow(0 1.5rem 2rem rgb(0 0 0 / calc(.35 * (1 - var(--t, 0))))); }
 .ds-fly__p[hidden] { display: none; }
+/* Touch / under 992 px (client 12.12, jerky on phones): the layer lies on the page, not on the screen, so the pieces ride the native
+   scroll between JS frames (height set in JS = page height, clips the pen's off-screen path). No animated drop-shadow there: a
+   filter whose value changes is repainted every frame. Desktop keeps the fixed layer and the shadow. */
+.ds-fly.ds-fly--doc { position: absolute; inset: 0 auto auto 0; width: 100%; overflow: hidden; }
+.ds-fly--doc .ds-fly__p { filter: none; will-change: transform; }
 .card-serv.shop .bg-card-studio.ds-await img { visibility: hidden; }
 @media screen and (max-width: 767px) {
   .section.hero-shop .cont-hero-text:has(> .ds-mq) { --merch-zoom: 1.2; --merch-h: min(92vw, 24rem, calc((100svh - 10rem) / var(--merch-zoom))); min-height: calc(var(--merch-h) * var(--merch-zoom) + 9rem); padding-top: 6rem; }

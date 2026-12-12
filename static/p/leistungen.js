@@ -128,6 +128,7 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
 (function () {
   var imgs = [].slice.call(document.querySelectorAll('.section.offer .card-serv-new .bg-card-serv img'));
   if (!imgs.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.dsSda && dsSda(imgs.map(function (im) { return im.parentElement; }))) return; // CSS scroll timeline (leistungen.css), off the main thread
   var ticking = false;
   function frame() {
     ticking = false;

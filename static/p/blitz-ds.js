@@ -10,6 +10,40 @@
   });
 })();
 var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/';
+/* Scroll-linked photo motion off the main thread (client 12.12: on a phone the image motion lagged unless the page was scrolled
+   very slowly; it was computed in JS on every scroll frame). Where the browser has scroll timelines (Safari 26+, Chrome 115+)
+   the motion is a CSS animation on the page's scroll: dsSda(frames) measures each frame once (and on resize / content change)
+   and sets --ds-c0 (scroll position where the frame's top meets the screen bottom), --ds-c1 (where its bottom leaves the top)
+   and --ds-vh; the CSS rules under .ds-sda do the rest. view() is not used: .page-wrapper is overflow:hidden (a scroll box), so
+   a view timeline would never move. Returns false where unsupported or with reduced motion: the JS fallback then runs. */
+(function () {
+  var C = window.CSS, ok = !!(C && C.supports && C.supports('animation-timeline: scroll(root block)') && C.supports('animation-range: 0px 1px'))
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [], raf = 0, on = false;
+  function measure() {
+    raf = 0;
+    var vh = innerHeight, y = scrollY;
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect(), t = r.top + y;
+      el.style.setProperty('--ds-c0', (t - vh).toFixed(1) + 'px');
+      el.style.setProperty('--ds-c1', (t + r.height).toFixed(1) + 'px');
+      el.style.setProperty('--ds-vh', vh + 'px');
+      el.classList.add('ds-sda');
+    });
+  }
+  function req() { if (!raf) raf = requestAnimationFrame(measure); }
+  window.dsSda = function (list) {
+    if (!ok) return false;
+    [].forEach.call(list && list.length !== undefined ? list : [list], function (el) { if (el && els.indexOf(el) < 0) els.push(el); });
+    measure();
+    if (!on) {
+      on = true;
+      addEventListener('resize', req); addEventListener('load', req); document.addEventListener('ds-page-in', req);
+      if (window.ResizeObserver) new ResizeObserver(req).observe(document.body); // content above loaded late: frames moved
+    }
+    return true;
+  };
+})();
 // Behaviour of the global controls. Meant to move to Webflow's site-wide custom code.
 
 /* A space next to a no-break space (Webflow copy has 588 of them, "Design, \u00a0professionelle"): where the line breaks at
@@ -1940,6 +1974,11 @@ mo.observe(sec, { childList: true, subtree: true });
 (function () {
   var host = document.querySelector('.section.hero-shop .cont-hero-text');
   if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // keeps the flat set image
+  // Phones and tablets (client 12.12: the pieces jerked at a normal touch scroll). The layer was fixed to the screen and moved from
+  // JS, which always runs a frame or more behind the native touch scroll. On touch / under 992 px the layer now lies on the page
+  // (DOC): between two JS frames the pieces travel with the page itself, JS only adds the flight. Size changes are a scale, not
+  // a width (no layout per frame), and each card's object-fit is read once. Desktop (mouse, >= 992 px) is unchanged.
+  var DOC = window.matchMedia('(max-width: 991px), (hover: none)').matches;
   // Photos are matched to the cards by the file name after the asset id (the uuid): asset ids differ per site.
   // id, centre x/y and width as share of the 1705 x 1645 frame, angle (deg), image aspect; back to front
   var P = [
@@ -1966,6 +2005,12 @@ mo.observe(sec, { childList: true, subtree: true });
   }).filter(Boolean);
   if (pieces.length < P.length) { fly.innerHTML = ''; return; } // keep the flat set image
   host.appendChild(set); document.body.appendChild(fly); host.classList.add('ds-has-set');
+  if (DOC) {
+    fly.classList.add('ds-fly--doc');
+    var docH = function () { fly.style.height = '0px'; fly.style.height = document.documentElement.scrollHeight + 'px'; };
+    docH(); addEventListener('load', docH); addEventListener('resize', docH);
+    if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(docH); }).observe(document.body);
+  }
   function TN(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
   // Entrance: the set opens larger than the Figma frame and the pieces come in one by one (tee, bag, cap, pen).
   // From the first pixel of scroll each piece heads for its card and shrinks to the card's size on the way.
@@ -1997,7 +2042,7 @@ mo.observe(sec, { childList: true, subtree: true });
       if (p.tile) {
         var T = p.tile.getBoundingClientRect();
         cx1 = T.left + T.width / 2; cy1 = T.top + T.height / 2;
-        var im = p.tile.querySelector('img'), cs = im && getComputedStyle(im);
+        var im = p.tile.querySelector('img'), cs = im && (DOC ? (p.cs || (p.cs = getComputedStyle(im))) : getComputedStyle(im));
         if (cs && cs.objectFit === 'contain') { // as the card shows it: contain inside the image's padding
           var bw = T.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), bh = T.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
           w1 = p.a > bw / bh ? bw : bh * p.a;
@@ -2038,6 +2083,15 @@ mo.observe(sec, { childList: true, subtree: true });
         cx = cx0 + (cx1 - cx0) * t; cy = cy0 + (cy1 - cy0) * t; w = w0 + (w1 - w0) * t; h = w / p.a; r = p.r * (1 - t);
       }
       var home = t <= 0;
+      if (DOC) {
+        // page coordinates; the box keeps one width (the set size) and the size change is a scale about its centre
+        if (!p.bw || Math.abs(p.bw - w0) > 1) { p.bw = w0; p.el.style.width = w0.toFixed(1) + 'px'; }
+        var bh = p.bw / p.a;
+        p.el.style.setProperty('--t', t.toFixed(3));
+        p.el.style.transform = 'translate3d(' + (cx - p.bw / 2).toFixed(1) + 'px,' + (cy - bh / 2 + lift + y).toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg) scale(' + (w / p.bw * grow).toFixed(4) + ')';
+        if (home) p.el.style.setProperty('--t', '0');
+        return;
+      }
       p.el.style.width = w.toFixed(1) + 'px';
       p.el.style.setProperty('--t', t.toFixed(3));
       p.el.style.transform = 'translate3d(' + (cx - w / 2).toFixed(1) + 'px,' + (cy - h / 2 + lift).toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg)' + (grow < 1 ? ' scale(' + grow.toFixed(4) + ')' : '');
@@ -3322,6 +3376,7 @@ mo.observe(sec, { childList: true, subtree: true });
   // block is on screen, like the gallery photos. One rAF per scroll, only "translate" is written. Off for reduced motion.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   im.classList.add('ds-go-px');
+  if (window.dsSda && dsSda(box)) return; // Safari 26+/Chrome: CSS scroll timeline (wf-fixes.css), off the main thread (client 12.12)
   var ticking = false, AMT = 7; // % of the photo's own height each way (the 1.2 scale leaves ~8.3 %)
   function frame() {
     ticking = false;
@@ -3347,6 +3402,7 @@ mo.observe(sec, { childList: true, subtree: true });
   var cells = [].slice.call(document.querySelectorAll('.section.galery .wp-im-gal'));
   if (!cells.length) return;
   document.documentElement.classList.add('ds-gal-px');
+  if (window.dsSda && dsSda(cells)) return; // CSS scroll timeline (portfolio.css), off the main thread
   var ticking = false, AMT = .1;
   function frame() {
     ticking = false;
@@ -3370,6 +3426,7 @@ mo.observe(sec, { childList: true, subtree: true });
 (function () {
   var im = document.querySelector('#book > .cont-new.form > .wp-im-form');
   if (!im || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.dsSda && dsSda(im)) return; // CSS scroll timeline (kontakt.css), off the main thread
   var tick = false;
   function frame() {
     tick = false;
@@ -3703,7 +3760,7 @@ mo.observe(sec, { childList: true, subtree: true });
   function req() { if (!tick) { tick = true; requestAnimationFrame(frame); } }
   function init() {
     boxes = [].slice.call(document.querySelectorAll('.slider.about'));
-    if (!boxes.length) return;
+    if (!boxes.length || (window.dsSda && dsSda(boxes))) return; // CSS scroll timeline (wf-fixes.css), off the main thread
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

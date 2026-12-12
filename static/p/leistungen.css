@@ -256,3 +256,10 @@ html.ds-cursor-cards .main-wrapper .section.offer a.card-serv-new .but-serv:is(d
 @media screen and (min-width: 992px) {
   .section.hero-serv .wrapper-hero-background.serv:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { left: auto; right: 0; top: 0; bottom: auto; height: 100%; max-height: none; width: calc(var(--ds-gutter) + 9 * var(--col) + 8 * var(--g)); max-width: none; background-position: 51% 39%; }
 }
+
+/* Card photo drift on the page's scroll timeline (client 12.12, phone lag): ±10 % of the frame (= 8.065 % of the 124 % photo),
+   compositor only. Ranges from dsSda (blitz-ds.js). */
+@keyframes ds-srv-px { from { transform: translate3d(0, -8.065%, 0); } to { transform: translate3d(0, 8.065%, 0); } }
+@supports (animation-timeline: scroll(root block)) {
+  .section.offer .card-serv-new .bg-card-serv.ds-sda img { animation: ds-srv-px 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) var(--ds-c1); }
+}
