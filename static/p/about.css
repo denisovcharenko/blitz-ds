@@ -220,7 +220,7 @@
 .card-trust._3 { grid-column: 4; }
 .card-trust::before, .card-trust::after { content: none; }
 .numb-card-text { display: none; }
-.section.trust .card-trust .text-size-38 { color: var(--ds-white); font-size: var(--ds-fs-sm); font-weight: 600; line-height: var(--ds-lh-sm); }
+.section.trust .card-trust .text-size-38 { color: var(--ds-white); font-size: var(--ds-fs-sm); font-weight: 500; line-height: var(--ds-lh-sm); }
 .card-trust .text-size-16 { color: var(--about-muted); font-size: var(--ds-fs-sm); line-height: var(--ds-lh-sm); }
 
 /* ---------- Studio: every photo the same size, the button takes the eighth cell ---------- */
@@ -523,7 +523,7 @@
 
 /* Über uns, numbers: 3,000+ reads like the other three (number, short title, sentence-case description), Denys 2026-12-04 */
 .section.trust .wp-text-plus:is(div, #ds-x) { display: flex; flex-direction: column; gap: var(--ds-space-1); text-transform: none; letter-spacing: 0; }
-.section.trust .wp-text-plus .text-size-38:is(div, #ds-x) { color: var(--ds-white); font-size: var(--ds-fs-sm); font-weight: 600; line-height: var(--ds-lh-sm); }
+.section.trust .wp-text-plus .text-size-38:is(div, #ds-x) { color: var(--ds-white); font-size: var(--ds-fs-sm); font-weight: 500; line-height: var(--ds-lh-sm); }
 .section.trust .wp-text-plus .text-size-16:is(div, #ds-x) { margin: 0; color: var(--about-muted); font-size: var(--ds-fs-sm); font-weight: 400; line-height: var(--ds-lh-sm); text-transform: none; }
 
 /* More about us without its tag (Denys 2026-12-04): the heading moves up; heading and first paragraph share one cap line */
