@@ -262,17 +262,30 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   var SPEED = [1, .6, .9, .7, 1, .6, 1, .8];
   [].forEach.call(m.querySelectorAll('figure'), function (f, i) { f.style.setProperty('--s', SPEED[i % SPEED.length]); });
   m.classList.add('ds-mos-px');
-  var tick = 0;
+  // Photos load a screen and a half ahead and are decoded before they arrive, so none pops in mid-motion (client 12.12, phone lag).
+  var imgsM = [].slice.call(m.querySelectorAll('img'));
+  function warm() { imgsM.forEach(function (im) { im.loading = 'eager'; if (im.decode) im.decode().catch(function () {}); }); }
+  if ('IntersectionObserver' in window) {
+    var wio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { wio.disconnect(); warm(); } }, { rootMargin: '0px 0px 150% 0px' });
+    wio.observe(m);
+  } else warm();
+  // Client 12.12: on a phone the tiles lagged behind a normal-speed scroll (the motion was computed on the main thread every
+  // frame). Where the browser has scroll timelines (Safari 26+, Chrome) the same motion runs in CSS on the compositor (home.css
+  // ".ds-sda", dsSda in blitz-ds.js): same ranges as below, nothing to compute per frame.
+  if (window.dsSda && dsSda(m)) return;
+  var tick = 0, near = true;
   function upd() {
     tick = 0;
     var r = m.getBoundingClientRect(), k = innerWidth < 768 ? .4 : 1;
     var p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .6))); // whole once its top is at 40% of the screen (was 15%; user, 2026-11-19: "трішки раніше")
-    m.style.setProperty('--k', k); m.style.setProperty('--p', p.toFixed(3));
     var from = innerHeight * .4, q = Math.max(0, Math.min(1, (from - r.top) / (from + r.height)));
-    m.style.setProperty('--q', q.toFixed(4)); m.style.setProperty('--px', T('mosPx', 22) / 100);
+    m.style.setProperty('--p', p.toFixed(3)); m.style.setProperty('--q', q.toFixed(4));
   }
-  addEventListener('scroll', function () { if (!tick) { tick = 1; requestAnimationFrame(upd); } }, { passive: true });
-  addEventListener('resize', upd); document.addEventListener('ds-tune', upd); upd();
+  function setup() { m.style.setProperty('--k', innerWidth < 768 ? .4 : 1); m.style.setProperty('--px', T('mosPx', 22) / 100); upd(); }
+  // older browsers: work only while the mosaic is near the screen
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { near = es[0].isIntersecting; if (near) upd(); }, { rootMargin: '25% 0px' }).observe(m);
+  addEventListener('scroll', function () { if (near && !tick) { tick = 1; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener('resize', setup); document.addEventListener('ds-tune', setup); setup();
   if (window.ResizeObserver) new ResizeObserver(upd).observe(document.body); // content above loaded late: place it at once, not on the first scroll
 })();
 

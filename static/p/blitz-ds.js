@@ -10,6 +10,40 @@
   });
 })();
 var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/';
+/* Scroll-linked photo motion off the main thread (client 12.12: on a phone the image motion lagged unless the page was scrolled
+   very slowly; it was computed in JS on every scroll frame). Where the browser has scroll timelines (Safari 26+, Chrome 115+)
+   the motion is a CSS animation on the page's scroll: dsSda(frames) measures each frame once (and on resize / content change)
+   and sets --ds-c0 (scroll position where the frame's top meets the screen bottom), --ds-c1 (where its bottom leaves the top)
+   and --ds-vh; the CSS rules under .ds-sda do the rest. view() is not used: .page-wrapper is overflow:hidden (a scroll box), so
+   a view timeline would never move. Returns false where unsupported or with reduced motion: the JS fallback then runs. */
+(function () {
+  var C = window.CSS, ok = !!(C && C.supports && C.supports('animation-timeline: scroll(root block)') && C.supports('animation-range: 0px 1px'))
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [], raf = 0, on = false;
+  function measure() {
+    raf = 0;
+    var vh = innerHeight, y = scrollY;
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect(), t = r.top + y;
+      el.style.setProperty('--ds-c0', (t - vh).toFixed(1) + 'px');
+      el.style.setProperty('--ds-c1', (t + r.height).toFixed(1) + 'px');
+      el.style.setProperty('--ds-vh', vh + 'px');
+      el.classList.add('ds-sda');
+    });
+  }
+  function req() { if (!raf) raf = requestAnimationFrame(measure); }
+  window.dsSda = function (list) {
+    if (!ok) return false;
+    [].forEach.call(list && list.length !== undefined ? list : [list], function (el) { if (el && els.indexOf(el) < 0) els.push(el); });
+    measure();
+    if (!on) {
+      on = true;
+      addEventListener('resize', req); addEventListener('load', req); document.addEventListener('ds-page-in', req);
+      if (window.ResizeObserver) new ResizeObserver(req).observe(document.body); // content above loaded late: frames moved
+    }
+    return true;
+  };
+})();
 // Behaviour of the global controls. Meant to move to Webflow's site-wide custom code.
 
 /* A space next to a no-break space (Webflow copy has 588 of them, "Design, \u00a0professionelle"): where the line breaks at
@@ -1689,6 +1723,22 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
   });
 })();
 
+/* Club-Karte hero (Denys 12.12): the old Webflow layout split the title, "Club" top-left and "Karte" bottom-right at
+   another size. One title now, in one place, at the page-title size: the second word joins the first, its element goes.
+   EN keeps its SEO h1 ("Club Card", hidden in Webflow): it takes the first word's place, the visible word copies go. */
+(function () {
+  var hero = document.querySelector('.main-wrapper .section-card .container-hero-text.hidden-m');
+  if (!hero) return;
+  var a = hero.querySelector('.wrapper-club-main-text > .s-h1'), b = hero.querySelector('.part-2-card > .s-h1');
+  if (!a || !b) return;
+  var t = a.textContent.trim() + ' ' + b.textContent.trim(), h = hero.querySelector('h1');
+  if (h && h !== a) { h.className = a.className; a.replaceWith(h); }
+  else h = a;
+  h.textContent = t;
+  h.classList.add('ds-club-title');
+  b.remove();
+})();
+
 // Hero heading: masked line reveal (Osmo "Masked Text Reveal", GSAP SplitText: lines slide up out of their own mask).
 // Plays once the page shows: after the preloader hands over, after the shutter opens, or straight away.
 // The heading's text stays as it is for SEO; SplitText keeps it readable for screen readers (aria-label on the h1).
@@ -1813,7 +1863,7 @@ mo.observe(sec, { childList: true, subtree: true });
     var queue = [], isRunning = false;
     // Denys 07.12 (dark photos on Portfolio): an item's own CSS transition (lightbox photos: opacity .5s) restarted on every GSAP
     // frame and held the fade back, so it is off until the reveal is done. In Webflow: no opacity transition on revealed items.
-    items.forEach(function (item) { g.set(item, { transition: 'none', autoAlpha: 0, y: T('rvY', 4) + 'em' }); }); // Distance (em)
+    items.forEach(function (item) { item.setAttribute('data-ds-rv', ''); g.set(item, { transition: 'none', autoAlpha: 0, y: T('rvY', 4) + 'em' }); }); // Distance (em)
     // "Once on enter", like ScrollTrigger's onEnter: an item counts once its top has passed the start line,
     // also when a jump (anchor link, End key, reload mid-page) skips it past the screen in one go
     var pending = items.slice(), raf = 0;
@@ -1825,7 +1875,7 @@ mo.observe(sec, { childList: true, subtree: true });
         if (r.top >= line) return true;
         // jumped past (anchor link, FAQ side menu, End key): shown at once, so the queue does not hold back what is on
         // screen (edit 49: after a jump to "Cover Up" its questions waited behind every skipped one)
-        if (r.bottom <= 0) { g.set(item, { autoAlpha: 1, y: '0em', clearProps: 'opacity,visibility,transform,transition' }); return false; }
+        if (r.bottom <= 0) { item.removeAttribute('data-ds-rv'); g.set(item, { autoAlpha: 1, y: '0em', clearProps: 'opacity,visibility,transform,transition' }); return false; }
         queue.push(item);
         if (queue.length > T('rvMax', 12)) reveal(queue.shift()); // Max queue length
         if (!isRunning) { isRunning = true; g.delayedCall(T('rvDelay', .1), revealNext); } // Delay
@@ -1834,9 +1884,11 @@ mo.observe(sec, { childList: true, subtree: true });
       if (!pending.length) { removeEventListener('scroll', kick); removeEventListener('resize', kick); }
     }
     function kick() { if (!raf) raf = requestAnimationFrame(check); }
+    window.dsRevealKick = kick; // Groß / Klein / Liste switch: cards the new layout brings into view fade in from the queue (Denys 12.12)
     addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick);
     function reveal(item) {
       var d = T('rvDur', 1.2);
+      item.removeAttribute('data-ds-rv');
       var fade = item.matches('.wp-im-gal') ? d / 2 : d; // gallery photos on black: half the time, so a quick scroll never shows dark tiles
       g.to(item, { autoAlpha: 1, duration: fade, ease: 'power1.out', clearProps: 'opacity, visibility' });
       g.to(item, { y: '0em', duration: d, ease: 'expo.out', clearProps: 'transform,transition' }); // no spaces: GSAP skips names after one
@@ -1844,7 +1896,7 @@ mo.observe(sec, { childList: true, subtree: true });
     function revealNext() {
       var item = queue.shift();
       // items a fast scroll has already carried above the screen are shown at once and cost no stagger step (edit 49)
-      while (item && item.getBoundingClientRect().bottom <= 0) { g.set(item, { autoAlpha: 1, y: '0em', clearProps: 'opacity,visibility,transform,transition' }); item = queue.shift(); }
+      while (item && item.getBoundingClientRect().bottom <= 0) { item.removeAttribute('data-ds-rv'); g.set(item, { autoAlpha: 1, y: '0em', clearProps: 'opacity,visibility,transform,transition' }); item = queue.shift(); }
       if (!item) { isRunning = false; return; }
       reveal(item);
       g.delayedCall(T('rvStagger', .075), revealNext); // Stagger
@@ -1922,6 +1974,11 @@ mo.observe(sec, { childList: true, subtree: true });
 (function () {
   var host = document.querySelector('.section.hero-shop .cont-hero-text');
   if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // keeps the flat set image
+  // Phones and tablets (client 12.12: the pieces jerked at a normal touch scroll). The layer was fixed to the screen and moved from
+  // JS, which always runs a frame or more behind the native touch scroll. On touch / under 992 px the layer now lies on the page
+  // (DOC): between two JS frames the pieces travel with the page itself, JS only adds the flight. Size changes are a scale, not
+  // a width (no layout per frame), and each card's object-fit is read once. Desktop (mouse, >= 992 px) is unchanged.
+  var DOC = window.matchMedia('(max-width: 991px), (hover: none)').matches;
   // Photos are matched to the cards by the file name after the asset id (the uuid): asset ids differ per site.
   // id, centre x/y and width as share of the 1705 x 1645 frame, angle (deg), image aspect; back to front
   var P = [
@@ -1948,6 +2005,12 @@ mo.observe(sec, { childList: true, subtree: true });
   }).filter(Boolean);
   if (pieces.length < P.length) { fly.innerHTML = ''; return; } // keep the flat set image
   host.appendChild(set); document.body.appendChild(fly); host.classList.add('ds-has-set');
+  if (DOC) {
+    fly.classList.add('ds-fly--doc');
+    var docH = function () { fly.style.height = '0px'; fly.style.height = document.documentElement.scrollHeight + 'px'; };
+    docH(); addEventListener('load', docH); addEventListener('resize', docH);
+    if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(docH); }).observe(document.body);
+  }
   function TN(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
   // Entrance: the set opens larger than the Figma frame and the pieces come in one by one (tee, bag, cap, pen).
   // From the first pixel of scroll each piece heads for its card and shrinks to the card's size on the way.
@@ -1979,7 +2042,7 @@ mo.observe(sec, { childList: true, subtree: true });
       if (p.tile) {
         var T = p.tile.getBoundingClientRect();
         cx1 = T.left + T.width / 2; cy1 = T.top + T.height / 2;
-        var im = p.tile.querySelector('img'), cs = im && getComputedStyle(im);
+        var im = p.tile.querySelector('img'), cs = im && (DOC ? (p.cs || (p.cs = getComputedStyle(im))) : getComputedStyle(im));
         if (cs && cs.objectFit === 'contain') { // as the card shows it: contain inside the image's padding
           var bw = T.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), bh = T.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
           w1 = p.a > bw / bh ? bw : bh * p.a;
@@ -2020,6 +2083,15 @@ mo.observe(sec, { childList: true, subtree: true });
         cx = cx0 + (cx1 - cx0) * t; cy = cy0 + (cy1 - cy0) * t; w = w0 + (w1 - w0) * t; h = w / p.a; r = p.r * (1 - t);
       }
       var home = t <= 0;
+      if (DOC) {
+        // page coordinates; the box keeps one width (the set size) and the size change is a scale about its centre
+        if (!p.bw || Math.abs(p.bw - w0) > 1) { p.bw = w0; p.el.style.width = w0.toFixed(1) + 'px'; }
+        var bh = p.bw / p.a;
+        p.el.style.setProperty('--t', t.toFixed(3));
+        p.el.style.transform = 'translate3d(' + (cx - p.bw / 2).toFixed(1) + 'px,' + (cy - bh / 2 + lift + y).toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg) scale(' + (w / p.bw * grow).toFixed(4) + ')';
+        if (home) p.el.style.setProperty('--t', '0');
+        return;
+      }
       p.el.style.width = w.toFixed(1) + 'px';
       p.el.style.setProperty('--t', t.toFixed(3));
       p.el.style.transform = 'translate3d(' + (cx - w / 2).toFixed(1) + 'px,' + (cy - h / 2 + lift).toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg)' + (grow < 1 ? ' scale(' + grow.toFixed(4) + ')' : '');
@@ -3219,13 +3291,15 @@ mo.observe(sec, { childList: true, subtree: true });
           if (currentLayout === targetLayout) return;
           if (activeTween) { var running = activeTween; activeTween = null; running.progress(1); running.kill(); } // finish a running switch first
           // a stopped Flip leaves the cards pinned (absolute, fixed size): hand them back to the grid
-          [].forEach.call(grid.querySelectorAll("[data-layout-grid-item]"), function (it) {
+          // cards still waiting for their scroll reveal (data-ds-rv) keep its inline opacity / transform: stripping them
+          // made the reveal start from GSAP's cached 4em with no fade, so after a switch the photos jumped (Denys 12.12)
+          [].forEach.call(grid.querySelectorAll("[data-layout-grid-item]:not([data-ds-rv])"), function (it) {
             ["position", "top", "left", "width", "height", "max-width", "max-height", "min-width", "min-height", "grid-area", "padding", "transition", "transform", "translate", "rotate", "scale"].forEach(function (p) { it.style.removeProperty(p); });
           });
           if (gsap) gsap.set(collection, { clearProps: "height" }); group.removeAttribute("data-transitioning");
           // cards Webflow has not revealed yet (they wait for their scroll-in) show at once: in the other layout they
           // move into view and would otherwise leave holes
-          [].forEach.call(grid.querySelectorAll("[data-layout-grid-item]"), function (it) {
+          [].forEach.call(grid.querySelectorAll("[data-layout-grid-item]:not([data-ds-rv])"), function (it) {
             var cs = getComputedStyle(it);
             if (cs.visibility === "hidden" || +cs.opacity < 1) { it.style.opacity = "1"; it.style.visibility = "visible"; it.style.transform = "none"; }
           });
@@ -3233,7 +3307,10 @@ mo.observe(sec, { childList: true, subtree: true });
             [].forEach.call(buttons, function (b) { var on = b === btn; b.classList.toggle(ACTIVE_CLASS, on); b.setAttribute("aria-pressed", String(on)); });
           }
           // every switch (Groß / Klein / Liste) takes the light FLIP: GSAP Flip on the cards froze Chrome (Denys 09.12)
-          activeTween = listGridSwitch(group, targetLayout, setButtons); return;
+          activeTween = listGridSwitch(group, targetLayout, setButtons);
+          // the new layout moves waiting cards up into view: they fade in through the queued reveal, as on first scroll
+          if (window.dsRevealKick) window.dsRevealKick();
+          return;
           if (!gsap || !Flip || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             group.setAttribute("data-layout-status", targetLayout); setButtons();
             if (window.dsLenis && window.dsLenis.resize) window.dsLenis.resize();
@@ -3306,6 +3383,7 @@ mo.observe(sec, { childList: true, subtree: true });
   // block is on screen, like the gallery photos. One rAF per scroll, only "translate" is written. Off for reduced motion.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   im.classList.add('ds-go-px');
+  if (window.dsSda && dsSda(box)) return; // Safari 26+/Chrome: CSS scroll timeline (wf-fixes.css), off the main thread (client 12.12)
   var ticking = false, AMT = 7; // % of the photo's own height each way (the 1.2 scale leaves ~8.3 %)
   function frame() {
     ticking = false;
@@ -3331,6 +3409,7 @@ mo.observe(sec, { childList: true, subtree: true });
   var cells = [].slice.call(document.querySelectorAll('.section.galery .wp-im-gal'));
   if (!cells.length) return;
   document.documentElement.classList.add('ds-gal-px');
+  if (window.dsSda && dsSda(cells)) return; // CSS scroll timeline (portfolio.css), off the main thread
   var ticking = false, AMT = .1;
   function frame() {
     ticking = false;
@@ -3354,6 +3433,7 @@ mo.observe(sec, { childList: true, subtree: true });
 (function () {
   var im = document.querySelector('#book > .cont-new.form > .wp-im-form');
   if (!im || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.dsSda && dsSda(im)) return; // CSS scroll timeline (kontakt.css), off the main thread
   var tick = false;
   function frame() {
     tick = false;
@@ -3501,6 +3581,51 @@ mo.observe(sec, { childList: true, subtree: true });
   all.sort(function (a, b) { return a.at - b.at; });
   var end = mask.querySelector('.w-slide:last-of-type ~ :not(.w-slide)');
   all.forEach(function (x) { mask.insertBefore(x.s, end); });
+})();
+
+// Club-Karte benefit cards below 992px (client via Denys 12.12): no running row; a swipe row (club.css) with
+// prev/next arrows that step one card. The loop copies Webflow added (same text as an earlier card) are marked
+// .ds-rail-dup and hidden there. Above 991px nothing changes.
+(function () {
+  var row = document.querySelector('.section-club .stroke');
+  if (!row) return;
+  var seen = {}, cards = [];
+  [].forEach.call(row.children, function (c) {
+    if (!c.classList.contains('card-stroke')) return;
+    var k = c.textContent.replace(/\s+/g, ' ').trim();
+    if (seen[k]) { c.classList.add('ds-rail-dup'); c.setAttribute('aria-hidden', 'true'); } else { seen[k] = 1; cards.push(c); }
+  });
+  if (cards.length < 2) return;
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  var nav = document.createElement('div');
+  nav.className = 'ds-rail-nav';
+  nav.innerHTML = ['prev', 'next'].map(function (d) {
+    return '<button type="button" class="ds-panel__step ds-panel__step--' + d + '" aria-label="' +
+      (d === 'prev' ? (en ? 'Previous' : 'Zurück') : (en ? 'Next' : 'Weiter')) + '"></button>';
+  }).join('');
+  row.parentNode.insertBefore(nav, row.nextSibling);
+  var bp = nav.firstChild, bn = nav.lastChild;
+  function at() { // index of the card that sits at the gutter now
+    var pad = parseFloat(getComputedStyle(row).paddingLeft) || 0, x = row.getBoundingClientRect().left + pad, best = 0, d = 1e9;
+    cards.forEach(function (c, i) { var v = Math.abs(c.getBoundingClientRect().left - x); if (v < d) { d = v; best = i; } });
+    return best;
+  }
+  function upd() {
+    var max = row.scrollWidth - row.clientWidth;
+    bp.disabled = row.scrollLeft <= 2;
+    bn.disabled = row.scrollLeft >= max - 2;
+  }
+  function go(d) {
+    var i = Math.max(0, Math.min(cards.length - 1, at() + d));
+    var pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+    row.scrollTo({ left: row.scrollLeft + cards[i].getBoundingClientRect().left - row.getBoundingClientRect().left - pad, behavior: 'smooth' });
+  }
+  bp.addEventListener('click', function () { go(-1); });
+  bn.addEventListener('click', function () { go(1); });
+  var t = 0;
+  row.addEventListener('scroll', function () { if (!t) t = requestAnimationFrame(function () { t = 0; upd(); }); }, { passive: true });
+  addEventListener('resize', upd);
+  upd();
 })();
 
 // Training packages + club cards (Denys 12.12): their red fill is the class .is-on, not :hover, so touch gets the same state.
@@ -3687,7 +3812,7 @@ mo.observe(sec, { childList: true, subtree: true });
   function req() { if (!tick) { tick = true; requestAnimationFrame(frame); } }
   function init() {
     boxes = [].slice.call(document.querySelectorAll('.slider.about'));
-    if (!boxes.length) return;
+    if (!boxes.length || (window.dsSda && dsSda(boxes))) return; // CSS scroll timeline (wf-fixes.css), off the main thread
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
@@ -3736,6 +3861,19 @@ mo.observe(sec, { childList: true, subtree: true });
   if (pt.addEventListener) pt.addEventListener('change', pick); else if (pt.addListener) pt.addListener(pick);
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }).observe(bg);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+})();
+
+// Groß / Klein / Liste below 992px (Denys 12.12): Klein is hidden there (same grid as Groß, only without descriptions).
+// If the page is narrowed to <992 while Klein is on, switch that grid back to Groß.
+(function () {
+  var mq = window.matchMedia('(max-width: 991px)');
+  function fix() {
+    if (!mq.matches) return;
+    [].forEach.call(document.querySelectorAll('[data-layout-group][data-layout-status="small"]'), function (g) {
+      var b = g.querySelector('[data-layout-button="large"]'); if (b) b.click();
+    });
+  }
+  if (mq.addEventListener) mq.addEventListener('change', fix); else if (mq.addListener) mq.addListener(fix);
 })();
 
 // Denys 12.12: the open phone menu is marked on <html> as .ds-nav-open (set the moment Webflow flips the burger's w--open).
