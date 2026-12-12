@@ -1838,12 +1838,12 @@ html:root { font-size: clamp(14px, max(min(4.1026vw, 16px), calc(10px + .4167vw)
   }
   .header-2026 .wp-nav-menu .wp-drop-nav a.button:is(a, #ds-x) { display: none; }
   /* language inside the open menu, under the links */
-  .header-2026:has(.burger.w--open) .wp-lang:is(.wp-lang, #ds-x) {
+  html.ds-nav-open.ds-nav-open .header-2026 .wp-lang:is(.wp-lang, #ds-x) {
     display: flex; position: fixed; left: var(--ds-gutter); bottom: 2rem; z-index: 2; gap: .75rem; height: auto; padding: 0; border: 0; background: none;
   }
-  .header-2026:has(.burger.w--open) .wp-lang .link-lang:is(.link-lang, #ds-x) { height: auto; font-size: .875rem; }
-  html:has(.header-2026 .burger.w--open) { overflow: hidden; }
-  html:has(.header-2026 .burger.w--open) :is(.fixed-arrow, .wrapper-close, .fixed-button, .ds-back) { opacity: 0 !important; pointer-events: none !important; }
+  html.ds-nav-open.ds-nav-open .header-2026 .wp-lang .link-lang:is(.link-lang, #ds-x) { height: auto; font-size: .875rem; }
+  html.ds-nav-open.ds-nav-open.ds-nav-open { overflow: hidden; }
+  html.ds-nav-open.ds-nav-open.ds-nav-open :is(.fixed-arrow, .wrapper-close, .fixed-button, .ds-back) { opacity: 0 !important; pointer-events: none !important; }
 }
 @media screen and (max-width: 991px) {
   .header-2026 .wp-nav-menu:is(div, #ds-x) { padding: 0; }
@@ -1857,17 +1857,17 @@ html:root { font-size: clamp(14px, max(min(4.1026vw, 16px), calc(10px + .4167vw)
   .header-2026 .wp-nav-menu .arrow-drop::before { content: none; }
 }
 @media screen and (max-width: 991px) {
-  .header-2026:has(.burger.w--open) .wp-lang :is(.link-lang, div):is(.link-lang, div, #ds-x) { color: var(--c-white-dim); }
-  .header-2026:has(.burger.w--open) .wp-lang .link-lang:is(.ds-current, .w--current):is(.link-lang, #ds-x) { color: var(--c-white); }
+  html.ds-nav-open.ds-nav-open .header-2026 .wp-lang :is(.link-lang, div):is(.link-lang, div, #ds-x) { color: var(--c-white-dim); }
+  html.ds-nav-open.ds-nav-open .header-2026 .wp-lang .link-lang:is(.ds-current, .w--current):is(.link-lang, #ds-x) { color: var(--c-white); }
   .header-2026 .wp-nav-menu > .wp-link-nav > .link-nav:is(.link-nav, #ds-x),
   .header-2026 .wp-nav-menu > .wp-link-nav .drop-link > .link-nav:is(.link-nav, #ds-x) { line-height: 1.75rem; }
 }
 @media screen and (max-width: 991px) {
   /* the site's own embed paints the language black for its old white menu: our menu is black */
-  .header-2026:has(.w-nav-button.w--open) .wp-lang:is(.wp-lang, #ds-x) :is(a, div, .link-lang) { color: var(--c-white-dim) !important; }
-  .header-2026:has(.w-nav-button.w--open) .wp-lang:is(.wp-lang, #ds-x) :is(a, .link-lang):is(.ds-current, .w--current) { color: var(--c-white) !important; }
+  html.ds-nav-open.ds-nav-open .header-2026 .wp-lang:is(.wp-lang, #ds-x) :is(a, div, .link-lang) { color: var(--c-white-dim) !important; }
+  html.ds-nav-open.ds-nav-open .header-2026 .wp-lang:is(.wp-lang, #ds-x) :is(a, .link-lang):is(.ds-current, .w--current) { color: var(--c-white) !important; }
   /* language sits in the bar, between logo and the booking button, while the menu is open */
-  .header-2026:has(.burger.w--open) .wp-lang:is(.wp-lang, #ds-x) { position: static; display: flex; align-items: center; gap: .5rem; height: 2.75rem; margin-right: .25rem; }
+  html.ds-nav-open.ds-nav-open .header-2026 .wp-lang:is(.wp-lang, #ds-x) { position: static; display: flex; align-items: center; gap: .5rem; height: 2.75rem; margin-right: .25rem; }
 }
 
 /* ---------- Mobile: shared rhythm ---------- */
@@ -3596,15 +3596,15 @@ html.ds-over-red .header-2026 a.button.hidden-m:is(a, #ds-x) > div:is(div, #ds-x
 
 /* ===== Коли меню відкрите ===== */
 /* Контейнер стає прозорим, але дочірні елементи (лого, кнопки, бургер) залишаються поверх overlay */
-.header-2026:has(.w-nav-button.w--open) .cont-header {
+html.ds-nav-open.ds-nav-open .header-2026 .cont-header {
   background-color: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
 }
 
 /* Мовні лінки стають чорними */
-.header-2026:has(.w-nav-button.w--open) .wp-lang a,
-.header-2026:has(.w-nav-button.w--open) .wp-lang .link-lang {
+html.ds-nav-open.ds-nav-open .header-2026 .wp-lang a,
+html.ds-nav-open.ds-nav-open .header-2026 .wp-lang .link-lang {
   color: #000 !important;
 }
 
