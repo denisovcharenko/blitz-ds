@@ -3496,6 +3496,34 @@ mo.observe(sec, { childList: true, subtree: true });
   all.forEach(function (x) { mask.insertBefore(x.s, end); });
 })();
 
+// Training packages + club cards (Denys 12.12): their red fill is the class .is-on, not :hover, so touch gets the same state.
+// Mouse: on while the pointer is over the card. Touch/pen: a tap turns the card red (others go back), a second tap,
+// a tap outside or scrolling the card off screen turns it back. Same .4s sheet animation both ways (global.css).
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.ds-tier, .section-club .card-stroke'));
+  if (!cards.length) return;
+  function set(el, on) { if (el.classList.contains('is-on') !== on) { el.classList.toggle('is-on', on); dispatchEvent(new Event('ds-cardon')); } }
+  var down = null;
+  cards.forEach(function (el) {
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') set(el, true); });
+    el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') set(el, false); });
+    el.addEventListener('pointerdown', function (e) { down = e.pointerType === 'mouse' ? null : { el: el, x: e.clientX, y: e.clientY }; });
+    el.addEventListener('pointerup', function (e) {
+      if (!down || down.el !== el || Math.abs(e.clientX - down.x) > 10 || Math.abs(e.clientY - down.y) > 10) return; // a swipe is a scroll, not a tap
+      var on = !el.classList.contains('is-on');
+      cards.forEach(function (c) { if (c !== el) set(c, false); });
+      set(el, on); down = null;
+    });
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' && !e.target.closest('.ds-tier, .section-club .card-stroke')) cards.forEach(function (c) { set(c, false); });
+  }, { passive: true });
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (!x.isIntersecting) set(x.target, false); }); });
+    cards.forEach(function (el) { io.observe(el); });
+  }
+})();
+
 // Booking button over a red card (Denys 08.12): html gets ds-over-red, global.css turns the button black
 (function () {
   var b = document.querySelector('.header-2026 a.button.hidden-m'), t = 0;
@@ -3506,11 +3534,11 @@ mo.observe(sec, { childList: true, subtree: true });
     t = 0;
     var r = b.getBoundingClientRect();
     function over(el) { var c = el.getBoundingClientRect(); return r.width > 0 && c.top < r.bottom && c.bottom > r.top && c.left < r.right && c.right > r.left; }
-    var on = [].some.call(red, over) || [].some.call(hov, function (el) { return el.matches(':hover') && over(el); });
+    var on = [].some.call(red, over) || [].some.call(hov, function (el) { return el.classList.contains('is-on') && over(el); });
     document.documentElement.classList.toggle('ds-over-red', on);
   }
   function req() { if (!t) t = requestAnimationFrame(check); }
-  [].forEach.call(hov, function (el) { el.addEventListener('mouseenter', req); el.addEventListener('mouseleave', req); });
+  addEventListener('ds-cardon', req);
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); req();
 })();
 

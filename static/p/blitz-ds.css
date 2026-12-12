@@ -3485,10 +3485,13 @@ html[data-rv="b"] .wp-h-rev.ds-sec-title > .wp-p-rev:is(div, #ds-k):is(div, #ds-
   transition: color var(--dur, .4s) cubic-bezier(.4, 0, .2, 1), border-color var(--dur, .4s) cubic-bezier(.4, 0, .2, 1);
 }
 @media (hover: hover) {
-  :is(.ds-tier, .card-promotion, .card-promotion-red, .card-promotion-white, .page-bl .card-blog, .section-club .card-stroke):hover:is(a, div, #ds-k):is(a, div, #ds-k):is(a, div, #ds-k) { background-size: 100% 100%; }
+  :is(.card-promotion, .card-promotion-red, .card-promotion-white, .page-bl .card-blog):hover:is(a, div, #ds-k):is(a, div, #ds-k):is(a, div, #ds-k) { background-size: 100% 100%; }
 }
+/* training packages + club cards are not links: their red state is a class (.is-on), set on mouse hover and on tap (global.js), so phones get the same fill (Denys 12.12) */
+:is(.ds-tier, .section-club .card-stroke) { -webkit-tap-highlight-color: transparent; }
+:is(.ds-tier, .section-club .card-stroke).is-on:is(a, div, #ds-k):is(a, div, #ds-k):is(a, div, #ds-k) { background-size: 100% 100%; }
 /* the card's own colour stays under the sheet */
-.ds-tier:hover:is(div, #ds-k):is(div, #ds-k):is(div, #ds-k) { transform: none; background-color: var(--ds-surface); }
+.ds-tier.is-on:is(div, #ds-k):is(div, #ds-k):is(div, #ds-k) { transform: none; background-color: var(--ds-surface); }
 .card-promotion:is(a, #ds-k):is(a, #ds-k):is(a, #ds-k):is(a, #ds-k), .page-bl .cms-list > .w-dyn-item:nth-child(3n + 1) .card-blog:is(div, #ds-k):is(div, #ds-k):is(div, #ds-k) { --cf: #2c2c2c; }
 .card-promotion-red:is(a, #ds-k):is(a, #ds-k):is(a, #ds-k):is(a, #ds-k), .page-bl .cms-list > .w-dyn-item:nth-child(3n + 2) .card-blog:is(div, #ds-k):is(div, #ds-k):is(div, #ds-k) { --cf: var(--ds-accent-hover); }
 .card-promotion-white:is(a, #ds-k):is(a, #ds-k):is(a, #ds-k):is(a, #ds-k), .page-bl .cms-list > .w-dyn-item:nth-child(3n) .card-blog:is(div, #ds-k):is(div, #ds-k):is(div, #ds-k) { --cf: #cfcfcf; }
@@ -3498,12 +3501,12 @@ html[data-rv="b"] .wp-h-rev.ds-sec-title > .wp-p-rev:is(div, #ds-k):is(div, #ds-
 /* text on the sheet */
 .section-promotions .card-promotion-white:hover :is(.wrapper-paragraph-card-promotion, .wrapper-paragraph-card-promotion *):is(*, #ds-k):is(*, #ds-k) { color: var(--c-ink) !important; }
 .section-promotions :is(.card-promotion, .card-promotion-red):hover :is(.wrapper-paragraph-card-promotion, .wrapper-paragraph-card-promotion *):is(*, #ds-k):is(*, #ds-k) { color: #fff !important; }
-.section-club .card-stroke:hover :is(.text-size-18, .wrapper-name-card > div):is(div, #ds-k):is(div, #ds-k) { color: #fff !important; }
+.section-club .card-stroke.is-on :is(.text-size-18, .wrapper-name-card > div):is(div, #ds-k):is(div, #ds-k) { color: #fff !important; }
 .page-bl .cms-list > .w-dyn-item:nth-child(3n + 1) .card-blog:hover:is(div, #ds-k) { --card-bg: #161616; --card-soft: rgb(255 255 255 / .85); }
 .page-bl .cms-list > .w-dyn-item:nth-child(3n + 2) .card-blog:hover:is(div, #ds-k) { --card-bg: var(--ds-accent); --card-soft: #fff; }
 .page-bl .cms-list > .w-dyn-item:nth-child(3n) .card-blog:hover:is(div, #ds-k) { --card-bg: #ececec; --card-soft: #111; }
 /* the cursor dot: white on the red ones (black on the training cards, service.css) */
-body:has(:is(.page-bl .w-dyn-item:nth-child(3n + 2) .card-blog, .section-club .card-stroke):hover) .ds-dot:not(.is-close) { background-color: #fff; border-color: #fff; }
+body:has(:is(.page-bl .w-dyn-item:nth-child(3n + 2) .card-blog:hover, .section-club .card-stroke.is-on)) .ds-dot:not(.is-close) { background-color: #fff; border-color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   :is(.ds-tier, .card-promotion, .card-promotion-red, .card-promotion-white, .page-bl .card-blog, .section-club .card-stroke):is(a, div, #ds-k):is(a, div, #ds-k):is(a, div, #ds-k) { --cf-t: 0s; }
 }
