@@ -199,3 +199,10 @@
 
 /* Form card, Denys 07.12 21:38: 28px inside on every side, desktop */
 @media screen and (min-width: 992px) { .cont-new.form .wp-form:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { padding: 28px; } }
+
+/* "Schreib uns" photo parallax on the page's scroll timeline (client 12.12, phone lag): ±12 % of the block (= 9.231 % of the
+   130 % layer). Ranges from dsSda (blitz-ds.js). */
+@keyframes ds-form-px { from { transform: translate3d(0, 9.231%, 0); } to { transform: translate3d(0, -9.231%, 0); } }
+@supports (animation-timeline: scroll(root block)) {
+  #book > .cont-new.form > .wp-im-form.ds-sda::before { animation: ds-form-px 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) var(--ds-c1); }
+}
