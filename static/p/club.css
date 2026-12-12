@@ -150,3 +150,12 @@
   .ds-rail-nav { display: flex; gap: .5rem; margin-top: var(--ds-space-3); padding: 0 var(--ds-gutter); }
   .ds-rail-nav .ds-panel__step:disabled { opacity: .35; cursor: default; pointer-events: none; }
 }
+
+/* Denys 12.12: empty black band under the hero. The old Webflow margin on the first benefits section (25.64vw on phones,
+   6.51vw on desktop) sat on top of the DS padding, so hero text → «Über die Karte» was ~230px on a phone and ~310px
+   on desktop. The margin goes; the gap is now the hero's bottom padding + the section's top padding, the same rhythm as
+   the other service pages (hero → next section ≈ 120px phone, ≈ 185px desktop). */
+.section-club.stroke:is(section, #ds-x):is(section, #ds-x) { margin-top: 0; }
+@media screen and (min-width: 992px) {
+  .section-club.stroke:is(.stroke, #ds-x):is(.stroke, #ds-x) { padding-top: 5rem; }
+}
