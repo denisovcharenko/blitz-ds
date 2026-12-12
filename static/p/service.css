@@ -389,7 +389,7 @@
   background: var(--ds-surface); color: var(--inner-muted); font-size: var(--ds-fs-sm); line-height: var(--ds-lh-sm);
   transition: transform var(--ds-dur) var(--ds-ease), border-color var(--ds-dur) var(--ds-ease), background-color var(--ds-dur) var(--ds-ease);
 }
-.ds-tier:hover { transform: translateY(-6px); border-color: var(--ds-accent-on-dark); background: #161616; }
+.ds-tier.is-on { transform: translateY(-6px); border-color: var(--ds-accent-on-dark); background: #161616; }
 .ds-tier > .text-size-60 { margin: 0 0 var(--ds-space-2); color: var(--ds-white); font-size: var(--ds-fs-h4); line-height: var(--ds-lh-h4); font-weight: 600; }
 .ds-tier-lessons { margin: 0 0 var(--ds-space-3); }
 .ds-tier-bar, .ds-tier-legend { --t: rgb(255 255 255 / .5); /* alpha .5: the light-box fixer in global.js skips it */ --p: var(--ds-accent-on-dark); }
@@ -397,12 +397,12 @@
 .ds-tier-bar span { width: 12px; height: 12px; border-radius: 2px; transform-origin: bottom; transition: transform var(--ds-dur) var(--ds-ease); }
 .ds-tier-bar .ds-t, .ds-tier-legend .ds-t { background: var(--t); }
 .ds-tier-bar .ds-p, .ds-tier-legend .ds-p { background: var(--p); }
-.ds-tier:hover .ds-tier-bar span { transform: scaleY(1.35); }
+.ds-tier.is-on .ds-tier-bar span { transform: scaleY(1.35); }
 .ds-tier .txt-price {
   margin: var(--ds-space-6) 0 var(--ds-space-4); padding-bottom: var(--ds-space-4); border-bottom: 1px solid var(--ds-line-subtle);
   color: var(--ds-white); font-size: var(--ds-fs-h3); line-height: 1; font-weight: 600; text-decoration: none; transition: color var(--ds-dur) var(--ds-ease);
 }
-.ds-tier:hover .txt-price { color: var(--ds-accent-on-dark); }
+.ds-tier.is-on .txt-price { color: var(--ds-accent-on-dark); }
 .ds-tier-label { margin-bottom: var(--ds-space-2); color: var(--ds-white); font-size: var(--ds-fs-xs); text-transform: uppercase; letter-spacing: .06em; }
 .ds-tier-list { margin: 0 0 var(--ds-space-4); padding: 0; list-style: none; }
 .ds-tier-list li { position: relative; padding-left: var(--ds-space-4); margin-bottom: var(--ds-space-1); }
@@ -420,9 +420,9 @@
 @media screen and (max-width: 767px) {
   .ds-tier-grid { grid-template-columns: minmax(0, 1fr); }
   .ds-offer { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-3); padding: var(--ds-space-6); }
-  .ds-tier:hover { transform: none; }
+  .ds-tier.is-on { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .ds-tier, .ds-tier-bar span { transition: none; } .ds-tier:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ds-tier, .ds-tier-bar span { transition: none; } .ds-tier.is-on { transform: none; } }
 
 /* ---------- One artist: heading on the left, the card on the right, name and button under the photo ---------- */
 .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) {
@@ -673,12 +673,12 @@
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13'/%3E%3Cpath d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/%3E%3Cpath d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .ds-tier:is(div, #ds-x):is(div, #ds-x) { border-color: transparent; transition: transform var(--ds-dur) var(--ds-ease), background-color var(--ds-dur) var(--ds-ease), color var(--ds-dur) var(--ds-ease); }
-.ds-tier:hover:is(div, #ds-x):is(div, #ds-x) { border-color: transparent; background-color: var(--ds-accent); color: var(--c-white); }
-.ds-tier:hover :is(.text-size-60, .ds-tier-lessons, .ds-tier-label, .ds-tier-list li, .txt-price):is(*, #ds-x):is(*, #ds-x) { color: var(--c-white) !important; }
-.ds-tier:hover .txt-price:is(div, #ds-x):is(div, #ds-x) { border-bottom-color: rgb(255 255 255 / .4); }
-.ds-tier:hover .ds-tier-list li::before { background: var(--c-white); }
-.ds-tier:hover .ds-tier-bar .ds-p:is(span, #ds-x):is(span, #ds-x) { background: var(--c-black) !important; }
-.ds-tier:hover .ds-tier-bar .ds-t:is(span, #ds-x):is(span, #ds-x):is(span, #ds-x) { background: var(--c-white) !important; }
+.ds-tier.is-on:is(div, #ds-x):is(div, #ds-x) { border-color: transparent; background-color: var(--ds-accent); color: var(--c-white); }
+.ds-tier.is-on :is(.text-size-60, .ds-tier-lessons, .ds-tier-label, .ds-tier-list li, .txt-price):is(*, #ds-x):is(*, #ds-x) { color: var(--c-white) !important; }
+.ds-tier.is-on .txt-price:is(div, #ds-x):is(div, #ds-x) { border-bottom-color: rgb(255 255 255 / .4); }
+.ds-tier.is-on .ds-tier-list li::before { background: var(--c-white); }
+.ds-tier.is-on .ds-tier-bar .ds-p:is(span, #ds-x):is(span, #ds-x) { background: var(--c-black) !important; }
+.ds-tier.is-on .ds-tier-bar .ds-t:is(span, #ds-x):is(span, #ds-x):is(span, #ds-x) { background: var(--c-white) !important; }
 
 /* Denys 06.12 fluid T10: one artist ("Tätowierer, die diesen Service anbieten", cover-up / Ausbildung) below 992.
    The shared mobile rule (global.css) stacked it into one full-width column, so on tablets the single portrait was taller
@@ -754,7 +754,7 @@
 .ds-tier .ds-tier-bar:is(div, #ds-x):is(div, #ds-x) { margin-top: 8px; }
 .ds-tier .ds-tier-bar span:is(span, #ds-x):is(span, #ds-x) { flex: none; transform: none; transition: none; }
 /* The cursor dot was red on the red card and the red offer, so it ate letters: black there. */
-body:has(:is(.ds-tier, .ds-offer):hover):not(:has(.ds-offer a.button:hover)) .ds-dot:not(.is-close) { background-color: #000; border-color: #000; }
+body:has(:is(.ds-tier.is-on, .ds-offer:hover)):not(:has(.ds-offer a.button:hover)) .ds-dot:not(.is-close) { background-color: #000; border-color: #000; }
 /* Header over the red offer: "All services" stays in the hero instead of riding over the offer (as on phones);
    the booking button is black while it passes over the offer (class from leistungen.js). */
 @media screen and (min-width: 992px) {
@@ -785,7 +785,7 @@ html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-colo
    Webflow: on card hover, box-shadow 0 0 0 6px white and radius 0 on the plate; overflow hidden on the card. */
 .ds-tier:has(> .ds-tier-perk):is(div, #ds-x):is(div, #ds-x) { clip-path: inset(0 round var(--ds-radius)); }
 .ds-tier > .ds-tier-perk:is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { box-shadow: 0 0 0 0 var(--ds-white); transition: box-shadow var(--dur, .4s) cubic-bezier(.4, 0, .2, 1), border-radius var(--dur, .4s) cubic-bezier(.4, 0, .2, 1); }
-.ds-tier:hover > .ds-tier-perk:is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { box-shadow: 0 0 0 6px var(--ds-white); border-radius: 0 !important; }
+.ds-tier.is-on > .ds-tier-perk:is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { box-shadow: 0 0 0 6px var(--ds-white); border-radius: 0 !important; }
 @media (prefers-reduced-motion: reduce) { .ds-tier > .ds-tier-perk:is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { transition: none; } }
 
 /* Training offer bar, Denys 08.12 00:01: the text 3 columns wide, desktop */
