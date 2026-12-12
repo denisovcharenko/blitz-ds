@@ -1422,3 +1422,19 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
 
 /* Works block heading, Denys 08.12 00:08: 7 columns wide, desktop */
 @media screen and (min-width: 992px) { .section-case .wrapper-heading-case:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { width: var(--span-7); max-width: none; } }
+
+/* Works mosaic on the page's scroll timeline (client 12.12: tiles lagged on a phone at normal scroll speed). Same motion and
+   ranges as the home.js fallback: tiles settle while the mosaic's top goes from the screen bottom to 40% of the screen, then the
+   photos slide in their frames until the mosaic has left. --ds-c0/--ds-c1/--ds-vh come from dsSda (blitz-ds.js).
+   Compositor only: transform, opacity, translate. */
+@keyframes ds-mos-in {
+  from { transform: translate(calc(var(--dx) * var(--k) * 1px), calc(var(--dy) * var(--k) * 1px)) rotate(calc(var(--r) * 1deg)) scale(.7); opacity: .1; }
+  to { transform: translate(0px, 0px) rotate(0deg) scale(1); opacity: 1; }
+}
+@keyframes ds-mos-px { from { translate: 0 calc(-100% * var(--a) / (1 + var(--a))); } to { translate: 0 0; } }
+@supports (animation-timeline: scroll(root block)) {
+  .ds-mos.ds-sda { --k: 1; }
+  @media (max-width: 767px) { .ds-mos.ds-sda { --k: .4; } }
+  .ds-mos.ds-sda > * { animation: ds-mos-in 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) calc(var(--ds-c0) + .6 * var(--ds-vh)); }
+  .ds-mos.ds-sda.ds-mos-px img { animation: ds-mos-px 1ms linear both; animation-timeline: scroll(root block); animation-range: calc(var(--ds-c0) + .6 * var(--ds-vh)) var(--ds-c1); }
+}
