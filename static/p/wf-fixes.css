@@ -377,6 +377,7 @@ body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; hei
 @supports (animation-timeline: scroll(root block)) {
   .slider.about.ds-sda .wrapper-image-slide > img { animation: ds-plx-studio 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) var(--ds-c1); }
   .ds-go-vid.ds-sda img.ds-go-px { animation: ds-plx-go 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) var(--ds-c1); }
+}
 /* Denys 12.12 (iPhone): below 992px every side sheet (artist / team / blog) fills the whole screen, so its 1px left
    border was a stray grey line down the left edge. The border only separates a sheet that leaves page visible beside it. */
 @media screen and (max-width: 991px) { .ds-panel .ds-panel__sheet:is(*, #ds-x) { border-left: 0; } }
