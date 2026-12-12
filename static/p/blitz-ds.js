@@ -3496,6 +3496,51 @@ mo.observe(sec, { childList: true, subtree: true });
   all.forEach(function (x) { mask.insertBefore(x.s, end); });
 })();
 
+// Club-Karte benefit cards below 992px (client via Denys 12.12): no running row; a swipe row (club.css) with
+// prev/next arrows that step one card. The loop copies Webflow added (same text as an earlier card) are marked
+// .ds-rail-dup and hidden there. Above 991px nothing changes.
+(function () {
+  var row = document.querySelector('.section-club .stroke');
+  if (!row) return;
+  var seen = {}, cards = [];
+  [].forEach.call(row.children, function (c) {
+    if (!c.classList.contains('card-stroke')) return;
+    var k = c.textContent.replace(/\s+/g, ' ').trim();
+    if (seen[k]) { c.classList.add('ds-rail-dup'); c.setAttribute('aria-hidden', 'true'); } else { seen[k] = 1; cards.push(c); }
+  });
+  if (cards.length < 2) return;
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  var nav = document.createElement('div');
+  nav.className = 'ds-rail-nav';
+  nav.innerHTML = ['prev', 'next'].map(function (d) {
+    return '<button type="button" class="ds-panel__step ds-panel__step--' + d + '" aria-label="' +
+      (d === 'prev' ? (en ? 'Previous' : 'Zurück') : (en ? 'Next' : 'Weiter')) + '"></button>';
+  }).join('');
+  row.parentNode.insertBefore(nav, row.nextSibling);
+  var bp = nav.firstChild, bn = nav.lastChild;
+  function at() { // index of the card that sits at the gutter now
+    var pad = parseFloat(getComputedStyle(row).paddingLeft) || 0, x = row.getBoundingClientRect().left + pad, best = 0, d = 1e9;
+    cards.forEach(function (c, i) { var v = Math.abs(c.getBoundingClientRect().left - x); if (v < d) { d = v; best = i; } });
+    return best;
+  }
+  function upd() {
+    var max = row.scrollWidth - row.clientWidth;
+    bp.disabled = row.scrollLeft <= 2;
+    bn.disabled = row.scrollLeft >= max - 2;
+  }
+  function go(d) {
+    var i = Math.max(0, Math.min(cards.length - 1, at() + d));
+    var pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+    row.scrollTo({ left: row.scrollLeft + cards[i].getBoundingClientRect().left - row.getBoundingClientRect().left - pad, behavior: 'smooth' });
+  }
+  bp.addEventListener('click', function () { go(-1); });
+  bn.addEventListener('click', function () { go(1); });
+  var t = 0;
+  row.addEventListener('scroll', function () { if (!t) t = requestAnimationFrame(function () { t = 0; upd(); }); }, { passive: true });
+  addEventListener('resize', upd);
+  upd();
+})();
+
 // Training packages + club cards (Denys 12.12): their red fill is the class .is-on, not :hover, so touch gets the same state.
 // Mouse: on while the pointer is over the card. Touch/pen: a tap turns the card red (others go back), a second tap,
 // a tap outside or scrolling the card off screen turns it back. Same .4s sheet animation both ways (global.css).
