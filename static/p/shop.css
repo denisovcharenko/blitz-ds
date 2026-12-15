@@ -160,3 +160,26 @@ body:has(.section.hero-shop) .header-2026 .cont-but-nav a.button:hover .arrow { 
 :is(.wp-but-buy, .wp-text-sec) a.button:is(.wp-but-buy > a, .ds-buy):is(:hover, :focus-visible) :is(.main-button, .wp-text-but):is(div, #ds-x) {
   background-color: transparent !important; border-color: var(--ds-line-on-dark) !important; color: var(--ds-white) !important;
 }
+
+/* ---------- Shop CTA (Denys, 2026-12-15, variant 2 of 5): under the catalogue the button itself carries the sentence,
+   full width, white label + arrow tile like the site's two-part buttons (inner bottom corners square, all inner corners on hover).
+   Markup: .ds-shc after .wp-but-buy in shop/ and en/shop/; the original Buy Now stays in the markup (global.js copies it
+   next to the heading) and is hidden here. In Webflow: replace the Buy Now block with this one. ---------- */
+.cont-new > .wp-but-buy:has(+ .ds-shc) { display: none; }
+.ds-shc { display: flex; width: 100%; box-sizing: border-box; }
+.ds-shc__wa { flex: none; width: 1.25em; height: 1.25em; }
+.ds-shc__btn { display: flex; align-items: stretch; gap: 2px; width: 100%; min-height: 5.5rem; color: var(--c-ink); text-decoration: none; font-size: var(--ds-fs-h4); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; transition: gap var(--ds-dur) var(--ds-ease); }
+.ds-shc__lab, .ds-shc__tile { display: flex; align-items: center; background: var(--ds-white); border-radius: var(--ds-radius); transition: background-color var(--ds-dur) var(--ds-ease), color var(--ds-dur) var(--ds-ease), border-radius var(--ds-dur) var(--ds-ease); }
+.ds-shc__lab { flex: 1 1 auto; gap: .625rem; padding: 0 var(--ds-space-8); border-bottom-right-radius: 0; }
+.ds-shc__tile { flex: none; justify-content: center; width: 5.5rem; border-bottom-left-radius: 0; }
+.ds-shc__ar { width: 1.5rem; height: 1.5rem; transition: transform var(--ds-dur) var(--ds-ease); }
+.ds-shc__btn:is(:hover, :focus-visible) { gap: 1px; }
+.ds-shc__btn:is(:hover, :focus-visible) .ds-shc__lab { border-top-right-radius: 0; }
+.ds-shc__btn:is(:hover, :focus-visible) .ds-shc__tile { border-top-left-radius: 0; }
+.ds-shc__btn:is(:hover, :focus-visible) :is(.ds-shc__lab, .ds-shc__tile) { background: var(--c-black); color: var(--ds-white); }
+.ds-shc__btn:is(:hover, :focus-visible) .ds-shc__ar { transform: translate(2px, -2px); }
+@media screen and (max-width: 767px) {
+  .ds-shc__btn { min-height: 4.5rem; font-size: var(--ds-fs-body); }
+  .ds-shc__lab { padding: 0 var(--ds-space-6); }
+  .ds-shc__tile { width: 4.5rem; }
+}.cont-new > .wp-but-buy:has(+ .w-embed > .ds-shc) { display: none; } /* before wf-pre unwraps the Webflow embed */
