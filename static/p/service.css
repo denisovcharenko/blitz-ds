@@ -425,13 +425,13 @@
 @media (prefers-reduced-motion: reduce) { .ds-tier, .ds-tier-bar span { transition: none; } .ds-tier.is-on { transform: none; } }
 
 /* ---------- One artist: heading on the left, the card on the right, name and button under the photo ---------- */
-.section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) {
+.section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
   gap: var(--ds-space-6) clamp(2rem, 6vw, 6rem);
   align-items: end;
 }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team {
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team {
   min-height: 0;
   justify-content: flex-start;
   gap: 0;
@@ -441,10 +441,10 @@
   padding: 0;
   background-color: var(--ds-surface);
 }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team { position: relative; inset: auto; z-index: auto; width: 100%; aspect-ratio: 4 / 5; height: auto; overflow: hidden; }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team img { width: 100%; height: 100%; object-fit: cover; }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .cont-text-card-team { position: static; flex: none; height: auto; justify-content: flex-start; align-items: stretch; gap: var(--ds-space-3); padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-4); background: none; }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .button { width: 100%; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .bg-card-team { position: relative; inset: auto; z-index: auto; width: 100%; aspect-ratio: 4 / 5; height: auto; overflow: hidden; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .bg-card-team img { width: 100%; height: 100%; object-fit: cover; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .cont-text-card-team { position: static; flex: none; height: auto; justify-content: flex-start; align-items: stretch; gap: var(--ds-space-3); padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-4); background: none; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .button { width: 100%; }
 @media screen and (max-width: 767px) {
   .section.red.gl-pad > .cont-new.gap-24:has(> .card-team) { grid-template-columns: minmax(0, 1fr); }
 }
@@ -548,18 +548,18 @@
    width and fades into black on its left edge (the soft transition the client likes); the heading sits on the left over
    the fade, name and role under the photo. In Webflow: grid 42 % / 58 %, image 4:3 with a left-to-right gradient overlay. */
 @media screen and (min-width: 992px) {
-  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) {
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) {
     grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); column-gap: 0; align-items: end;
   }
-  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) > div:first-child { position: relative; z-index: 1; padding-bottom: var(--ds-space-16); margin-right: 0; padding-right: var(--ds-space-8); }
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) > div:first-child { position: relative; z-index: 1; padding-bottom: var(--ds-space-16); margin-right: 0; padding-right: var(--ds-space-8); }
   /* QA 29: the heading must end before the photo (no text over the image) */
-  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team { background-color: transparent; }
-  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team {
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team { background-color: transparent; }
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .bg-card-team {
     aspect-ratio: 4 / 3; border-radius: var(--ds-radius);
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%); mask-image: linear-gradient(90deg, transparent 0, #000 38%);
   }
-  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team img { object-position: 50% 30%; }
-  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .cont-text-card-team { padding-left: 38%; }
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .bg-card-team img { object-position: 50% 30%; }
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .cont-text-card-team { padding-left: 38%; }
 }
 
 /* ---------- Gift voucher photo (client edit 38, 2026-12-02): bigger and more of an accent from the start. It used to open as a
@@ -602,26 +602,26 @@
 /* ---------- One artist (2026-12-04, Denys): name and role sit INSIDE the photo card, bottom-left over a fade, the same as
    the team slider cards; the card is a taller portrait (columns 8-12) and Nataly's crop keeps her head and the tablet in frame.
    The button stays under the card. In Webflow: card relative, text block absolute bottom, gradient overlay on the picture. */
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team:is(.card-team, #ds-x):is(.card-team, #ds-x) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--ds-space-4); background: transparent; }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team:is(div, #ds-x):is(div, #ds-x) {
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team:is(.card-team, #ds-x):is(.card-team, #ds-x) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--ds-space-4); background: transparent; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .bg-card-team:is(div, #ds-x):is(div, #ds-x) {
   grid-area: 1 / 1; position: relative; aspect-ratio: 4 / 5; border-radius: var(--ds-radius); -webkit-mask-image: none; mask-image: none;
 }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team::after {
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .bg-card-team::after {
   content: ""; position: absolute; inset: 45% 0 0; z-index: 1; pointer-events: none;
   background: linear-gradient(0deg, rgb(0 0 0 / .82) 0, rgb(0 0 0 / .4) 50%, transparent);
 }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .bg-card-team img:is(img, #ds-x):is(img, #ds-x):is(img, #ds-x):is(img, #ds-x) { object-position: 50% 24%; }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .cont-text-card-team:is(div, #ds-x):is(div, #ds-x) { display: contents; }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .wp-text-card-team {
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .bg-card-team img:is(img, #ds-x):is(img, #ds-x):is(img, #ds-x):is(img, #ds-x) { object-position: 50% 24%; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .cont-text-card-team:is(div, #ds-x):is(div, #ds-x) { display: contents; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .wp-text-card-team {
   grid-area: 1 / 1; align-self: end; position: relative; z-index: 2; padding: var(--ds-space-6); pointer-events: none;
 }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team > .cont-text-card-team > .button { grid-row: 2; }
-.cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .wp-text-card-team .text-card-crew { color: var(--c-white); }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team > .cont-text-card-team > .button { grid-row: 2; }
+.cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .wp-text-card-team .text-card-crew { color: var(--c-white); }
 @media screen and (min-width: 992px) {
-  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)):is(div, #ds-x) {
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)):is(div, #ds-x) {
     grid-template-columns: minmax(0, 1fr) var(--span-5); column-gap: calc(var(--step) + var(--g)); align-items: end;
   }
-  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team .cont-text-card-team { padding-left: 0; }
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .cont-text-card-team { padding-left: 0; }
 }
 
 /* Ausbildung (2026-12-04, Denys): the Kontakt button sits on the page centre (the custom-design block's column-7 offset
@@ -686,12 +686,12 @@
    capped at 26rem (the desktop card width), so it never outgrows one view. Webflow: one-artist grid at Tablet
    2 columns (1fr, 5 columns); at Mobile Landscape card max-width 26rem. */
 @media screen and (min-width: 768px) and (max-width: 991px) {
-  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)):is(div, #ds-x):is(div, #ds-x) {
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)):is(div, #ds-x):is(div, #ds-x) {
     grid-template-columns: minmax(0, 1fr) minmax(0, var(--span-5)); }
-  .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) > .card-team:is(div, #ds-x):is(div, #ds-x) { grid-row: 1; grid-column: 2; }
+  .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team:is(div, #ds-x):is(div, #ds-x) { grid-row: 1; grid-column: 2; }
 }
 @media screen and (max-width: 767px) {
-  .cont-new.gap-24:not(:has(> .card-team ~ .card-team)) > .card-team:is(div, a, #ds-x) { max-width: 26rem; }
+  .cont-new.gap-24:not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team:is(div, a, #ds-x) { max-width: 26rem; }
 }
 
 /* Denys 07.12, panel picks: service page heroes, DE + EN, desktop: text 7 columns wide, 2rem higher.
@@ -723,8 +723,8 @@
   .section.hero-serv-sub .wrapper-hero-background.serv-sub.gift:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { --se-gs: -25; left: auto; right: 0; width: calc(var(--ds-gutter) + 9 * var(--col) + 8 * var(--g)); max-width: none; background-position: 42% 85%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
   .section.hero-serv-sub .wrapper-hero-background.serv-sub.gift:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background-image: linear-gradient(0deg, #000 -25%, rgb(0 0 0 / .85) -3%, rgb(0 0 0 / .45) 30%, transparent 75%); }
   .section.hero-serv-sub .wrapper-hero-background.serv-sub.gift:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::after { background-image: linear-gradient(0deg, rgb(0 0 0 / .92) -25%, rgb(0 0 0 / .6) 20%, rgb(0 0 0 / .25) 75%); }
-  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) > div:first-child:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { align-self: start; padding-bottom: 0; }
-  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team)) > div:first-child > .wp-name-s:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { display: flex; margin-bottom: 1.25rem; }
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) > div:first-child:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { align-self: start; padding-bottom: 0; }
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) > div:first-child > .wp-name-s:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { display: flex; margin-bottom: 1.25rem; }
   .section.hero-serv-sub:has(.serv-sub.cons) ~ .section .cont-h-more:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); }
   .section.cust-tattoo:not(.study) .cont-new.faq > div:first-child:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-position: 54% 62%; }
   .section.cust-tattoo:not(.study) + .section.gl-pad .wp-h-more:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { width: var(--span-5); max-width: none; }
@@ -790,3 +790,20 @@ html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-colo
 
 /* Training offer bar, Denys 08.12 00:01: the text 3 columns wide, desktop */
 @media screen and (min-width: 992px) { .ds-offer .ds-offer-text:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { width: var(--span-3); max-width: none; } }
+
+/* ---------- Two artists (client call 15.12, Auffrischen: «Nataly, Luis»): the one-artist card rules above now cover one OR two
+   cards. With two: heading on the left, two portrait cards on the right (4 columns each) on desktop; heading on top and the
+   two cards side by side on tablets; stacked on phones. Name and role sit in the photo, the button under it, like one artist. */
+.cont-new.gap-24:has(> .card-team ~ .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .bg-card-team:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { aspect-ratio: 4 / 5; -webkit-mask-image: none; mask-image: none; }
+.cont-new.gap-24:has(> .card-team ~ .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team .cont-text-card-team:is(div, #ds-x):is(div, #ds-x) { padding-left: 0; }
+.cont-new.gap-24:has(> .card-team ~ .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) > .card-team:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { grid-row: auto; grid-column: auto; min-width: 0; }
+@media screen and (min-width: 992px) {
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team ~ .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)):is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) {
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, var(--span-4))); column-gap: var(--g); align-items: end;
+  }
+}
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team ~ .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)):is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); }
+  .section.red.gl-pad > .cont-new.gap-24:has(> .card-team ~ .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) > div:first-child:is(div, #ds-x):is(div, #ds-x) { grid-column: 1 / -1; }
+}
