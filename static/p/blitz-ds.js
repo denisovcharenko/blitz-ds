@@ -3368,7 +3368,9 @@ mo.observe(sec, { childList: true, subtree: true });
     'leistungen/tattoo-ausbildung': ['cases/case04.webp', '50% 45%'], 'en/services/tattoo-training': ['cases/case04.webp', '50% 45%'],
     'leistungen/geschenkgutschein': ['natali/natali_main_img_4468.webp', '50% 45%'], 'en/services/gift-voucher': ['natali/natali_main_img_4468.webp', '50% 45%'],
     'leistungen/walk-in-day': ['natali/natali_other_img_8906.webp', '50% 45%'], 'en/services/walk-in': ['natali/natali_other_img_8906.webp', '50% 45%'],
-    'tattoo-stile': ['natali/natali_main_img_0740.webp', '50% 10%'], 'en/tattoo-style': ['natali/natali_main_img_0740.webp', '50% 10%'],
+    // third value = where the top of the head is, as a share of the photo's height: the crop is then computed for the frame
+    // (Denys 15.12: head never cut, ~25px of skin above it, as much of the tattoo below as fits)
+    'tattoo-stile': ['natali/natali_main_img_0740.webp', '50% 10%', .269], 'en/tattoo-style': ['natali/natali_main_img_0740.webp', '50% 10%', .269],
     'portfolio': ['natali/natali_main_dsc05133.webp', '63% 31%'], 'en/portfolio': ['natali/natali_main_dsc05133.webp', '63% 31%'],
     'faq': ['natali/natali_other_img_8688.webp', '50% 45%'], 'en/faq': ['natali/natali_other_img_8688.webp', '50% 45%'],
     'preise': ['cases/case11.webp', '50% 22%'], 'en/price': ['cases/case11.webp', '50% 22%']
@@ -3379,6 +3381,20 @@ mo.observe(sec, { childList: true, subtree: true });
   var im = document.createElement('img'); im.src = base + pic[0]; im.alt = ''; im.loading = 'lazy'; im.className = 'is-on';
   im.style.objectPosition = pic[1];
   box.appendChild(im); sec.insertBefore(box, sec.firstChild); sec.classList.add('ds-go-video');
+  if (pic[2] != null) {
+    // Head anchor: the photo is cover-fitted, then scaled 1.2 about its centre (CSS). Put the head top PAD px under the frame
+    // top, unless that would lift the photo's bottom edge into the frame; then it sits as low as the photo allows.
+    var PAD = 25, fit = function () {
+      var W = box.clientWidth, H = box.clientHeight, iw = im.naturalWidth, ih = im.naturalHeight;
+      if (!W || !H || !iw || !ih) return;
+      var c = Math.max(W / iw, H / ih), k = 1.2;
+      var y = (PAD - H / 2) / k + H / 2 - pic[2] * ih * c;           // object-position y (px) that puts the head at PAD
+      var yMin = (H / 2) / k + H / 2 - ih * c + 12;                    // keeps the photo's bottom 12px+ past the frame
+      im.style.objectPosition = '50% ' + Math.min(0, Math.max(y, yMin)).toFixed(1) + 'px';
+    };
+    if (im.complete && im.naturalWidth) fit(); else im.addEventListener('load', fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(box); else addEventListener('resize', fit);
+  }
   // Parallax (Denys 11.12, every block of this kind): the photo, scaled 1.2 in CSS, drifts inside its own frame while the
   // block is on screen, like the gallery photos. One rAF per scroll, only "translate" is written. Off for reduced motion.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
