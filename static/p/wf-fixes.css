@@ -417,3 +417,30 @@ body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; hei
   .header-2026 .wp-nav-menu .drop-link.ds-current > .link-nav:is(*, #ds-x):is(*, #ds-x),
   .header-2026 .wp-nav-menu .wp-drop-nav .link-nav.ds-current:is(.w-nav-link, .text-color-black):is(*, #ds-x):is(*, #ds-x) { color: var(--ds-accent-on-dark, #f6302f); }
 }
+
+/* ---------- Call with Iryna 15.12 ---------- */
+/* Service pages, «Unser Team» block: the new paragraph under the heading (data-ds="team-lead") is a lead like every other one
+   (DE+EN, page blocks and the serv-artists components). */
+.main-wrapper p[data-ds="team-lead"]:is(p, #ds-x):is(p, #ds-x):is(p, #ds-x) {
+  max-width: 30rem; margin: var(--ds-gap-title-lead, 2rem) 0 0;
+  color: var(--ds-lead); -webkit-text-fill-color: currentColor;
+  font-size: var(--ds-lead-size); font-weight: var(--ds-lead-weight); line-height: var(--ds-lead-lh); letter-spacing: 0; text-transform: none;
+}
+/* Shop «Top Seller»: the line under «Buy Now» is the same muted note as under the prices on the service pages */
+.main-wrapper .wp-but-buy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-3, .75rem); }
+.main-wrapper [data-ds="buy-note"]:is(div, #ds-x):is(div, #ds-x) { max-width: 22rem; color: var(--c-white-muted); font-size: var(--ds-fs-sm); line-height: var(--ds-lh-sm); }
+/* Clickable cards (home price cards → Preise, Leistungen steps): same hover as the steps, title turns red; keyboard focus ring */
+.main-wrapper [data-ds-href] { cursor: pointer; }
+.main-wrapper [data-ds-href]:focus-visible { outline: 2px solid var(--ds-accent-on-dark, #f6302f); outline-offset: 4px; }
+.main-wrapper [class^="card-price"][data-ds-href] .text-card-price:is(*, #ds-x) { transition: color .3s var(--ds-ease, ease); }
+@media (hover: hover) and (pointer: fine) {
+  .main-wrapper [class^="card-price"][data-ds-href]:hover .text-card-price:is(*, #ds-x):is(*, #ds-x),
+  .main-wrapper [class^="card-price"][data-ds-href]:hover .text-card-price :is(strong, #ds-x) { color: var(--ds-accent-on-dark, #f6302f); -webkit-text-fill-color: currentColor; }
+}
+/* Artist profiles on phones (Iryna 15.12, Ulyana; same for Natalie): no two photos in a row. Hero = text then portrait,
+   so «Über …» = label, text, then its photo; desktop keeps photo left / text right. */
+@media screen and (max-width: 767px) {
+  .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-l > .ub-eye:is(.ub-eye, #ds-x):is(.ub-eye, #ds-x):is(.ub-eye, #ds-x) { grid-row: 1; }
+  .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-t:is(.ub-bio-t, #ds-x):is(.ub-bio-t, #ds-x):is(.ub-bio-t, #ds-x) { grid-row: 2; }
+  .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-l > .ub-bph:is(.ub-bph, #ds-x) { grid-row: 3; margin: var(--ds-space-8, 2rem) 0 0; }
+}

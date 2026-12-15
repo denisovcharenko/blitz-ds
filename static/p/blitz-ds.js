@@ -3368,7 +3368,7 @@ mo.observe(sec, { childList: true, subtree: true });
     'leistungen/tattoo-ausbildung': ['cases/case04.webp', '50% 45%'], 'en/services/tattoo-training': ['cases/case04.webp', '50% 45%'],
     'leistungen/geschenkgutschein': ['natali/natali_main_img_4468.webp', '50% 45%'], 'en/services/gift-voucher': ['natali/natali_main_img_4468.webp', '50% 45%'],
     'leistungen/walk-in-day': ['natali/natali_other_img_8906.webp', '50% 45%'], 'en/services/walk-in': ['natali/natali_other_img_8906.webp', '50% 45%'],
-    'tattoo-stile': ['natali/natali_main_img_0740.webp', '53% 52%'], 'en/tattoo-style': ['natali/natali_main_img_0740.webp', '53% 52%'],
+    'tattoo-stile': ['natali/natali_main_img_0740.webp', '50% 10%'], 'en/tattoo-style': ['natali/natali_main_img_0740.webp', '50% 10%'],
     'portfolio': ['natali/natali_main_dsc05133.webp', '63% 31%'], 'en/portfolio': ['natali/natali_main_dsc05133.webp', '63% 31%'],
     'faq': ['natali/natali_other_img_8688.webp', '50% 45%'], 'en/faq': ['natali/natali_other_img_8688.webp', '50% 45%'],
     'preise': ['cases/case11.webp', '50% 22%'], 'en/price': ['cases/case11.webp', '50% 22%']
@@ -3891,4 +3891,33 @@ mo.observe(sec, { childList: true, subtree: true });
   var mo = new MutationObserver(sync);
   for (var i = 0; i < burgers.length; i++) mo.observe(burgers[i], { attributes: true, attributeFilter: ['class'] });
   sync();
+})();
+
+/* Call with Iryna 15.12: whole cards as links, DE + EN.
+   - Home price cards (Volle Sitzung / Mittelgroße / Kleine Tattoos) → Preise.
+   - Process steps «Anfrage · Beratung · Termin · Tattoo» (every page with the block): Anfrage → booking form,
+     Beratung → Erstberatung, Termin → WhatsApp (form if none), Tattoo → Portfolio.
+   A click on a real link inside the card keeps that link; Enter/Space open it from the keyboard. */
+(function () {
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  function link(el, href, label) {
+    if (!el || !href || el.closest('a')) return;
+    el.setAttribute('data-ds-href', href); el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
+    if (label) el.setAttribute('aria-label', label);
+    function go() { if (/^https?:/.test(href) && href.indexOf(location.origin) !== 0) window.open(href, '_blank', 'noopener'); else location.href = href; }
+    el.addEventListener('click', function (e) { if (e.target.closest('a, button')) return; go(); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  }
+  var price = en ? '/en/price' : '/preise';
+  document.querySelectorAll('#price .wrapper-card-price > [class^="card-price"]').forEach(function (c) {
+    var t = c.querySelector('.text-card-price'); link(c, price, t ? t.textContent.trim() + (en ? ' – prices' : ' – Preise') : null);
+  });
+  var wa = document.querySelector('a[href*="wa.me/"]');
+  var form = document.getElementById('book') ? '#book' : (en ? '/en/contact#book' : '/kontakt#book');
+  var to = [form, en ? '/en/services/consultation' : '/leistungen/erstberatung', wa ? wa.href : form, en ? '/en/portfolio' : '/portfolio'];
+  document.querySelectorAll('.cont-text-proc').forEach(function (box) {
+    var steps = box.querySelectorAll(':scope > .item-proc');
+    if (steps.length !== 4) return;
+    steps.forEach(function (s, i) { var h = s.querySelector('h3'); link(s, to[i], h ? h.textContent.trim() : null); });
+  });
 })();

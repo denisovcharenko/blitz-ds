@@ -263,3 +263,8 @@ html.ds-cursor-cards .main-wrapper .section.offer a.card-serv-new .but-serv:is(d
 @supports (animation-timeline: scroll(root block)) {
   .section.offer .card-serv-new .bg-card-serv.ds-sda img { animation: ds-srv-px 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) var(--ds-c1); }
 }
+
+/* Iryna 15.12: two card photos cut the head (06 Online-Beratung, Nataly at the tablet). Frame point moved up so the head stays
+   inside the frame through the whole drift, desktop and phone. Webflow: object position on these two images. */
+.section.offer .card-serv-new .bg-card-serv img:is([src*="_dsc05151"], [src*="dsc05151."]):is(img, #ds-x):is(img, #ds-x):is(img, #ds-x) { object-position: 50% 14%; }
+.section.offer .card-serv-new .bg-card-serv img:is([src*="_dsc05006-2"], [src*="dsc05006-2."]):is(img, #ds-x):is(img, #ds-x):is(img, #ds-x) { object-position: 50% 2%; }
