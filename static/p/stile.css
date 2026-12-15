@@ -259,3 +259,7 @@
 @media screen and (min-width: 992px) {
   .cont-new:has(> .wp-but-tip) > .wp-h-tip > h2:is(h2, #ds-x):is(h2, #ds-x) { max-width: calc(100% - 21rem - var(--g)); }
 }
+
+/* Echte Projekte, thigh mandala (case08, client call 15.12 item 23, Denys ok 20:23): the slide fills the frame and is anchored to the bottom, so the whole tattoo shows with a small margin under it and at the sides; the hip line stays in frame at desktop and phone. */
+.cont-new.exmpl .slider-case .wrapper-image-slide:has(> img[src*="case08"]) { height: 100%; }
+.cont-new.exmpl .slider-case .wrapper-image-slide > img[src*="case08"]:is(img, #ds-x):is(img, #ds-x) { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 10% 100%; }
