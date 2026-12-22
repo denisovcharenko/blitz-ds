@@ -1,0 +1,467 @@
+/* Blitz, Webflow only: the first paint already has the finished layout (2026-12-08).
+   Every rule except no. 2 switches itself off once the scripts have run: home.js moves the facts into .ds-facts,
+   blitz-ds.js adds .ds-current / .ds-hdr-ready. Loaded last (after the page CSS). */
+
+/* 1. Hero facts: the wrapper draws the .ds-facts row (button on top, facts under it) until home.js builds it */
+.section-hero .container-hero-button:has(> .item-hero):is(div, #ds-x) {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 2 / span 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: none;
+  gap: 0 var(--g);
+  align-items: stretch;
+  justify-content: normal;
+  padding: 0 var(--ds-gutter) var(--ds-space-8);
+  counter-reset: fact;
+}
+.section-hero .container-hero-button:has(> .item-hero) > .wrapper-hero-button:is(div, #ds-x) {
+  order: -1;
+  grid-column: 1 / -1 !important;
+  grid-row: auto !important;
+  width: auto;
+  justify-self: stretch;
+  margin-inline: calc(-1 * var(--ds-gutter));
+  margin-bottom: var(--ds-space-8);
+}
+.section-hero .container-hero-button > .item-hero:is(div, a, #ds-x) {
+  order: 0;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--ds-space-6);
+  width: auto;
+  padding: var(--ds-space-3) 0 0;
+  border: 0;
+  border-top: 1px solid var(--ds-line-subtle);
+  background: none;
+  counter-increment: fact;
+}
+.section-hero .container-hero-button > .item-hero::before {
+  content: counter(fact, decimal-leading-zero);
+  color: var(--c-white-dim);
+  font-size: .75rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.section-hero .container-hero-button > .item-hero > div:last-child:is(div, #ds-x) {
+  max-width: 16rem;
+  margin: 0;
+  color: var(--ds-white);
+  font-size: var(--ds-fs-sm);
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: -.005em;
+  text-transform: none;
+}
+/* home.js turns each <br> into a space; here the <br> is drawn as an empty picture one space wide */
+.section-hero .container-hero-button > .item-hero br {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E");
+  width: .205em;
+  height: 1px;
+}
+.section-hero .container-hero-button > .item-hero br ~ br,
+.section-hero .container-hero-button > .item-hero:has(br ~ br) + .line-hero + .item-hero br { width: 0; }
+@media (max-width: 767px) {
+  .section-hero .container-hero-button:has(> .item-hero):is(div, #ds-x) {
+    order: 2;
+    grid-row: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--ds-space-6);
+    padding-bottom: var(--ds-space-6);
+  }
+  .section-hero .container-hero-button:has(> .item-hero) > .wrapper-hero-button:is(div, #ds-x) { margin-bottom: calc(var(--ds-space-4) - var(--ds-space-6)); }
+  .section-hero .container-hero-button > .item-hero:is(div, a, #ds-x) { gap: var(--ds-space-3); }
+}
+@media (max-width: 767px) {
+  .section-hero .cont-hero-map > div.capptalize-aa { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* 2. Button labels: the hover roll splits them into letters (no kerning); no kerning from the start */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .section-hero .wrapper-hero-button a.button, .header-2026 .cont-but-nav a.button { font-kerning: none; font-variant-ligatures: none; }
+}
+
+/* 3. Menu: the same dark glass as the finished pill, and the current page / language lit */
+@media (min-width: 992px) {
+  .header-2026 .cont-header:not(.ds-hdr-ready) > .cont-nav-menu:is(nav, #ds-x)::before {
+    background-color: var(--c-overlay);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+.header-2026.header-2026:not(:has(.ds-current)) :is(.wp-link-nav > .link-nav, .drop-link > .link-nav, .link-lang).w--current:is(a, #ds-x) { color: var(--ds-white); }
+@media (max-width: 991px) {
+  .header-2026.header-2026:not(:has(.ds-current)) .wp-nav-menu > .wp-link-nav > .link-nav.w--current:is(a, #ds-x) { color: var(--ds-accent-on-dark, #f6302f); }
+}
+
+/* 4. Up arrow: hidden until blitz-ds.js decides (.ds-at-top) */
+.header-2026:not(:has(.ds-current)) ~ .fixed-arrow:is(a, #ds-x) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+/* 5. Home crew roles: one letter spacing for every card */
+.section-crew .custom-text-crew strong:is(strong, #ds-x, #ds-y) { letter-spacing: inherit; }
+/* Webflow-only fixes, appended to blitz-ds.css by tools/build.py. */
+
+/* Home studio slider ("Wir gestalten ... Kunst"): every slide one size. The photos have different aspect ratios,
+   and Webflow sizes each by its own ratio; fill the slide frame instead (same as .slider-case). */
+.slider.about .wrapper-image-slide > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* "Unsere Stile": the four client photos are toned down in preise.css by their local folder path, which Webflow
+   asset URLs do not have; match them by file name instead (Fineline, Comic, Realismus; Dotwork = luis_w05). */
+.cont-card-cost > .card-cost .bg-card-studio img:is([src*="natali_other_img_5915"], [src*="comic_bart_img_4985"], [src*="natali_main_img_8582"], [src*="luis_w05"]) { filter: brightness(.65); }
+
+/* Blog cards: the date keeps the preview weight (600) on Webflow too. */
+.page-bl .card-blog .ds-blog-date:is(*, #ds-x, #ds-y, #ds-k) { font-weight: 600 !important; }
+
+/* ---- Denys 09.12 (also to be applied in the preview _ds files, same rules) ---- */
+/* Training card: no darkening layer on the photo (big /leistungen row and small "more services" cards) */
+.card-serv-new .bg-card-serv > .black-overlay:is(*, #ds-x) { display: none; }
+/* Service subpages: the outline "Tattoo-Termin buchen" button under the text sat under the text block (.cont-new z-index 2) */
+@media (min-width: 992px) {
+  .section.cust-tattoo:not(.study) > .wrapper-button-review:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { z-index: 3; }
+}
+/* Hero fact row: label + value start on one top line in every column (Webflow .wp-text-info pushed them to the bottom) */
+.card-info .wp-text-info:is(*, #ds-x):is(*, #ds-x) { justify-content: flex-start; }
+/* Pre-footer CTA (.section.go): heading -> text as tight as the "Unsere Stile" head (11px desktop, 15px phone, box to box).
+   One token; the head is a flex column with a 16px row gap, the margin brings it to the token. */
+:root { --ds-gap-cta-lead: 11px; }
+@media (max-width: 767px) { :root { --ds-gap-cta-lead: 15px; } }
+.section.go .cont-new.go > :is(.wp-h-team, .wp-h-go):is(div, #ds-x):is(div, #ds-x) { margin-bottom: 0; }
+.main-wrapper .section.go :is(.cont-h-team, .cont-new.go) > :is(.wp-h-team, .wp-h-go) + :is(.wp-p-team, [class*="wp-p"]):is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { margin-top: calc(var(--ds-gap-cta-lead) - var(--ds-space-4)); }
+/* Scar card on touch screens: leistungen.js toggles .is-scar in a loop (no hover there) */
+.card-serv-new .bg-card-serv.ds-scar-card.is-scar:is(div, #ds-x):is(div, #ds-x) { --csp: var(--sp0, 0%); }
+/* Price model cards (Ganze Sitzung / Projektpreis): no index numbers (Denys 09.12); the title moves up to the card top */
+.ds-pm-card > .ds-pm-n:is(*, #ds-x) { display: none; }
+/* Both titles on one top line at the card top (Denys 09.12 "fix the visual"): side by side (>=992px) the badge sits top right of the
+   red card, level with the title; below 992px the cards stack and the badge goes above the title. Badge in sentence case. */
+.ds-pmodel .ds-pm-card { position: relative; }
+.ds-pmodel .ds-pm-card > h3:is(h3, #ds-x):is(h3, #ds-x):is(h3, #ds-x) { margin-top: 0; }
+.ds-pmodel .ds-pm-tag:is(*, #ds-x):is(*, #ds-x) { text-transform: none; letter-spacing: 0; }
+@media (min-width: 992px) {
+  .ds-pmodel .ds-pm-card.is-hot > .ds-pm-tag:is(*, #ds-x):is(*, #ds-x) { position: absolute; top: clamp(1.5rem, 2.4vw, 2.5rem); right: clamp(1.5rem, 2.4vw, 2.5rem); left: auto; margin: 0; }
+}
+@media (max-width: 991px) {
+  .ds-pmodel .ds-pm-grid:is(div, #ds-x):is(div, #ds-x) { grid-template-columns: minmax(0, 1fr); }
+  .ds-pmodel .ds-pm-card.is-hot > .ds-pm-tag:is(*, #ds-x):is(*, #ds-x) { position: static; align-self: flex-start; margin: 0 0 var(--ds-space-4); }
+}
+
+/* Footer credit "website by OD" (Denys 09.12, from artakia): copyright left, OD mark right, one line */
+.container-footer.ds-ft-credit { position: relative; }
+.container-footer > .ds-od { position: absolute; right: 0; }
+.ds-od { display: inline-flex; align-items: center; color: var(--c-white-dim); text-decoration: none; transition: color var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
+.ds-od-by { display: block; margin-right: .5em; white-space: nowrap; line-height: 1; text-box: trim-both cap alphabetic; transition: opacity var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
+.ds-od-logo { height: .875rem; width: auto; transition: transform .6s cubic-bezier(.34, 1.4, .64, 1), color var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
+@media (hover: hover) and (pointer: fine) {
+  .ds-od:hover { color: var(--c-white); cursor: none; }
+  .ds-od:hover .ds-od-logo { color: var(--c-white, #fff); transform: scale(1.4); } /* white: the footer is red, an accent logo vanished on it (09.12) */
+  .ds-od:hover .ds-od-by { opacity: 0; } /* the cursor label says "website by OD >" on hover, so the static one steps aside (Denys 09.12) */
+}
+.ds-sc { position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none; }
+.ds-sc-in { display: flex; align-items: center; gap: .4em; white-space: nowrap; color: var(--c-white); opacity: 0; transform: translate(calc(-100% - 2rem), -110%); transition: opacity .2s ease .1s; }
+.ds-sc.is-on .ds-sc-in { opacity: 1; transition-delay: 0s; }
+.ds-sc-t { font-size: .625rem; font-weight: 500; letter-spacing: .03em; line-height: 1; text-transform: uppercase; }
+.ds-sc-ch { width: .25rem; color: currentColor; } /* the label only shows over the red footer: white chevron */
+/* Pre-footer CTA on phones: service subpages had no row gap there (service.css gap:0 on .section.gl-pad > .cont-new.go), so the
+   CTA token gap came out as -1px. The column gets the same 16px row gap everywhere. */
+@media (max-width: 991px) {
+  .main-wrapper .section.go > .cont-new.go:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { row-gap: var(--ds-space-4); }
+}
+/* "Mehr erfahren" card buttons: no arrow, the label sits in the middle (Denys 09.12) */
+.but-serv .ds-arr:is(span, #ds-x):is(span, #ds-x) { display: none; }
+/* Custom tattoo / custom design on phones: the side photo was only a dim background behind the text. Show it as a normal
+   photo above the text instead (Denys 09.12) */
+@media (max-width: 991px) {
+  .section.cust-tattoo:not(.study):is(section, #ds-x):is(section, #ds-x):is(section, #ds-x) { background-image: none; }
+  .section.cust-tattoo:not(.study) > .cont-new.faq:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { background-image: none; }
+  .section.cust-tattoo:not(.study) > .cont-new.faq > div:first-child:is(div, #ds-x):is(div, #ds-x) { display: block; width: 100%; aspect-ratio: 4 / 5; margin-bottom: var(--ds-space-8); border-radius: var(--ds-radius, 4px); background: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/client/photo/dsc04956.webp") 20% 0 / cover no-repeat; }
+}
+/* Studio photo sliders (home "…zeitlose Kunst", Über uns): soft parallax inside the fixed frame (wf-fixes.js sets --ds-plx) */
+.slider.about .wrapper-image-slide { overflow: hidden; }
+.slider.about .wrapper-image-slide > img { scale: 1.12; translate: 0 var(--ds-plx, 0px); will-change: translate; }
+@media (prefers-reduced-motion: reduce) { .slider.about .wrapper-image-slide > img { scale: none; translate: none; } }
+/* Header booking button (preview global.css, 09.12): at 1280-1400px the DE label touched the button edges */
+@media screen and (min-width: 1280px) { .header-2026 .cont-but-nav a.button:is(.button, #ds-x) { min-width: max-content; } }
+
+/* Footer bottom row (Denys 09.12): (c) starts on the E-Mail column (column 7 of 12), OD mark at the right edge */
+@media (min-width: 992px) {
+  .footer .container-footer:not(.mobile).ds-ft-credit > .capptalize-aa:is(div, #ds-x):is(div, #ds-x) { position: absolute; left: calc(50% + .5rem); right: auto; margin: 0; }
+}
+/* Below 992px the footer uses its own .container-footer.mobile: links, then (c) left and OD right on one line */
+@media (max-width: 991px) {
+  .footer .container-footer.mobile.ds-ft-credit:is(div, #ds-x):is(div, #ds-x) { position: relative; }
+  .footer .container-footer.mobile.ds-ft-credit .wrapper-link-footer:is(div, #ds-x):is(div, #ds-x) { justify-content: flex-start; }
+  .footer .container-footer.mobile.ds-ft-credit .wrapper-link-footer > div:is(div, #ds-x):is(div, #ds-x) { text-align: left; }
+  .container-footer.mobile > .ds-od::after { content: ""; position: absolute; inset: -15px -14px; } /* 44px tap area */
+}
+
+/* RC 09.12: stile hero (phones/tablets) */
+@media screen and (max-width: 991px) {
+  .section.hero-styles.ds-hv-on > .ds-hv--a:is(div, #ds-x) { height: calc(50svh + 6.6875rem); }
+}
+/* RC 09.12: reviews on phones — rating left, Trustindex right, slider, buttons in one row */
+@media (max-width: 479px) {
+  :is(#ds-x, .ti-widget) .ti-widget-container.ti-col-1 { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; margin-bottom: 0 !important; }
+  :is(#ds-x, .ti-widget) .ti-col-1 .ti-widget-header.ti-widget-header, :is(#ds-x, .ti-widget) .ti-col-1 .ti-header-content.ti-header-content { display: contents !important; }
+  :is(#ds-x, .ti-widget) .ti-col-1 .ti-header-logo.ti-header-logo { grid-area: 1 / 1 !important; margin: 0 0 .375rem !important; }
+  :is(#ds-x, .ti-widget) .ti-col-1 .ti-header-rating-text.ti-mobile.ti-mobile { grid-area: 2 / 1 !important; justify-content: flex-start !important; gap: .25rem !important; margin: 0 0 .25rem !important; font-size: .8125rem !important; white-space: nowrap !important; }
+  :is(#ds-x, .ti-widget) .ti-col-1 .ti-header-rating-text.ti-mobile .ti-header-rating-reviews.ti-header-rating-reviews::before { margin-right: .25rem !important; }
+  :is(#ds-x, .ti-widget) .ti-col-1 .ti-header-rating-text.ti-mobile ~ .ti-header-rating-text.ti-mobile { grid-row: 3 !important; margin-bottom: 0 !important; }
+  :is(#ds-x, .ti-widget) .ti-col-1 .ti-verified-by.ti-verified-by { grid-area: 1 / 2 / 4 / 3 !important; align-self: center !important; min-height: 0 !important; margin: 0 !important; }
+  :is(#ds-x, .ti-widget) .ti-col-1 .ti-verified-by .ti-disclaimer { left: auto !important; right: 0 !important; max-width: calc(100vw - 2rem) !important; }
+  :is(#ds-x, .ti-widget) .ti-col-1 .ti-reviews-container.ti-reviews-container { grid-area: 4 / 1 / 5 / -1 !important; min-width: 0 !important; margin-top: 1rem !important; }
+  :is(#ds-x, .ti-widget) .ti-col-1 .ti-header-write-btn-container.ds-rev-actions.ds-rev-actions { grid-area: 5 / 1 / 6 / -1 !important; position: static !important; display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; gap: .5rem !important; width: 100% !important; margin: 0 !important; }
+  :is(#ds-x, .ti-widget) .ti-col-1 .ds-rev-actions.ds-rev-actions > a.ti-header-write-btn, .ti-col-1 .ds-rev-actions.ds-rev-actions > a .main-button-case:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x), .ti-col-1 .ds-rev-actions.ds-rev-actions > a .main-button-case-dark:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { padding-left: .5rem !important; padding-right: .5rem !important; white-space: nowrap !important; }
+  .section-reviews > .wrapper-button-review.ds-moved:is(div, #ds-x):is(div, #ds-x) { display: none; }
+}
+/* RC 09.12: tag → heading gap 25.6px (tag baseline to heading capitals) */
+.section.red .wp-name-s.marg > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { vertical-align: bottom; }
+.wp-name-s:has(+ .wp-h-tip):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 0 !important; }
+@media (max-width: 991px) { .section.go .cont-new.go .wp-name-s:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 0; } }
+@media (max-width: 479px) { .section-reviews .cont-rev:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { padding-top: 0; } }
+@media (min-width: 480px) and (max-width: 991px) { .section-reviews .cont-rev:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { padding-top: 36.7px; } }
+@media (max-width: 991px) { .wp-name-s.exmp > h2.hero-about-p:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 7px; } }
+@media (min-width: 992px) {
+  .section-crew.page-bl .wrapper-heading-crew:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 14.25px !important; }
+  .section.red .wp-name-s.marg:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(29.79px - 1.07vw) !important; }
+  .section.hero-serv .cont-hero-text > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(22.72px - 0.31vw) !important; }
+  .section.gl-pad .ds-label ~ h2.hero-about-p.s-90.h-105:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(13.13px - 0.66vw) !important; }
+  .section-about-us .wrapper-h-about-us:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(-5.46px - 0.69vw) !important; }
+  .cont-h-cost > .wp-h-cost:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(23.39px - 1.27vw) !important; }
+  .section.shop .wp-h-shop > .hero-about-p:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(9.94px - 0.89vw) !important; }
+  .ub-hero .ub-txt > .ub-eye:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(-1.09px - 0.33vw) !important; }
+  .section.dark .divres__eyebrow:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(13.38px - 0.67vw) !important; }
+  .ds-pmodel .ds-pm-head > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(23.46px - 0.58vw) !important; }
+  .section-reviews .wrapper-name-section-reviews:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(15.03px - 1.06vw) !important; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  :is(.wp-h-follow, .wp-h-rev) > h2:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { align-self: flex-start; }
+  .wp-h-follow:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 18px !important; }
+  .wp-name-s.reviews > .wp-h-rev:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 18px !important; }
+  .section-crew.page-bl .wrapper-heading-crew:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 13.6px !important; }
+  .section.red .wp-name-s.marg:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(44.17px - 2.67vw) !important; }
+  .section.hero-serv .cont-hero-text > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(26.84px - 0.78vw) !important; }
+  .section.gl-pad .ds-label ~ h2.hero-about-p.s-90.h-105:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(11.53px - 0.61vw) !important; }
+  .wp-text-sec.ds-has-buy > .ds-label + h2:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(11.53px - 0.61vw) !important; }
+  .section.offer .cont-h-serv:not(.sub) > .wp-h-serv:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(11.51px - 1.72vw) !important; }
+  .wp-h-proc > h3.hero-about-p:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(11.51px - 0.72vw) !important; }
+  .section-about-us .wrapper-h-about-us:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 19.65px !important; }
+  .cont-h-cost > .wp-h-cost:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(24.01px - 1.44vw) !important; }
+  .section .wp-h-tip:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(23.23px - 0.61vw) !important; }
+  .cont-h-serv.sub > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(7.53px - 0.61vw) !important; }
+  .section.faq .cont-new.faq > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(7.53px - 0.61vw) !important; }
+  .wp-name-s.process > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(7.53px - 0.61vw) !important; }
+  .ub-hero .ub-txt > .ub-eye:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(2.31px - 0.72vw) !important; }
+  .section.dark .divres__eyebrow:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(14.42px - 0.89vw) !important; }
+  .section.go .cont-new.go .wp-name-s:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(7.23px - 0.61vw) !important; }
+  .wp-p-approach > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(7.4px + 0.9vw) !important; }
+  .ds-pmodel .ds-pm-head > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(-0.93px - 0.67vw) !important; }
+}
+@media (min-width: 480px) and (max-width: 767px) {
+  .wp-h-follow:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(4.7px + 0.8vw) !important; }
+  .wp-name-s.reviews > .wp-h-rev:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 18.9px !important; }
+  .section-crew.page-bl .wrapper-heading-crew:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 13.6px !important; }
+  .section.red .wp-name-s.marg:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 24px !important; }
+  .section.hero-serv .cont-hero-text > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 20.3px !important; }
+  .section.gl-pad .ds-label ~ h2.hero-about-p.s-90.h-105:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 7.2px !important; }
+  .wp-text-sec.ds-has-buy > .ds-label + h2:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 7.2px !important; }
+  .section.offer .cont-h-serv:not(.sub) > .wp-h-serv:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(5.9px - 0.92vw) !important; }
+  .wp-h-proc > h3.hero-about-p:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 6.4px !important; }
+  .section-about-us .wrapper-h-about-us:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 19.6px !important; }
+  .cont-h-cost > .wp-h-cost:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(18.8px - 0.72vw) !important; }
+  .section .wp-h-tip:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 18.9px !important; }
+  .cont-h-serv.sub > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 3.2px !important; }
+  .section.faq .cont-new.faq > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 3.2px !important; }
+  .wp-name-s.process > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 3.2px !important; }
+  .section.shop .wp-h-shop > .hero-about-p:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: 1.5px !important; }
+  .ub-hero .ub-txt > .ub-eye:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: -3.7px !important; }
+  .section.dark .divres__eyebrow:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 7px !important; }
+  .section.go .cont-new.go .wp-name-s:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 2.9px !important; }
+  .wp-p-approach > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 15.3px !important; }
+  .ds-pmodel .ds-pm-head > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: -6.5px !important; }
+}
+@media (max-width: 479px) {
+  .wp-h-follow:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(30.77px - 3.33vw) !important; }
+  .wp-name-s.reviews > .wp-h-rev:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(30.17px - 3.33vw) !important; }
+  .section-crew.page-bl .wrapper-heading-crew:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(18.67px - 1.83vw) !important; }
+  .section.red .wp-name-s.marg:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 23.8px !important; }
+  .section.hero-serv .cont-hero-text > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 20.25px !important; }
+  .section.gl-pad .ds-label ~ h2.hero-about-p.s-90.h-105:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(18.43px - 2.67vw) !important; }
+  .wp-text-sec.ds-has-buy > .ds-label + h2:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(18.43px - 2.67vw) !important; }
+  .section.offer .cont-h-serv:not(.sub) > .wp-h-serv:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(14.77px - 1.83vw) !important; }
+  .wp-h-proc > h3.hero-about-p:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(17.63px - 2.67vw) !important; }
+  .section-about-us .wrapper-h-about-us:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(27.03px - 1.74vw) !important; }
+  .cont-h-cost > .wp-h-cost:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(22.73px - 4.67vw) !important; }
+  .section .wp-h-tip:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(29.97px - 3.28vw) !important; }
+  .cont-h-serv.sub > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(15.8px - 3vw) !important; }
+  .section.faq .cont-new.faq > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(15.8px - 3vw) !important; }
+  .wp-name-s.process > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(15.8px - 3vw) !important; }
+  .section.shop .wp-h-shop > .hero-about-p:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-top: calc(14.7px - 3vw) !important; }
+  .ub-hero .ub-txt > .ub-eye:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: -3.75px !important; }
+  .section.dark .divres__eyebrow:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 6.94px !important; }
+  .section.go .cont-new.go .wp-name-s:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(10.27px - 2.33vw) !important; }
+  .wp-p-approach > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: 18px !important; } /* 11.12: same tag→heading gap as «Unsere Leistungen»; the 09.12 value went negative (tag over «Jedes») */
+  .ds-pmodel .ds-pm-head > .ds-label:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(1.46px - 1.81vw) !important; }
+  .section-reviews .wrapper-name-section-reviews:is(*, #ds-x):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-bottom: calc(15.6px - 2.9vw) !important; }
+}
+
+/* Page titles wrap on their own, balanced, no forced breaks (Denys 09.12: home hero H1 looked chopped into fragments) */
+.main-wrapper :is(h1:not(.rich-article h1, .card-policy h1, .card-policy-red), .section-hero .s-h1-new, .hero-about-p) { text-wrap: balance; }
+
+/* Footer on phones/tablets: space under the (c) / OD row = the side gutter (Denys 09.12, was 6rem) */
+@media (max-width: 991px) {
+  .page-wrapper > .footer:is(.footer, #ds-x):is(.footer, #ds-x) { padding-bottom: var(--ds-gutter); }
+  .footer .container-footer.mobile.ds-ft-credit .wrapper-link-footer > div:last-child:is(div, #ds-x):is(div, #ds-x) { margin-bottom: 0; }
+}
+
+/* merged hero titles (wf-fixes.js): one flowing, balanced paragraph */
+.main-wrapper .cont-hero-text-ab > .ds-hero-one:is(p, #ds-x):is(p, #ds-x) { display: block; width: 100%; margin: 0; text-wrap: balance; }
+
+.main-wrapper .cont-hero-text-ab > .ds-hero-one > .ds-hero-part:is(span, #ds-x):is(span, #ds-x) { display: inline; margin: 0; padding: 0; }
+/* Footer bottom row on desktop: space under (c) / OD = side gutter (Denys 09.12, was 1.75rem) */
+@media (min-width: 992px) {
+  .footer .container-footer:not(.mobile):is(.container-footer, #ds-x):is(.container-footer, #ds-x) { padding-bottom: var(--ds-gutter); }
+}
+
+/* over the OD credit the dot opens into a 44px glass ring around the mark, as on artakia.com (Denys 09.12) */
+body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; height: 2.75rem; background-color: rgb(255 255 255 / .15); border-color: rgb(255 255 255 / .5); }
+
+/* Artist Instagram button (Denys 09.12): fills red on hover, all artists DE+EN */
+@media (hover: hover) and (pointer: fine) {
+  .section-slider .ub .ub-ig:is(.ub-ig, #ds-x):is(.ub-ig, #ds-x):is(.ub-ig, #ds-x):is(:hover, :focus-visible) { background-color: var(--c-accent, #ea1010); border-color: var(--c-accent, #ea1010); color: var(--c-white, #fff); }
+}
+
+/* Artist «Über …» block (Denys 09.12): the photo alone on the left, the label on top of the text on the right (Luis, Ulyana; DE+EN). Only when the block has a photo: Iryna/Luis without one keep label left, text right */
+.section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-l:is(.ub-bio-l, #ds-x):is(.ub-bio-l, #ds-x):is(.ub-bio-l, #ds-x) { display: contents; }
+.section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph):is(.ub-bio, #ds-x):is(.ub-bio, #ds-x):is(.ub-bio, #ds-x) { grid-template-rows: auto 1fr; align-items: start; row-gap: 0; }
+.section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-l > .ub-bph { grid-column: 1; grid-row: 1 / span 2; }
+.section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-l > .ub-eye:is(.ub-eye, #ds-x):is(.ub-eye, #ds-x) { grid-column: 2; grid-row: 1; margin: 0 0 var(--ds-gap-title-lead, 2rem); }
+.section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-t:is(.ub-bio-t, #ds-x):is(.ub-bio-t, #ds-x) { grid-column: 2; grid-row: 2; }
+@media screen and (min-width: 992px) {
+  .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-l > .ub-bph { width: calc(100% - var(--g)); }
+}
+@media screen and (max-width: 767px) {
+  .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph):is(.ub-bio, #ds-x):is(.ub-bio, #ds-x):is(.ub-bio, #ds-x) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 0; }
+  .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-l > .ub-bph { grid-column: 1; grid-row: 1; margin-bottom: var(--ds-space-6, 1.5rem); }
+  .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-l > .ub-eye:is(.ub-eye, #ds-x):is(.ub-eye, #ds-x) { grid-column: 1; grid-row: 2; }
+  .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-t:is(.ub-bio-t, #ds-x):is(.ub-bio-t, #ds-x) { grid-column: 1; grid-row: 3; }
+}
+
+/* Tattoo-Stile List view (Denys 09.12): hovering a row no longer dims the other rows (Large / Small keep the dim) */
+[data-layout-status="list"] .grid-studio.gap-mob-10:has(> .card-serv:hover) > .card-serv:not(:hover):is(.card-serv, #ds-x):is(.card-serv, #ds-x) { opacity: 1; }
+/* … and the same on Über uns «Unsere Leistungen» in List view */
+[data-layout-status="list"] .grid-studio._3-column:has(.card-serv:is(:hover, :focus-visible)) .card-serv:not(:hover, :focus-visible):is(.card-serv, #ds-x):is(.card-serv, #ds-x) { opacity: 1; }
+/* Groß / Klein / Liste: the card title's own 0.8 s "transition: all" also slowed its opacity, so titles lagged behind
+   the switch fade; keep the size easing, drop opacity from it (09.12) */
+[data-layout-grid-item-title]:is(*, #ds-x) { transition-property: font-size, line-height, letter-spacing, margin, padding; }
+
+/* Walk-in Day hero video (Denys 11.12): first frame of the reel as the still, video fades in over it (domani motion) */
+.wrapper-hero-background.serv-sub.walk-in:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@3bc4c90f12adf3e66ab296083cac6e3f4a0b9f24/dist/media/walkin-h.webp") !important; background-position: 50% 50% !important; overflow: hidden; }
+@media (orientation: portrait) { .wrapper-hero-background.serv-sub.walk-in:is(div, #ds-x) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@3bc4c90f12adf3e66ab296083cac6e3f4a0b9f24/dist/media/walkin-v.webp") !important; } }
+.wrapper-hero-background.walk-in > video.ds-hero-video:is(video, #ds-x) { position: absolute; inset: 0; width: 100%; height: 100%; height: round(down, 100%, 1px); max-width: none; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity 1.2s cubic-bezier(.25, 1, .5, 1); pointer-events: none; }
+.wrapper-hero-background.walk-in > video.ds-hero-video.is-on:is(video, #ds-x) { opacity: 1; }
+
+/* Denys 11.12: headings are solid, never outlined. The old Webflow phone style (.hero-about-p.s-190.rev, <=479px)
+   drew a white -webkit-text-stroke round the bold glyphs (Über uns «Das sagen unsere Kunden»), so letters looked doubled/smeared on iPhone.
+   Every heading in the page body drops the stroke; intentional outline classes (.stroke, transparent fill) are left alone. */
+.main-wrapper :is(h1, h2, h3, h4, h5, h6):not(.stroke, .numb-card-serv, .numb-item-approach, .text-cust-border):is(*, #ds-x), .hero-about-p.s-190.rev:is(*, #ds-x) { -webkit-text-stroke-width: 0; }
+
+/* Photo parallax on the page's scroll timeline (client 12.12: image motion lagged on a phone at normal scroll speed). Where the
+   browser has scroll timelines (Safari 26+, Chrome) the drift runs in CSS on the compositor, from the frame's top at the screen
+   bottom (--ds-c0) to its bottom at the screen top (--ds-c1), set by dsSda in blitz-ds.js; the per-frame JS stands down.
+   Same amounts as the JS: studio sliders ±5 %, pre-footer photo ±7 % of its own height. */
+@keyframes ds-plx-studio { from { translate: 0 -5%; } to { translate: 0 5%; } }
+@keyframes ds-plx-go { from { translate: 0 -7%; } to { translate: 0 7%; } }
+@supports (animation-timeline: scroll(root block)) {
+  .slider.about.ds-sda .wrapper-image-slide > img { animation: ds-plx-studio 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) var(--ds-c1); }
+  .ds-go-vid.ds-sda img.ds-go-px { animation: ds-plx-go 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) var(--ds-c1); }
+}
+/* Denys 12.12 (iPhone): below 992px every side sheet (artist / team / blog) fills the whole screen, so its 1px left
+   border was a stray grey line down the left edge. The border only separates a sheet that leaves page visible beside it. */
+@media screen and (max-width: 991px) { .ds-panel .ds-panel__sheet:is(*, #ds-x) { border-left: 0; } }
+/* Groß / Klein / Liste switch below 992px (Denys 12.12): under 992 the cards are 2 per row on phones and 3 on tablets in
+   BOTH Groß and Klein, so Klein only hid the descriptions while its 3x3 icon promised a denser grid. Below 992 there are
+   two options only, Groß (2x2 icon = 2 per row with descriptions) and Liste; Klein stays on desktop where it is 6 per row. */
+@media screen and (max-width: 991px) {
+  .layout-buttons > .layout-btn[data-layout-button="small"]:is(button, #ds-x):is(button, #ds-x) { display: none; }
+}
+
+/* Denys 12.12: closing the phone menu showed a black screen for ~0.5 s. The black was painted by the overlay (fixed, full screen),
+   which Webflow keeps until its 200 ms slide-up ends (longer on a busy iPhone), while only the links slid away.
+   The black now belongs to the menu sheet itself, so the sheet slides up as one curtain and the page is visible behind it at once. */
+@media screen and (max-width: 991px) {
+  .header-2026 .w-nav-overlay:is(*, #ds-x) { background: transparent; }
+  .header-2026 .w-nav-overlay .cont-nav-menu.w-nav-menu:is(*, #ds-x):is(*, #ds-x) { background: var(--c-black, #000); }
+}
+
+/* Denys 12.12: in the open phone menu the list scrolled under the transparent bar, so «About us» ran under the logo.
+   While the menu is open the bar gets a black strip (full width, header height) that the list passes under. */
+@media screen and (max-width: 991px) {
+  html.ds-nav-open.ds-nav-open.ds-nav-open .header-2026 .cont-header.cont-header::after {
+    content: ""; display: block; position: absolute; z-index: -1; top: -.5rem; bottom: -.5rem; left: 50%; width: 100vw; transform: translateX(-50%);
+    background: var(--c-black, #000); pointer-events: none;
+  }
+}
+
+/* Denys 12.12: phone menu sub-items in one case, as on desktop. Phones used capitalize, so typed capitals stayed
+   («WALK IN day» → «WALK IN Day», FAQ sections in capitals, services in Title Case). Every sub-item is now in capitals, DE + EN. */
+@media screen and (max-width: 991px) {
+  .header-2026 .wp-nav-menu .wp-drop-nav .link-nav:is(.w-nav-link, .text-color-black):is(*, #ds-x):is(*, #ds-x) { text-transform: uppercase; }
+}
+
+/* Denys 12.12: the phone menu marks the page you are on in red (as HOME already was), also inside the drop-downs:
+   the parent (LEISTUNGEN / SERVICES / FAQ) and the current sub-item. Classes come from blitz-ds.js (ds-current), DE + EN. */
+@media screen and (max-width: 991px) {
+  .header-2026 .wp-nav-menu .drop-link.ds-current > .link-nav:is(*, #ds-x):is(*, #ds-x),
+  .header-2026 .wp-nav-menu .wp-drop-nav .link-nav.ds-current:is(.w-nav-link, .text-color-black):is(*, #ds-x):is(*, #ds-x) { color: var(--ds-accent-on-dark, #f6302f); }
+}
+
+/* ---------- Call with Iryna 15.12 ---------- */
+/* Service pages, «Unser Team» block: the new paragraph under the heading (data-ds="team-lead") is a lead like every other one
+   (DE+EN, page blocks and the serv-artists components). */
+.main-wrapper p[data-ds="team-lead"]:is(p, #ds-x):is(p, #ds-x):is(p, #ds-x) {
+  max-width: 30rem; margin: var(--ds-gap-title-lead, 2rem) 0 0;
+  color: var(--ds-lead); -webkit-text-fill-color: currentColor;
+  font-size: var(--ds-lead-size); font-weight: var(--ds-lead-weight); line-height: var(--ds-lead-lh); letter-spacing: 0; text-transform: none;
+}
+/* Shop «Top Seller»: the line under «Buy Now» is the same muted note as under the prices on the service pages */
+.main-wrapper .wp-but-buy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-3, .75rem); }
+.main-wrapper [data-ds="buy-note"]:is(div, #ds-x):is(div, #ds-x) { max-width: 22rem; color: var(--c-white-muted); font-size: var(--ds-fs-sm); line-height: var(--ds-lh-sm); }
+/* Clickable cards (home price cards → Preise, Leistungen steps): same hover as the steps, title turns red; keyboard focus ring */
+.main-wrapper [data-ds-href] { cursor: pointer; }
+.main-wrapper [data-ds-href]:focus-visible { outline: 2px solid var(--ds-accent-on-dark, #f6302f); outline-offset: 4px; }
+.main-wrapper [class^="card-price"][data-ds-href] .text-card-price:is(*, #ds-x) { transition: color .3s var(--ds-ease, ease); }
+@media (hover: hover) and (pointer: fine) {
+  .main-wrapper [class^="card-price"][data-ds-href]:hover .text-card-price:is(*, #ds-x):is(*, #ds-x),
+  .main-wrapper [class^="card-price"][data-ds-href]:hover .text-card-price :is(strong, #ds-x) { color: var(--ds-accent-on-dark, #f6302f); -webkit-text-fill-color: currentColor; }
+}
+/* Artist profiles on phones (Iryna 15.12, Ulyana; same for Natalie): no two photos in a row. Hero = text then portrait,
+   so «Über …» = label, text, then its photo; desktop keeps photo left / text right. */
+@media screen and (max-width: 767px) {
+  .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-l > .ub-eye:is(.ub-eye, #ds-x):is(.ub-eye, #ds-x):is(.ub-eye, #ds-x) { grid-row: 1; }
+  .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-t:is(.ub-bio-t, #ds-x):is(.ub-bio-t, #ds-x):is(.ub-bio-t, #ds-x) { grid-row: 2; }
+  .section-slider .ub .ub-bio:has(> .ub-bio-l > .ub-bph) > .ub-bio-l > .ub-bph:is(.ub-bph, #ds-x) { grid-row: 3; margin: var(--ds-space-8, 2rem) 0 0; }
+}
+/* DE Home price card 2 is .card-price-small-g (EN: .card-price-small): white text like cards 1 and 3 (it was dark ink) */
+.main-wrapper > .section-price .card-price-small-g:is(div, #ds-x), .main-wrapper > .section-price .card-price-small-g :is(*, #ds-x):is(*, #ds-x) { color: var(--c-white); -webkit-text-fill-color: currentColor; }
+
+/* ---------- PageSpeed 22.12: what is far below the first screen does not load with it ----------
+   Card photos (CSS backgrounds) wait for .ds-near (blitz-ds.js adds it two screens ahead; same list there). */
+html.w-mod-js :is(.section-price :is(.card-price, .card-price-small, .card-price-small-g, .card-price-small-second), .section-crew :is(.card-crew, .card-crew-marketer, .card-crew-third), .cont-new.shop):not(.ds-near),
+html.w-mod-js :is(.section-price :is(.card-price, .card-price-small, .card-price-small-g, .card-price-small-second), .section-crew :is(.card-crew, .card-crew-marketer, .card-crew-third), .cont-new.shop):not(.ds-near)::before,
+html.w-mod-js :is(.section-price :is(.card-price, .card-price-small, .card-price-small-g, .card-price-small-second), .section-crew :is(.card-crew, .card-crew-marketer, .card-crew-third), .cont-new.shop):not(.ds-near)::after { background-image: none !important; }
+/* the works slider is replaced by the mosaic (home.js): hidden from the start, or its 9+ full-size photos load for nothing */
+html.w-mod-js .section-case:is(.home, .eng) .slider-case:is(div, #ds-x):is(div, #ds-x) { display: none; }
+/* phone price cards: the same pictures as Webflow's 860 KB PNGs, as WebP (24 KB) */
+@media (max-width: 479px) {
+  .section-price :is(.card-price-small, .card-price-small-g):is(div, #ds-x) { background-image: url("../img/price-29.webp"); }
+  .section-price .card-price-small-second:is(div, #ds-x) { background-image: url("../img/price-30.webp"); }
+}
+/* were two separate site scripts (dsapproachfix, dsgalleryodd), each one a render-blocking file for a single rule */
+.list-approach:is(*, #ds-x) { transform: none !important; }
+@media screen and (min-width: 1024px) { .cont-exmp > .wp-exmp:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--g, 1rem)) / 2); } }
