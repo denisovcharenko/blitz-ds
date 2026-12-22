@@ -483,9 +483,11 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
 .ds-tl-fill { position: absolute; inset: 0; background-color: var(--ds-accent); transform: scaleY(0); transform-origin: 50% 0; }
 
 /* States: steps ahead are quiet, passed steps are lit, the leading step is full strength */
-.ds-tl > .divstep > :is(.divstep__node, .divstep__body) { opacity: .3; transition: opacity .35s var(--ds-ease); }
-.ds-tl > .divstep[data-status="active"] > :is(.divstep__node, .divstep__body) { opacity: .55; }
-.ds-tl > .divstep[data-current] > :is(.divstep__node, .divstep__body) { opacity: 1; }
+.ds-tl > .divstep > :is(.divstep__node, .divstep__body) { transition: opacity .35s var(--ds-ease); }
+/* only while the block is on (or close to) the screen: .ds-tl-on, home.js (Accessibility 22.12) */
+.ds-tl.ds-tl-on > .divstep > :is(.divstep__node, .divstep__body) { opacity: .3; }
+.ds-tl.ds-tl-on > .divstep[data-status="active"] > :is(.divstep__node, .divstep__body) { opacity: .55; }
+.ds-tl.ds-tl-on > .divstep[data-current] > :is(.divstep__node, .divstep__body) { opacity: 1; }
 .ds-tl > .divstep[data-status="active"] > .ds-tl-marker { border-color: var(--ds-accent); background-color: var(--ds-accent); color: var(--ds-white); }
 
 @media screen and (max-width: 767px) {
@@ -1448,10 +1450,17 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
   from { transform: translate(calc(var(--dx) * var(--k) * 1px), calc(var(--dy) * var(--k) * 1px)) rotate(calc(var(--r) * 1deg)) scale(.7); opacity: .1; }
   to { transform: translate(0px, 0px) rotate(0deg) scale(1); opacity: 1; }
 }
+/* the red link tile keeps its text at full strength until the tiles start to fly in (Accessibility 22.12: it stood at 10% below the screen) */
+@keyframes ds-mos-in-t {
+  from { transform: translate(calc(var(--dx) * var(--k) * 1px), calc(var(--dy) * var(--k) * 1px)) rotate(calc(var(--r) * 1deg)) scale(.7); }
+  to { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+}
+@keyframes ds-mos-in-o { from { opacity: .1; } to { opacity: 1; } }
 @keyframes ds-mos-px { from { translate: 0 calc(-100% * var(--a) / (1 + var(--a))); } to { translate: 0 0; } }
 @supports (animation-timeline: scroll(root block)) {
   .ds-mos.ds-sda { --k: 1; }
   @media (max-width: 767px) { .ds-mos.ds-sda { --k: .4; } }
   .ds-mos.ds-sda > * { animation: ds-mos-in 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) calc(var(--ds-c0) + .6 * var(--ds-vh)); }
+  .ds-mos.ds-sda > .ds-mos-go { opacity: 1; animation-name: ds-mos-in-t, ds-mos-in-o; animation-fill-mode: both, forwards; }
   .ds-mos.ds-sda.ds-mos-px img { animation: ds-mos-px 1ms linear both; animation-timeline: scroll(root block); animation-range: calc(var(--ds-c0) + .6 * var(--ds-vh)) var(--ds-c1); }
 }
