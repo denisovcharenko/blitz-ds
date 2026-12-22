@@ -4097,6 +4097,8 @@ mo.observe(sec, { childList: true, subtree: true });
   all('a.brand:not([aria-label])', function (a) { var i = a.querySelector('img'); if (!a.textContent.trim() && !(i && i.alt)) a.setAttribute('aria-label', 'Blitz Tattoo – ' + (en ? 'Home' : 'Startseite')); });
   // home: the line under the page title comes straight after the h1, so it is a second-level heading
   all('h3.text-size-m-22.s-h3', function (h) { h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '2'); });
+  // section titles hidden in Webflow: without them the outline jumps from h1 to h3. After the layout scripts, which look for hidden titles
+  dsJob.after(function () { all('.main-wrapper h2.hidden', function (h) { if (h.textContent.trim()) h.classList.add('ds-sr'); }); });
   // Webflow names every lightbox link "open lightbox"; a link with its own text goes by that text
   function box() { all('a.w-lightbox[aria-label="open lightbox"]', function (a) { if (a.textContent.trim()) a.removeAttribute('aria-label'); }); }
   if (window.jQuery) jQuery(function () { setTimeout(box); }); // after Webflow's own ready
