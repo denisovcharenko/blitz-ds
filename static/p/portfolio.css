@@ -90,3 +90,22 @@ html.ds-gal-px .section.galery .wp-im-gal img:is(img, #ds-x) { scale: 1.25; tran
 @supports (animation-timeline: scroll(root block)) {
   html.ds-gal-px .section.galery .wp-im-gal.ds-sda img { animation: ds-gal-px 1ms linear both; animation-timeline: scroll(root block); animation-range: var(--ds-c0) var(--ds-c1); }
 }
+
+/* Photo frames keep their height before the photo arrives (22.12, PageSpeed: the lazy photos have no size in the HTML, so the empty
+   frames were 0px high and every loaded photo pushed the rest down). Ratios by asset id, the same ids on DE and EN; a photo that is
+   not listed starts at 4:5 and takes its own ratio once loaded. In Webflow a new photo needs one more id here. */
+.section.galery .cont-im-gal, .section.galery .cont-im-gal > div { width: 100%; }
+.section.galery .cont-im-gal img { aspect-ratio: auto 4 / 5; }
+.section.galery .cont-im-gal img:is([src*="6aff2268bab93230b14d1bb4"], [src*="6aff22681ce4b47a30d3f03a"]) { aspect-ratio: 1006 / 1264; }
+.section.galery .cont-im-gal img:is([src*="6aff22c9f4936fde153f111a"]) { aspect-ratio: 1205 / 1600; }
+.section.galery .cont-im-gal img:is([src*="6aff22c73e130ff8187a6a00"]) { aspect-ratio: 911 / 1600; }
+.section.galery .cont-im-gal img:is([src*="6aff22c930de8570a503b470"]) { aspect-ratio: 1280 / 1600; }
+.section.galery .cont-im-gal img:is([src*="6aff22cad079aa775504cdad"], [src*="6aff22c9d079aa775504cd09"], [src*="6aff22c8d079aa775504ccf2"], [src*="6aff2308f4936fde153f285c"], [src*="6aff22cbc2d5031d97800b91"], [src*="6aff22cb4f4a06bb1cba0113"]) { aspect-ratio: 1200 / 1600; }
+.section.galery .cont-im-gal img:is([src*="6af4aa809d5f6ede210ed2dc"], [src*="6af4aa809d5f6ede210ed2db"], [src*="6af4aa809d5f6ede210ed2d7"], [src*="6af4aa809d5f6ede210ed2ea"], [src*="6af4aa809d5f6ede210ed2e8"], [src*="6af4aa809d5f6ede210ed2eb"], [src*="6af4aa809d5f6ede210ed2da"], [src*="6af4aa809d5f6ede210ed2d9"]) { aspect-ratio: 894 / 1107; }
+.section.galery .cont-im-gal img:is([src*="6af4aa809d5f6ede210ed2e9"], [src*="6af4aa809d5f6ede210ed2d8"], [src*="6af4aa809d5f6ede210ed2d6"], [src*="6af4aa809d5f6ede210ed2dd"]) { aspect-ratio: 897 / 1107; }
+.section.galery .cont-im-gal img:is([src*="6aff22697e64c971548d1a49"], [src*="6aff226abab93230b14d1c61"]) { aspect-ratio: 968 / 1264; }
+.section.galery .cont-im-gal img:is([src*="6aff22c82bae2c9ae42c0029"]) { aspect-ratio: 1067 / 1600; }
+.section.galery .cont-im-gal img:is([src*="6b189677ba2f18b80cab082a"]) { aspect-ratio: 940 / 1264; }
+.section.galery .cont-im-gal img:is([src*="6aff22cb496f813b569bec64"]) { aspect-ratio: 1201 / 1600; }
+.section.galery .cont-im-gal img:is([src*="6aff226a09b7512e39d4f2e4"]) { aspect-ratio: 968 / 1196; }
+.section.galery .cont-im-gal img:is([src*="6aff230903d78515d8b3a451"]) { aspect-ratio: 1086 / 1448; }
