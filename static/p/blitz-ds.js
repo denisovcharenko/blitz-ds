@@ -962,7 +962,8 @@ var team = [], seen = {};
 document.querySelectorAll('.card-team').forEach(function (t) {
 var a = t.querySelector('a[href]'), img = t.querySelector('.bg-card-team img');
 if (!a || !img || seen[a.getAttribute('href')]) return;
-seen[a.getAttribute('href')] = 1; team.push([a.getAttribute('href'), img.currentSrc || img.src]);
+seen[a.getAttribute('href')] = 1; var nm = t.querySelector('h2, h3, h4, .hero-about-p, [class*="name"]');
+team.push([a.getAttribute('href'), img.currentSrc || img.src, nm && nm.textContent.trim() || a.getAttribute('href').split('/').pop()]);
 });
 var artists = null;
 cards.forEach(function (c) { if (!artists && /künstler|artists/i.test(c.textContent)) artists = c; });
@@ -970,7 +971,7 @@ var num = artists && artists.querySelector('.hero-about-p');
 if (num && team.length) {
 var box = document.createElement('span'); box.className = 'ds-faces';
 team.forEach(function (m) {
-var a = document.createElement('a'); a.href = m[0];
+var a = document.createElement('a'); a.href = m[0]; a.setAttribute('aria-label', m[2]);
 var im = document.createElement('img'); im.src = m[1]; im.alt = ''; im.loading = 'lazy';
 a.appendChild(im); box.appendChild(a);
 });
@@ -1318,6 +1319,7 @@ sec.classList.add('ds-fpar__inner');
 // two screens before the footer comes up (PageSpeed 22.12: Google's map is ~0.5 MB of script and nobody sees it at the top).
 // A new element, not a new src: a changed src would add a step to the Back button.
 [].forEach.call(sec.querySelectorAll('iframe[src]'), function (f) {
+if (!f.title) f.title = /^\/en(\/|$)/.test(location.pathname) ? 'Map: Blitz Tattoo Studio Dresden' : 'Karte: Blitz Tattoo Studio Dresden'; // before the copy
 var c = f.cloneNode(false); c.removeAttribute('loading'); f.removeAttribute('src');
 var go = function () { f.replaceWith(c); };
 if (!window.IntersectionObserver) return go();
@@ -1870,6 +1872,8 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
       hs.forEach(function (h) {
         var played = false, delay = offset;
         var split = SplitText.create(h, {
+          // whole lines stay readable text, so only real headings carry the title as a label (it is not allowed on a plain div or p)
+          aria: /^H[1-6]$/.test(h.tagName) ? 'auto' : 'none',
           type: 'lines', mask: 'lines', autoSplit: true, linesClass: 'ds-split-line', // not 'line': the site has a 1px .line divider
           onSplit: function (instance) {
             show();
@@ -3628,7 +3632,7 @@ mo.observe(sec, { childList: true, subtree: true });
     [].forEach.call(words, function (w) {
       var t = w.textContent.trim();
       if (!t || w.querySelector('.ds-ftl')) return;
-      w.setAttribute('aria-label', t); w.textContent = '';
+      w.setAttribute('role', 'img'); w.setAttribute('aria-label', t); w.textContent = ''; // a name is only allowed on an element with a role
       for (var i = 0; i < t.length; i++) {
         var s = document.createElement('span'); s.className = 'ds-ftl'; s.setAttribute('aria-hidden', 'true');
         s.style.setProperty('--i', i0++); s.textContent = t[i]; w.appendChild(s);
@@ -3999,7 +4003,7 @@ mo.observe(sec, { childList: true, subtree: true });
   }
   var price = en ? '/en/price' : '/preise';
   document.querySelectorAll('#price .wrapper-card-price > [class^="card-price"]').forEach(function (c) {
-    var t = c.querySelector('.text-card-price'); link(c, price, t ? t.textContent.trim() + (en ? ' – prices' : ' – Preise') : null);
+    link(c, price); // its own text is its name
   });
   var wa = document.querySelector('a[href*="wa.me/"]');
   var form = document.getElementById('book') ? '#book' : (en ? '/en/contact#book' : '/kontakt#book');
@@ -4007,7 +4011,7 @@ mo.observe(sec, { childList: true, subtree: true });
   document.querySelectorAll('.cont-text-proc').forEach(function (box) {
     var steps = box.querySelectorAll(':scope > .item-proc');
     if (steps.length !== 4) return;
-    steps.forEach(function (s, i) { var h = s.querySelector('h3'); link(s, to[i], h ? h.textContent.trim() : null); });
+    steps.forEach(function (s, i) { var h = s.querySelector('h3'); link(s, to[i]); /* its own text is its name */ });
   });
 })();
 
@@ -4021,4 +4025,28 @@ mo.observe(sec, { childList: true, subtree: true });
     es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('ds-near'); } });
   }, { rootMargin: '200% 100%' });
   els.forEach(function (e) { io.observe(e); });
+})();
+
+/* Accessibility (Denys 22.12): names for things that only had a picture, a generic label or none. Nothing here changes the look. */
+(function () {
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  function all(s, f) { [].forEach.call(document.querySelectorAll(s), f); }
+  all('iframe[src*="google.com/maps"]:not([title])', function (f) { f.title = en ? 'Map: Blitz Tattoo Studio Dresden' : 'Karte: Blitz Tattoo Studio Dresden'; });
+  // the three quick-contact icons were all called "social link"
+  all('a[aria-label="social link"]', function (a) {
+    var h = a.getAttribute('href') || '';
+    var n = /wa\.me|whatsapp/.test(h) ? 'WhatsApp' : /^tel:/.test(h) ? (en ? 'Call us' : 'Anrufen') : /^mailto:/.test(h) ? 'E-Mail' : '';
+    if (n) a.setAttribute('aria-label', n);
+  });
+  all('a[aria-label="button back to hero"]', function (a) { a.setAttribute('aria-label', en ? 'Back to top' : 'Nach oben'); });
+  // the page's footer landmark is the red bar outside <main>; the contact block inside <main> is a named region
+  all('.page-wrapper > .footer:not([role])', function (f) { f.setAttribute('role', 'contentinfo'); });
+  all('.section-contact[role="contentinfo"]', function (s) { s.setAttribute('role', 'region'); s.setAttribute('aria-label', en ? 'Contact' : 'Kontakt'); });
+  // the EN logo link has no text and an empty alt
+  all('a.brand:not([aria-label])', function (a) { var i = a.querySelector('img'); if (!a.textContent.trim() && !(i && i.alt)) a.setAttribute('aria-label', 'Blitz Tattoo – ' + (en ? 'Home' : 'Startseite')); });
+  // home: the line under the page title comes straight after the h1, so it is a second-level heading
+  all('h3.text-size-m-22.s-h3', function (h) { h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '2'); });
+  // Webflow names every lightbox link "open lightbox"; a link with its own text goes by that text
+  function box() { all('a.w-lightbox[aria-label="open lightbox"]', function (a) { if (a.textContent.trim()) a.removeAttribute('aria-label'); }); }
+  dsJob.after(box); dsJob.load(box);
 })();

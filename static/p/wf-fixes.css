@@ -465,3 +465,9 @@ html.w-mod-js .section-case:is(.home, .eng) .slider-case:is(div, #ds-x):is(div, 
 /* were two separate site scripts (dsapproachfix, dsgalleryodd), each one a render-blocking file for a single rule */
 .list-approach:is(*, #ds-x) { transform: none !important; }
 @media screen and (min-width: 1024px) { .cont-exmp > .wp-exmp:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--g, 1rem)) / 2); } }
+
+/* ---------- Accessibility 22.12 ----------
+   Small text on brand red: white at 64-78% is 2.4-3.1:1, full white 4.6:1. Rule for every red surface: --c-white, never muted or dim. */
+:is(.section-contact, .page-wrapper > .footer, .ds-pm-card.is-hot, .main-wrapper:has(> .section.hero-shop) > .section.over-hide .ds-sec-tag) { --c-white-muted: #fff; --c-white-dim: #fff; }
+/* an empty, 0px wide sub-menu left in the header still took a Tab stop without a name */
+.header-2026 .drop-nav.hidden { visibility: hidden; }

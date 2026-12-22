@@ -86,6 +86,9 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
     function refresh() { measure(); update(); }
 
     refresh();
+    // the steps are dimmed only while the reader is near the block; before that the text stays at full strength
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { root.classList.toggle('ds-tl-on', es[es.length - 1].isIntersecting); }, { rootMargin: '60% 0px' }).observe(root);
+    else root.classList.add('ds-tl-on');
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', refresh);
     dsJob.load(refresh);
