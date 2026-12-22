@@ -20,14 +20,17 @@
   order: -1;
   grid-column: 1 / -1 !important;
   grid-row: auto !important;
+  width: auto;
+  justify-self: stretch;
   margin-inline: calc(-1 * var(--ds-gutter));
   margin-bottom: var(--ds-space-8);
 }
-.section-hero .container-hero-button > .item-hero:is(div, #ds-x) {
+.section-hero .container-hero-button > .item-hero:is(div, a, #ds-x) {
   order: 0;
   grid-column: auto !important;
   grid-row: auto !important;
   align-self: stretch;
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
@@ -74,7 +77,7 @@
     padding-bottom: var(--ds-space-6);
   }
   .section-hero .container-hero-button:has(> .item-hero) > .wrapper-hero-button:is(div, #ds-x) { margin-bottom: calc(var(--ds-space-4) - var(--ds-space-6)); }
-  .section-hero .container-hero-button > .item-hero:is(div, #ds-x) { gap: var(--ds-space-3); }
+  .section-hero .container-hero-button > .item-hero:is(div, a, #ds-x) { gap: var(--ds-space-3); }
 }
 @media (max-width: 767px) {
   .section-hero .cont-hero-map > div.capptalize-aa { display: inline-flex; align-items: center; min-height: 44px; }
@@ -446,3 +449,19 @@ body:has(.ds-od:hover) .ds-dot:not(.is-close):is(*, #ds-x) { width: 2.75rem; hei
 }
 /* DE Home price card 2 is .card-price-small-g (EN: .card-price-small): white text like cards 1 and 3 (it was dark ink) */
 .main-wrapper > .section-price .card-price-small-g:is(div, #ds-x), .main-wrapper > .section-price .card-price-small-g :is(*, #ds-x):is(*, #ds-x) { color: var(--c-white); -webkit-text-fill-color: currentColor; }
+
+/* ---------- PageSpeed 22.12: what is far below the first screen does not load with it ----------
+   Card photos (CSS backgrounds) wait for .ds-near (blitz-ds.js adds it two screens ahead; same list there). */
+html.w-mod-js :is(.section-price :is(.card-price, .card-price-small, .card-price-small-g, .card-price-small-second), .section-crew :is(.card-crew, .card-crew-marketer, .card-crew-third), .cont-new.shop):not(.ds-near),
+html.w-mod-js :is(.section-price :is(.card-price, .card-price-small, .card-price-small-g, .card-price-small-second), .section-crew :is(.card-crew, .card-crew-marketer, .card-crew-third), .cont-new.shop):not(.ds-near)::before,
+html.w-mod-js :is(.section-price :is(.card-price, .card-price-small, .card-price-small-g, .card-price-small-second), .section-crew :is(.card-crew, .card-crew-marketer, .card-crew-third), .cont-new.shop):not(.ds-near)::after { background-image: none !important; }
+/* the works slider is replaced by the mosaic (home.js): hidden from the start, or its 9+ full-size photos load for nothing */
+html.w-mod-js .section-case:is(.home, .eng) .slider-case:is(div, #ds-x):is(div, #ds-x) { display: none; }
+/* phone price cards: the same pictures as Webflow's 860 KB PNGs, as WebP (24 KB) */
+@media (max-width: 479px) {
+  .section-price :is(.card-price-small, .card-price-small-g):is(div, #ds-x) { background-image: url("../img/price-29.webp"); }
+  .section-price .card-price-small-second:is(div, #ds-x) { background-image: url("../img/price-30.webp"); }
+}
+/* were two separate site scripts (dsapproachfix, dsgalleryodd), each one a render-blocking file for a single rule */
+.list-approach:is(*, #ds-x) { transform: none !important; }
+@media screen and (min-width: 1024px) { .cont-exmp > .wp-exmp:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--g, 1rem)) / 2); } }

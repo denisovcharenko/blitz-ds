@@ -1,3 +1,39 @@
+// Start-up queue (PageSpeed 22.12). The layer used to start in one go: about 0.7 s of blocked phone. tools/build-min.mjs wraps every
+// top-level block of the layer in dsJob.add(), so the same blocks run in the same order, but the browser gets a breath between them.
+// jQuery's ready (Webflow's sliders, menu, interactions) waits for the end of the queue, as it did when the layer was one task.
+//   dsJob(fn)      -> a function that runs fn through the queue (for promise callbacks)
+//   dsJob.add(fn)  -> queue fn; dsJob.steps(gen) -> run a generator now, piece by piece, before anything queued later
+//   dsJob.after(fn)-> once every block has run and the document is parsed; dsJob.load(fn) -> the same, plus the window's load event
+(function () {
+  var q = [], on = false, idle = true, parsed = false, loaded = document.readyState === 'complete', open = false, late = [], ch = new MessageChannel(), jq = window.jQuery;
+  function add(f) { q.push(f); kick(); }
+  function kick() { if (!on) { on = true; ch.port2.postMessage(0); } }
+  function safe(f) { try { return f(); } catch (e) { setTimeout(function () { throw e; }); } } // one broken block does not stop the rest
+  function end() { // all blocks have run
+    if (open || !parsed || q.length) return;
+    open = true;
+    late.splice(0).forEach(add); ready();
+    if (jq && jq.holdReady) add(function () { jq.holdReady(false); });
+  }
+  ch.port1.onmessage = function () {
+    var t = performance.now();
+    while (q.length && performance.now() - t < 30) safe(q.shift());
+    on = false;
+    if (q.length) kick(); else end();
+  };
+  if (jq && jq.holdReady) jq.holdReady(true);
+  var ready, drained = new Promise(function (r) { ready = r; });
+  function job(f) { return function () { var a = arguments; add(function () { f.apply(null, a); }); }; }
+  job.add = add;
+  job.steps = function (g) { var it = g(); (function step() { var x = safe(function () { return it.next(); }); if (x && !x.done) { q.unshift(step); kick(); } })(); };
+  job.after = function (f) { if (open) add(f); else late.push(f); };
+  job.load = function (f) { job.after(function () { if (loaded) f(); else addEventListener('load', f); }); };
+  job.drained = drained;
+  window.dsJob = job;
+  addEventListener('load', function () { loaded = true; });
+  function dom() { parsed = true; kick(); }
+  if (document.readyState === 'complete') dom(); else document.addEventListener('DOMContentLoaded', dom);
+})();
 // Webflow-only, runs before the layer: a DS block that lives in an HTML embed is moved out of its embed wrapper, so
 // the page has the same structure as the preview (section head, reveals, rhythm, type roles, child selectors).
 // Unwrapped: a whole section (.main-wrapper > .w-embed > section), or any DS-only block (.w-embed > [class*="ds-"]).
@@ -38,7 +74,7 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
     measure();
     if (!on) {
       on = true;
-      addEventListener('resize', req); addEventListener('load', req); document.addEventListener('ds-page-in', req);
+      addEventListener('resize', req); dsJob.load(req); document.addEventListener('ds-page-in', req);
       if (window.ResizeObserver) new ResizeObserver(req).observe(document.body); // content above loaded late: frames moved
     }
     return true;
@@ -372,19 +408,24 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
     }
     return true;
   }
-  function run() {
+  function* run() { // in steps of 150 elements: see dsJob
     var all = document.querySelectorAll('body *');
     var skip = '.header-2026, script, style, svg *, img, video, iframe, .ds-grid';
+    // Reads and writes are batched (PageSpeed 22.12): every class added between two reads made the browser restyle and lay out again.
+    var boxes = [], lines = [], hairs = [];
     // 1) light boxes
     for (var i = 0; i < all.length; i++) {
+      if (i % 150 === 149) yield;
       var e = all[i]; if (e.matches(skip) || e.closest('.header-2026, .ti-widget, .ds-light')) continue;
       // icons, plus signs, buttons and checkboxes are white on purpose
       if (e.matches('[class*="arrow"], [class*="line-plus"], button, .button, [class*="button"], [class*="checkbox"], .w-slider-dot')) continue;
       var o = rgb(getComputedStyle(e).backgroundColor);
-      if (o && o.a > .5 && lum(o) > .55 && !red(o)) e.classList.add('ds-dk-box');
+      if (o && o.a > .5 && lum(o) > .55 && !red(o)) boxes.push(e);
     }
+    boxes.forEach(function (b) { b.classList.add('ds-dk-box'); });
     // 2) text and 3) lines, measured after the boxes turned dark
     for (var j = 0; j < all.length; j++) {
+      if (j % 150 === 149) yield;
       var el = all[j]; if (el.matches(skip) || el.closest('.header-2026, .ti-widget, .ds-light')) continue; // .ds-light = blocks designed light on purpose // the reviews widget keeps its own light cards
       var s = getComputedStyle(el);
       var own = false;
@@ -396,13 +437,15 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
       var sides = ['Top', 'Right', 'Bottom', 'Left'];
       for (var q = 0; q < 4; q++) {
         var w = parseFloat(s['border' + sides[q] + 'Width']), bc = rgb(s['border' + sides[q] + 'Color']);
-        if (w > 0 && bc && bc.a > .05 && !red(bc) && lum(bc) < .35 && groundIsDark(el)) { el.classList.add('ds-dk-line'); break; }
+        if (w > 0 && bc && bc.a > .05 && !red(bc) && lum(bc) < .35 && groundIsDark(el)) { lines.push(el); break; }
       }
       var nb = 0; for (var q2 = 0; q2 < 4; q2++) if (parseFloat(s['border' + sides[q2] + 'Width']) > 0 && s['border' + sides[q2] + 'Style'] !== 'none') nb++;
-      if (nb && nb < 4 && !el.matches('input, textarea, select, button, .w-button, [class*="button"]:not(.wp-drop-nav a)') && !red(rgb(s.borderTopColor) || rgb(s.borderBottomColor) || {r:0,g:0,b:0,a:0})) el.classList.add('ds-hair');
+      if (nb && nb < 4 && !el.matches('input, textarea, select, button, .w-button, [class*="button"]:not(.wp-drop-nav a)') && !red(rgb(s.borderTopColor) || rgb(s.borderBottomColor) || {r:0,g:0,b:0,a:0})) hairs.push(el);
     }
+    lines.forEach(function (l) { l.classList.add('ds-dk-line'); });
+    hairs.forEach(function (h) { h.classList.add('ds-hair'); });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  dsJob.steps(run);
 })();
 
 // Header over the hero: no bar, just the content on the photo. The bar comes back once the hero has scrolled away.
@@ -447,7 +490,8 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
       document.documentElement.classList.add('ds-gsap');
       return gsap;
     })
-    .catch(function () { return null; });
+    .catch(function () { return null; })
+    .then(function (g) { return dsJob.drained.then(function () { return g; }); }); // never before the last block of the layer has run
 })();
 
 // Header shrinks on scroll (desktop). Scrolling down past 80px: logo, menu and language fade out and the menu's glass
@@ -801,18 +845,21 @@ while (b.parentElement !== lca) b = b.parentElement;
 if (a === b) continue;
 while (getComputedStyle(b).display === 'contents' && b !== head) { var nb = null; for (var c = 0; c < b.children.length; c++) if (b.children[c].contains(head)) nb = b.children[c]; if (!nb) break; b = nb; }
 lca.classList.add('ds-sec-head');
+// classes instead of :has(*) / section:has(...) in the CSS: those restyled the whole page on every DOM insertion (PageSpeed 22.12)
+var cols = lca.closest('section'); if (cols && cols.querySelector('.cont-process, .ds-ap-grid')) cols.classList.add('ds-cols');
+var leaf = function (t) { [].forEach.call(t.querySelectorAll('p, div'), function (e) { if (!e.firstElementChild) e.classList.add('ds-leaf'); }); };
 var hb = head; while (hb !== b && getComputedStyle(hb).display === 'inline') hb = hb.parentElement; // an inline heading span: measure its line box
 var hcs = getComputedStyle(hb), hfs = parseFloat(hcs.fontSize), hlh = parseFloat(hcs.lineHeight) || hfs * 1.2;
 lca.style.setProperty('--ds-capline', (hlh / 2 - .36 * hfs).toFixed(2) + 'px'); // cap line of this heading (edit 54), see global.css
 a.classList.add('ds-sec-tag');
-b.classList.add('ds-sec-title');
+b.classList.add('ds-sec-title'); leaf(b);
 var prev = b, whole = '';
 var hid = lca.querySelectorAll('h1, h2, h3');
 for (var w = 0; w < hid.length; w++) if (!hid[w].getClientRects().length) whole += ' ' + hid[w].textContent.replace(/\s+/g, ' ');
 for (var n = b.nextElementSibling; n; n = n.nextElementSibling) {
 var t = n.matches('.ds-t-h2') ? n : n.querySelector('.ds-t-h2');
 if (!(t && t.getBoundingClientRect().width > 0 && whole.indexOf(n.textContent.replace(/\s+/g, ' ').trim()) > -1 && n.getBoundingClientRect().top - prev.getBoundingClientRect().bottom < 40)) break;
-n.classList.add('ds-sec-title');
+n.classList.add('ds-sec-title'); leaf(n);
 var pull = n.getBoundingClientRect().top - prev.getBoundingClientRect().bottom;
 if (pull > 0) n.style.setProperty('--sec-pull', pull + 'px');
 prev = n;
@@ -828,10 +875,10 @@ if (sl > 1) a.style.setProperty('--sec-left', sl + 'px');
 }
 var again = function () { later.forEach(function (f) { f(); }); };
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
-window.addEventListener('load', function () { again(); setTimeout(again, 600); });
+dsJob.load(function () { again(); setTimeout(again, 600); });
 window.addEventListener('resize', again);
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
+dsJob.after(run);
 })();
 (function () {
 var root = document.documentElement, on = null;
@@ -1174,7 +1221,7 @@ lb.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clien
 ['wheel', 'touchmove'].forEach(function (t) { lb.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });
 window.addEventListener('resize', function () { if (open && !busy) place(target(idx)); });
 }
-if (document.readyState === 'complete') init(); else { document.addEventListener('DOMContentLoaded', init); addEventListener('load', init); } // waits for page scripts that build cells (home mosaic)
+dsJob.after(init); dsJob.load(init); // waits for page scripts that build cells (home mosaic)
 })();
 (function () {
 if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -1267,8 +1314,16 @@ wrap.className = 'ds-fpar';
 sec.parentNode.insertBefore(wrap, sec);
 wrap.appendChild(sec);
 sec.classList.add('ds-fpar__inner');
-// moving the section aborts the map iframe's first load (some browsers then show a broken page): start it again
-[].forEach.call(sec.querySelectorAll('iframe[src]'), function (f) { var u = f.getAttribute('src'); f.removeAttribute('loading'); f.setAttribute('src', 'about:blank'); requestAnimationFrame(function () { f.setAttribute('src', u); }); });
+// moving the section aborts the map iframe's first load (some browsers then show a broken page): a fresh copy of it loads instead,
+// two screens before the footer comes up (PageSpeed 22.12: Google's map is ~0.5 MB of script and nobody sees it at the top).
+// A new element, not a new src: a changed src would add a step to the Back button.
+[].forEach.call(sec.querySelectorAll('iframe[src]'), function (f) {
+var c = f.cloneNode(false); c.removeAttribute('loading'); f.removeAttribute('src');
+var go = function () { f.replaceWith(c); };
+if (!window.IntersectionObserver) return go();
+var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '200% 0px' });
+io.observe(wrap);
+});
 var dark = document.createElement('div');
 dark.className = 'ds-fpar__dark';
 wrap.appendChild(dark);
@@ -1288,7 +1343,7 @@ dark.style.opacity = (.5 * (1 - p)).toFixed(3);
 var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 window.addEventListener('scroll', req, { passive: true });
 window.addEventListener('resize', req);
-update();
+req(); // measured with the next frame, not in the middle of the start-up
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
@@ -1863,7 +1918,9 @@ mo.observe(sec, { childList: true, subtree: true });
     var queue = [], isRunning = false;
     // Denys 07.12 (dark photos on Portfolio): an item's own CSS transition (lightbox photos: opacity .5s) restarted on every GSAP
     // frame and held the fade back, so it is off until the reveal is done. In Webflow: no opacity transition on revealed items.
-    items.forEach(function (item) { item.setAttribute('data-ds-rv', ''); g.set(item, { transition: 'none', autoAlpha: 0, y: T('rvY', 4) + 'em' }); }); // Distance (em)
+    // all reads first (font size, GSAP's transform cache), then all writes: one layout instead of one per item (PageSpeed 22.12)
+    var dist = items.map(function (item) { g.getProperty(item, 'y'); return T('rvY', 4) * parseFloat(getComputedStyle(item).fontSize); }); // Distance (em)
+    items.forEach(function (item, i) { item.setAttribute('data-ds-rv', ''); g.set(item, { transition: 'none', autoAlpha: 0, y: dist[i] }); });
     // "Once on enter", like ScrollTrigger's onEnter: an item counts once its top has passed the start line,
     // also when a jump (anchor link, End key, reload mid-page) skips it past the screen in one go
     var pending = items.slice(), raf = 0;
@@ -2008,7 +2065,7 @@ mo.observe(sec, { childList: true, subtree: true });
   if (DOC) {
     fly.classList.add('ds-fly--doc');
     var docH = function () { fly.style.height = '0px'; fly.style.height = document.documentElement.scrollHeight + 'px'; };
-    docH(); addEventListener('load', docH); addEventListener('resize', docH);
+    docH(); dsJob.load(docH); addEventListener('resize', docH);
     if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(docH); }).observe(document.body);
   }
   function TN(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
@@ -2108,7 +2165,7 @@ mo.observe(sec, { childList: true, subtree: true });
   document.addEventListener('ds-tune', kick);
   window.addEventListener('scroll', kick, { passive: true });
   window.addEventListener('resize', kick);
-  window.addEventListener('load', kick);
+  dsJob.load(kick);
 })();
 
 // Shop hero: image trail following the cursor (Osmo "Image Trail Following Cursor"), with the shop's other
@@ -2788,8 +2845,8 @@ mo.observe(sec, { childList: true, subtree: true });
     });
   }
   dates();
-  document.addEventListener('DOMContentLoaded', dates);
-  window.addEventListener('load', dates);
+  dsJob.after(dates);
+  dsJob.load(dates);
 
   return; // (2026-11-19) no paper on the blog cards: user
   var list = document.querySelector('.page-bl .cms-list') || document.querySelector('.page-bl');
@@ -3502,7 +3559,7 @@ mo.observe(sec, { childList: true, subtree: true });
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
-  addEventListener('load', mark); addEventListener('resize', function () { clearTimeout(mark.t); mark.t = setTimeout(mark, 150); });
+  dsJob.load(mark); addEventListener('resize', function () { clearTimeout(mark.t); mark.t = setTimeout(mark, 150); });
 })();
 
 /* Button labels optically centred in every engine (Denys 04.12, Safari showed them low): where the glyphs sit inside a line
@@ -3753,8 +3810,8 @@ mo.observe(sec, { childList: true, subtree: true });
     });
   }
   fix();
-  document.addEventListener('DOMContentLoaded', fix);
-  window.addEventListener('load', fix);
+  dsJob.after(fix);
+  dsJob.load(fix);
 })();
 
 /* Footer credit "website by OD" (Denys 09.12, from his artakia footer): OD mark right of the copyright; on a mouse a small
@@ -3775,7 +3832,7 @@ mo.observe(sec, { childList: true, subtree: true });
         if (!c.offsetParent) return;
         a.style.top = (c.getBoundingClientRect().top - row.getBoundingClientRect().top + (c.offsetHeight - a.offsetHeight) / 2).toFixed(1) + 'px';
       }
-      place(); addEventListener('resize', place); addEventListener('load', place);
+      place(); addEventListener('resize', place); dsJob.load(place);
       if (window.ResizeObserver) { var ro = new ResizeObserver(place); ro.observe(c); ro.observe(row); }
     });
     cursor();
@@ -3807,7 +3864,7 @@ mo.observe(sec, { childList: true, subtree: true });
     addEventListener('scroll', over, { passive: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
-  addEventListener('load', add);
+  dsJob.load(add);
 })();
 
 /* Studio photo sliders (Denys 09.12): the photos drift a little while the page scrolls, inside their frame
@@ -3936,4 +3993,16 @@ mo.observe(sec, { childList: true, subtree: true });
     if (steps.length !== 4) return;
     steps.forEach(function (s, i) { var h = s.querySelector('h3'); link(s, to[i], h ? h.textContent.trim() : null); });
   });
+})();
+
+// Section photos set as CSS backgrounds have no lazy loading of their own: wf-fixes.css holds them back until .ds-near,
+// added here two screens ahead (PageSpeed 22.12). Same list of blocks in both places.
+(function () {
+  var els = [].slice.call(document.querySelectorAll('.section-price :is(.card-price, .card-price-small, .card-price-small-g, .card-price-small-second), .section-crew :is(.card-crew, .card-crew-marketer, .card-crew-third), .cont-new.shop'));
+  if (!els.length) return;
+  if (!window.IntersectionObserver) { els.forEach(function (e) { e.classList.add('ds-near'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('ds-near'); } });
+  }, { rootMargin: '200% 100%' });
+  els.forEach(function (e) { io.observe(e); });
 })();

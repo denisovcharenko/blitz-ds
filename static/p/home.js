@@ -88,7 +88,7 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
     refresh();
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', refresh);
-    addEventListener('load', refresh);
+    dsJob.load(refresh);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
     if (reduce.addEventListener) reduce.addEventListener('change', refresh);
   }
@@ -134,15 +134,15 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   // Denys 11.12: the studio clip (was on Über uns) runs here now, the ink clip moved to Über uns. Portrait screens get the 9:16 file.
   var tall = matchMedia('(max-aspect-ratio: 1/1)');
   function src(x) { return __dsB + 'client/video/about-hero-' + (tall.matches ? 'tall' : 'wide') + x; }
-  v.preload = 'auto'; v.poster = src('-first.jpg'); v.src = src('.mp4');
-  if (tall.addEventListener) tall.addEventListener('change', function () { v.classList.remove('is-on'); v.poster = src('-first.jpg'); v.src = src('.mp4'); if (started && seen) play(); });
+  v.preload = 'auto'; v.poster = src('-first.jpg'); // the clip itself (3 MB) is asked for in start(): the first screen loads without it (PageSpeed 22.12)
+  if (tall.addEventListener) tall.addEventListener('change', function () { v.classList.remove('is-on'); v.poster = src('-first.jpg'); if (started) v.src = src('.mp4'); if (started && seen) play(); });
   v.addEventListener('playing', function () { v.classList.add('is-on'); setTimeout(function () { bg.classList.add('ds-clip-in'); }, 1250); }, { once: true });
   bg.insertBefore(v, bg.firstChild);
   // Denys 07.12: first the still (frame 0 of the clip), then the clip. It loads behind the preloader / shutter but starts only
   // once the page shows, so it fades in over the same picture. If it cannot play, the still simply stays.
   var started = false, seen = true;
   function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  function start() { if (started) return; started = true; if (seen) play(); }
+  function start() { if (started) return; started = true; v.src = src('.mp4'); if (seen) play(); }
   if (document.documentElement.classList.contains('ds-shutter-in') || document.querySelector('div.ds-pre:not(.is-out)')) {
     document.addEventListener('ds-page-in', start, { once: true }); setTimeout(start, 8000);
   } else start();
@@ -166,10 +166,13 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   var v = document.createElement('video');
   v.className = 'ds-faq-video'; v.muted = true; v.loop = true; v.playsInline = true;
   v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  v.preload = 'metadata'; v.poster = base + 'hero-video-poster.jpg';
-  [['hero-video.mp4', 'video/mp4'], ['hero-video.webm', 'video/webm']].forEach(function (f) {
+  v.preload = 'metadata';
+  function fill() { v.poster = base + 'hero-video-poster.jpg'; [['hero-video.mp4', 'video/mp4'], ['hero-video.webm', 'video/webm']].forEach(function (f) {
     var s = document.createElement('source'); s.src = base + f[0]; s.type = f[1]; v.appendChild(s);
-  });
+  }); }
+  // the files are asked for two screens ahead, not with the page (PageSpeed 22.12)
+  var fio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { fio.disconnect(); fill(); } }, { rootMargin: '200% 0px' });
+  fio.observe(sec);
   v.addEventListener('playing', function () { v.classList.add('is-on'); });
   wrap.appendChild(v);
   sec.insertBefore(wrap, sec.firstChild);
@@ -237,8 +240,8 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   m.className = 'ds-mos';
   PICK.forEach(function (n, i) {
     var src = imgs[n] || imgs[i], f = document.createElement('figure'), im = document.createElement('img');
-    im.src = src.getAttribute('src'); if (src.getAttribute('srcset')) im.setAttribute('srcset', src.getAttribute('srcset'));
-    im.setAttribute('sizes', '(max-width: 767px) 50vw, 34vw'); im.alt = src.alt || ''; im.loading = 'lazy'; im.decoding = 'async';
+    im.loading = 'lazy'; im.decoding = 'async'; im.alt = src.alt || ''; im.setAttribute('sizes', '(max-width: 767px) 50vw, 34vw'); // before the address: or the full-width file loads first and is thrown away
+    if (src.getAttribute('srcset')) im.setAttribute('srcset', src.getAttribute('srcset')); im.src = src.getAttribute('src');
     f.style.gridArea = AREA[i]; f.appendChild(im); m.appendChild(f);
   });
   if (more) {

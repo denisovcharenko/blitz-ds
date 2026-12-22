@@ -1974,7 +1974,8 @@ html:root { font-size: clamp(14px, max(min(4.1026vw, 16px), calc(10px + .4167vw)
   /* service pages: "artists who offer this service" stacks heading over card */
   .cont-new.gap-24:has(> .card-team):is(div, #ds-x) { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
   .cont-new.gap-24:has(> .card-team) > .card-team:is(div, #ds-x) { grid-row: 2; width: 100%; }
-  .cont-new.gap-24:has(> .card-team) > div:first-child:is(div, #ds-x) { width: auto; }
+  /* no :has() here (PageSpeed 22.12): with :first-child it restyled the whole page on every DOM insertion; the excluded classes are the other .gap-24 blocks */
+  .cont-new.gap-24 > div:first-child:not(.wp-h-interest, .wp-name-s, .capptalize-aa):is(div, #ds-x) { width: auto; }
 }
 /* before/after pairs: no grey plate behind them (all widths, like the masonry gallery) */
 .cont-exmp > .wp-exmp:has(.arrow-exmpl):is(div, #ds-x) { background: transparent; padding-left: 0; padding-right: 0; }
@@ -2585,7 +2586,8 @@ html.ds-shutter-in::after { content: ""; position: fixed; inset: 0; z-index: 214
 html.ds-pre { overflow: hidden; }
 html.ds-pre::before { content: ""; position: fixed; inset: 0; z-index: 2147483001; background-color: var(--ds-black, #000); animation: ds-shutter-safety 0s linear 4.5s forwards; }
 html.ds-pre-quick::before { animation-delay: 1.5s; }
-.ds-pre { position: fixed; inset: 0; z-index: 2147483001; overflow: hidden; background-color: var(--ds-black, #000); pointer-events: none; }
+/* div.ds-pre, not .ds-pre: <html> carries the same class, and its inherited pointer-events restyled the whole page when it came off */
+div.ds-pre { position: fixed; inset: 0; z-index: 2147483001; overflow: hidden; background-color: var(--ds-black, #000); pointer-events: none; }
 .ds-pre.is-out { background-color: transparent; }
 .ds-pre__tile { opacity: 0; width: 1px; height: 1px; position: absolute; top: 50%; left: 50%; overflow: hidden; border-radius: .25rem; will-change: transform; }
 .ds-pre__tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -2598,7 +2600,7 @@ html.ds-pre-quick::before { animation-delay: 1.5s; }
 .ds-pre .ds-pre__tile.is-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--pre-paper, none) center / cover; mix-blend-mode: multiply; opacity: 0; transition: opacity .5s ease; }
 .ds-pre.has-paper .ds-pre__tile.is-hero::after { opacity: .9; }
 .ds-pre.has-paper .ds-pre__tile.is-hero.is-clean::after { opacity: 0; }
-.ds-pre { transition: background-color .5s ease; }
+div.ds-pre { transition: background-color .5s ease; }
 .ds-pre.is-quick { transition: opacity .4s ease; }
 .ds-pre.is-quick.is-out { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { html.ds-pre::before, .ds-pre { display: none; } }
@@ -2903,7 +2905,7 @@ body { --ds-capline: calc(.15 * var(--home-h2)); }
   font-family: inherit !important; font-size: .875rem !important; font-weight: 400 !important; line-height: 1 !important;
   letter-spacing: 0 !important; text-transform: none !important; white-space: nowrap !important;
 }
-:is(#ds-x, .ti-widget) :is(.ti-header-write-btn, [class*="write-btn"]:not([class*="container"]), a[href*="writereview"]):is(a, div, button, span, #ds-x) * {
+:is(#ds-x, .ti-widget) :is(.ti-header-write-btn.ti-header-write-btn, a[href*="writereview"]):is(a, div, button, span, #ds-x) * {
   border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
   font: inherit !important; color: inherit !important; text-transform: none !important;
 }
@@ -2985,7 +2987,7 @@ body { --ds-h1: clamp(2.5rem, 4.6vw, 4.5rem); --ds-h1-lh: .86; --ds-h2-lh: .95; 
 .main-wrapper :is(
   .small-p-hero,
   .wp-p-studio p, .wp-p-team p, .wp-main-p-about p, .wp-p-more p, .wp-p-more-sec p, .divres__deposit > p, .wrapper-main-p.hero > :is(div, p),
-  .ds-sec-title > :is(div, p):not(.ds-t-h2, :has(.ds-t-h2), :has(a.button, .button-case, .main-button)) :is(p, div):not(:has(*)),
+  .ds-sec-title > :is(div, p):not(.ds-t-h2, :has(.ds-t-h2), :has(a.button, .button-case, .main-button)) :is(p, div):where(.ds-leaf),
   .ds-sec-title > p:not(.ds-t-h2)
 ):is(*, #ds-x, #ds-y):is(*, #ds-x, #ds-y) {
   color: var(--ds-lead); -webkit-text-fill-color: currentColor;
@@ -3137,9 +3139,9 @@ body { --ds-meta-size: .8125rem; }
 .section.go.ds-go-video :is(.wp-h-team, .wp-h-go) h2:is(h2, #ds-x) { text-wrap: balance; }
 /* Section heading over a three-column row (2026-12-04, Denys): the heading starts on the left edge of the row's second
    column (Preise «Wie setzt sich der Preis zusammen?» over /01 /02 /03, the artist prices over the three artists) */
-.main-wrapper section:has(:is(.cont-process, .ds-ap-grid)) .ds-sec-head > .ds-sec-title:is(*, #ds-x):is(*, #ds-x),
-.main-wrapper section:has(:is(.cont-process, .ds-ap-grid)) .ds-sec-head > .ds-sec-title ~ :not(.ds-sec-tag):is(*, #ds-x):is(*, #ds-x),
-.main-wrapper section:has(:is(.cont-process, .ds-ap-grid)) .ds-sec-head > * > .ds-sec-title:is(*, #ds-x):is(*, #ds-x) { margin-left: calc((100% + 1rem) / 3); }
+.main-wrapper section.ds-cols .ds-sec-head > .ds-sec-title:is(*, #ds-x):is(*, #ds-x),
+.main-wrapper section.ds-cols .ds-sec-head > .ds-sec-title ~ :not(.ds-sec-tag):is(*, #ds-x):is(*, #ds-x),
+.main-wrapper section.ds-cols .ds-sec-head > * > .ds-sec-title:is(*, #ds-x):is(*, #ds-x) { margin-left: calc((100% + 1rem) / 3); }
 /* ...and its subtext with it (Denys 04.12: "Jede Artistin und jeder Artist…" under «Preise nach Artist») */
 /* phone menu chevron: no tap flash / focus line left on the toggle, and a clean rotation layer (no seam on the glyph) */
 .w-nav-overlay .drop-link.w-dropdown-toggle { -webkit-tap-highlight-color: transparent; }
