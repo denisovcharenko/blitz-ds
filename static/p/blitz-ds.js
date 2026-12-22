@@ -2848,7 +2848,10 @@ mo.observe(sec, { childList: true, subtree: true });
         });
         a.classList.add('ds-roll-link');
       });
-      spans.forEach(function (span) { SplitText.create(span, { type: 'words, chars', wordsClass: 'ds-roll__w', charsClass: 'ds-roll__c' }); });
+      spans.forEach(function (span) {
+        // a bare "/" between DE and EN is decoration: hidden from screen readers, not labelled
+        SplitText.create(span, { type: 'words, chars', wordsClass: 'ds-roll__w', charsClass: 'ds-roll__c', aria: /[\p{L}\p{N}]/u.test(span.textContent) ? 'auto' : 'hidden' });
+      });
       // one read pass
       var info = spans.map(function (span) {
         var cs = getComputedStyle(span), lh = parseFloat(cs.lineHeight);
