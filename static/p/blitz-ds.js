@@ -2595,6 +2595,50 @@ mo.observe(sec, { childList: true, subtree: true });
     });
   });
   host.appendChild(stage);
+  // Phones and tablets (Denys 22.12: on a fast swipe the products jerked). There each scrolled pixel used to move the row .8 px
+  // from JS, so one late frame was a jump. Now the slow drift and the wave are CSS animations (home.css, .ds-hm--touch: the browser
+  // runs them, also while JS is busy) and JS only adds a push with inertia on top: the harder the swipe, the faster the row; it picks
+  // up speed quickly, never above a top speed, and runs out slowly after the finger. It works with speed, not position, so a late
+  // frame can only pause the push, never make it jump. No layout reads per frame, and no JS at all once the push has run out.
+  if (window.matchMedia('(max-width: 991px), (hover: none)').matches) { inertia(); return; }
+  function inertia() {
+    function K(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
+    var text = stage.children[0], goods = stage.children[1], wT = 0, wG = 0, xT = 0, xG = 0;
+    stage.classList.add('ds-hm--touch');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // stands still
+    function mod(v, m) { return ((v % m) + m) % m; }
+    function draw() { // the lists are identical, so a whole list width more or less looks the same
+      if (wG) goods.style.transform = 'translate3d(' + (mod(xG, wG) - 2 * wG).toFixed(2) + 'px,-50%,0)';
+      if (wT) text.style.transform = 'translate3d(' + (-mod(xT, wT)).toFixed(2) + 'px,-50%,0)';
+    }
+    function size() {
+      wT = text.firstChild.getBoundingClientRect().width; wG = goods.firstChild.getBoundingClientRect().width;
+      while (wT && text.children.length * wT < stage.offsetWidth + 2 * wT && text.children.length < 8) text.appendChild(text.firstChild.cloneNode(true));
+      draw();
+    }
+    size(); addEventListener('resize', size);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    var push = 0, lastY = 0, last = 0, raf = 0, on = false; // push: px per second, + = the way the row drifts
+    function step(t) {
+      var y = Math.max(0, window.scrollY), dt = Math.max(.001, (t - last) / 1000); last = t;
+      var v = (y - lastY) / dt; lastY = y; // the swipe's speed; a late frame gives its average, not a spike
+      var top = K('hmMax', 900), want = top * Math.tanh(v * K('hmGain', .4) / top);
+      var faster = want * push >= 0 && Math.abs(want) > Math.abs(push);
+      var tau = faster ? K('hmAttack', .14) : want * push < 0 ? K('hmTurn', .3) : K('hmRelease', .9); // seconds
+      var f = Math.min(dt, .034); // a late frame counts as two at most
+      push += (want - push) * (1 - Math.exp(-f / tau));
+      xG += push * f; xT += push * f * K('hmTitle', .5);
+      draw();
+      raf = on && (Math.abs(push) > 2 || v) ? requestAnimationFrame(step) : 0;
+      if (!raf) push = 0;
+    }
+    function wake() { if (on && !raf) { last = performance.now(); lastY = Math.max(0, window.scrollY); raf = requestAnimationFrame(step); } }
+    addEventListener('scroll', wake, { passive: true });
+    new IntersectionObserver(function (es) {
+      on = es[es.length - 1].isIntersecting; stage.classList.toggle('is-on', on); wake();
+    }, { rootMargin: '25% 0px' }).observe(stage);
+    preload();
+  }
   // Motion (after Osmo "Marquee with Scroll Direction"): each row drifts on its own, scrolling through the
   // block carries the products across their whole range (the title half as far), and scrolling up turns the
   // drift around. Title runs left, products right.
@@ -2662,12 +2706,15 @@ mo.observe(sec, { childList: true, subtree: true });
     if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); }
   }, { rootMargin: '25% 0px' }).observe(stage); // starts before it shows, so every product comes in already on its wave
   raf = requestAnimationFrame(frame);
+  preload();
   // all the photos, also the copies waiting beside the screen, load one screen ahead: none pops in while it drifts
-  var near = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting) return;
-    near.disconnect(); stage.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
-  }, { rootMargin: '100% 0px' });
-  near.observe(stage);
+  function preload() {
+    var near = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      near.disconnect(); stage.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
+    }, { rootMargin: '100% 0px' });
+    near.observe(stage);
+  }
 })();
 
 // Gift voucher photo: scroll progress for the "grow on scroll" effect (service.css draws it from --p).

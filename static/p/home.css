@@ -1033,6 +1033,23 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
 .ds-hm__item img { display: block; height: 100%; width: auto; }
 .ds-hm__item.is-small { height: calc(var(--hm-h) * .55); } /* the pen: a wide shot, so it reads oversized at full height */
 @media screen and (max-width: 991px) { .ds-hm { grid-column: 1; grid-row: auto; order: 1; margin-top: calc(var(--hm-h) * -.2); margin-bottom: calc(var(--hm-h) * -.1); } }
+/* Phones and tablets: drift and wave run here, blitz-ds.js only adds the swipe's push to the rows (Denys 22.12). No drop-shadow:
+   it was blurred again for every moving product on every frame, and black on black it hardly showed. */
+.ds-hm--touch .ds-hm__row { will-change: transform; }
+.ds-hm--touch .ds-hm__item { filter: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-hm--touch .ds-hm__text .ds-hm__list { animation: ds-hm-left 24s linear infinite paused; }
+  .ds-hm--touch .ds-hm__goods .ds-hm__list { animation: ds-hm-right 33s linear infinite paused; }
+  /* one wave over the four products of a list: each a quarter behind the last, so the copies match and the loop has no seam */
+  .ds-hm--touch .ds-hm__item { animation: ds-hm-wave 5s cubic-bezier(.37, 0, .63, 1) infinite alternate paused; }
+  .ds-hm--touch .ds-hm__item:nth-child(2) { animation-delay: -2.5s; }
+  .ds-hm--touch .ds-hm__item:nth-child(3) { animation-delay: -5s; }
+  .ds-hm--touch .ds-hm__item:nth-child(4) { animation-delay: -7.5s; }
+  .ds-hm--touch.is-on .ds-hm__row :is(.ds-hm__list, .ds-hm__item):nth-child(n) { animation-play-state: running; }
+}
+@keyframes ds-hm-left { to { transform: translate3d(-100%, 0, 0); } }
+@keyframes ds-hm-right { to { transform: translate3d(100%, 0, 0); } }
+@keyframes ds-hm-wave { from { transform: translate3d(0, 25%, 0); } to { transform: translate3d(0, -25%, 0); } }
 
 /* Home hero, trial: background video (home.js) under the existing darkening gradient; fades in once playing */
 .section-hero .wrapper-hero-background { overflow: hidden; }
