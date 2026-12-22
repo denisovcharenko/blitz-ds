@@ -465,3 +465,17 @@ html.w-mod-js .section-case:is(.home, .eng) .slider-case:is(div, #ds-x):is(div, 
 /* were two separate site scripts (dsapproachfix, dsgalleryodd), each one a render-blocking file for a single rule */
 .list-approach:is(*, #ds-x) { transform: none !important; }
 @media screen and (min-width: 1024px) { .cont-exmp > .wp-exmp:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--g, 1rem)) / 2); } }
+
+/* ---------- Accessibility 22.12 ----------
+   Small text on brand red stays muted white (.64/.78), as designed: Denys 22.12 took full white back, knowing the contrast check fails. */
+/* an empty, 0px wide sub-menu left in the header still took a Tab stop without a name */
+.header-2026 .drop-nav.hidden { visibility: hidden; }
+
+/* Leistungen, Preise, Über uns, Tattoo-Stile (DE + EN): Webflow's own h1 there was display:none, so neither a screen reader nor
+   an outline had a page title. It stays out of sight but is now in the page; the 1px type keeps the title scripts away from it.
+   h2.ds-sr = Webflow's hidden section titles, same treatment, class set in blitz-ds.js once the layout scripts are done. */
+.main-wrapper :is(h1.hidden, h2.ds-sr):is(*, #ds-x) {
+  display: block !important; position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+  overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
+  font-size: 1px !important; line-height: 1 !important; pointer-events: none;
+}

@@ -962,7 +962,8 @@ var team = [], seen = {};
 document.querySelectorAll('.card-team').forEach(function (t) {
 var a = t.querySelector('a[href]'), img = t.querySelector('.bg-card-team img');
 if (!a || !img || seen[a.getAttribute('href')]) return;
-seen[a.getAttribute('href')] = 1; team.push([a.getAttribute('href'), img.currentSrc || img.src]);
+seen[a.getAttribute('href')] = 1; var nm = t.querySelector('h2, h3, h4, .hero-about-p, [class*="name"]');
+team.push([a.getAttribute('href'), img.currentSrc || img.src, nm && nm.textContent.trim() || a.getAttribute('href').split('/').pop()]);
 });
 var artists = null;
 cards.forEach(function (c) { if (!artists && /künstler|artists/i.test(c.textContent)) artists = c; });
@@ -970,7 +971,7 @@ var num = artists && artists.querySelector('.hero-about-p');
 if (num && team.length) {
 var box = document.createElement('span'); box.className = 'ds-faces';
 team.forEach(function (m) {
-var a = document.createElement('a'); a.href = m[0];
+var a = document.createElement('a'); a.href = m[0]; a.setAttribute('aria-label', m[2]);
 var im = document.createElement('img'); im.src = m[1]; im.alt = ''; im.loading = 'lazy';
 a.appendChild(im); box.appendChild(a);
 });
@@ -1318,6 +1319,7 @@ sec.classList.add('ds-fpar__inner');
 // two screens before the footer comes up (PageSpeed 22.12: Google's map is ~0.5 MB of script and nobody sees it at the top).
 // A new element, not a new src: a changed src would add a step to the Back button.
 [].forEach.call(sec.querySelectorAll('iframe[src]'), function (f) {
+if (!f.title) f.title = /^\/en(\/|$)/.test(location.pathname) ? 'Map: Blitz Tattoo Studio Dresden' : 'Karte: Blitz Tattoo Studio Dresden'; // before the copy
 var c = f.cloneNode(false); c.removeAttribute('loading'); f.removeAttribute('src');
 var go = function () { f.replaceWith(c); };
 if (!window.IntersectionObserver) return go();
@@ -1870,6 +1872,8 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
       hs.forEach(function (h) {
         var played = false, delay = offset;
         var split = SplitText.create(h, {
+          // whole lines stay readable text, so only real headings carry the title as a label (it is not allowed on a plain div or p)
+          aria: /^H[1-6]$/.test(h.tagName) ? 'auto' : 'none',
           type: 'lines', mask: 'lines', autoSplit: true, linesClass: 'ds-split-line', // not 'line': the site has a 1px .line divider
           onSplit: function (instance) {
             show();
@@ -2595,6 +2599,65 @@ mo.observe(sec, { childList: true, subtree: true });
     });
   });
   host.appendChild(stage);
+  // Phones and tablets (Denys 22.12: on a fast swipe the products jerked). There each scrolled pixel used to move the row .8 px
+  // from JS, so one late frame was a jump. Now the slow drift and the wave are CSS animations (home.css, .ds-hm--touch: the browser
+  // runs them, also while JS is busy) and JS only adds a push with inertia on top: the harder the swipe, the faster the row; it picks
+  // up speed quickly, never above a top speed, and runs out slowly after the finger. It works with speed, not position, so a late
+  // frame can only pause the push, never make it jump. No layout reads per frame, and no JS at all once the push has run out.
+  if (window.matchMedia('(max-width: 991px), (hover: none)').matches) { inertia(); return; }
+  function inertia() {
+    function K(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
+    var text = stage.children[0], goods = stage.children[1], wT = 0, wG = 0, xT = 0, xG = 0;
+    for (var n = 0; n < 2; n++) text.appendChild(text.firstChild.cloneNode(true)); // five lines of text cover any touch screen; before the animations start, so all run in step
+    stage.classList.add('ds-hm--touch');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // stands still
+    function mod(v, m) { return ((v % m) + m) % m; }
+    function draw() { // the lists are identical, so a whole list width more or less looks the same
+      if (wG) goods.style.transform = 'translate3d(' + (mod(xG, wG) - 2 * wG).toFixed(2) + 'px,-50%,0)';
+      if (wT) text.style.transform = 'translate3d(' + (-mod(xT, wT)).toFixed(2) + 'px,-50%,0)';
+    }
+    function size() {
+      wT = text.firstChild.getBoundingClientRect().width; wG = goods.firstChild.getBoundingClientRect().width;
+      draw();
+    }
+    size(); addEventListener('resize', size);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    // The drift follows the last scroll direction (Denys 23.12: on a slow scroll up the products almost stood still, the drift to
+    // the right ate the small push to the left). The CSS animations are played backwards; 200 rounds in, so they never reach their start.
+    var DRIFT = { goods: 30, text: 36 }, dir = 1; // px per second, about what home.css gives
+    var runs = [].slice.call(stage.querySelectorAll('.ds-hm__list')).map(function (l) { return l.getAnimations && l.getAnimations()[0]; }).filter(Boolean);
+    runs.forEach(function (a) { var d = a.effect.getComputedTiming().duration; a.currentTime = (a.currentTime || 0) + d * 200; });
+    function turn(to) {
+      if (!runs.length) return; // no Web Animations: the drift keeps its way
+      pushG += 2 * DRIFT.goods * dir; pushT += 2 * DRIFT.text * dir; // same speed before and after the turn: no jerk
+      dir = to; runs.forEach(function (a) { a.updatePlaybackRate(dir); });
+    }
+    var pushG = 0, pushT = 0, lastY = 0, back = 0, last = 0, raf = 0, on = false; // push: px per second, + = the way the row drifts at first
+    function ease(push, want, f) {
+      var faster = want * push >= 0 && Math.abs(want) > Math.abs(push);
+      var tau = faster ? K('hmAttack', .1) : want * push < 0 ? K('hmTurn', .2) : K('hmRelease', .9); // seconds
+      return push + (want - push) * (1 - Math.exp(-f / tau));
+    }
+    function step(t) {
+      var y = Math.max(0, window.scrollY), dt = Math.max(.001, (t - last) / 1000), dy = y - lastY; last = t; lastY = y;
+      // 8 px the other way turn the drift (a trembling finger does not)
+      if (dy * dir < 0) { back += Math.abs(dy); if (back > 8) { back = 0; turn(-dir); } } else if (dy) back = 0;
+      // the swipe's speed; a late frame gives its average, not a spike. A slow scroll carries the row almost 1:1, a hard one less and less
+      var v = dy / dt * K('hmGain', 1), want = v / (1 + Math.abs(v) / K('hmMax', 1100));
+      var f = Math.min(dt, .034); // a late frame counts as two at most
+      pushG = ease(pushG, want, f); pushT = ease(pushT, want * K('hmTitle', .5), f);
+      xG += pushG * f; xT += pushT * f;
+      draw();
+      raf = on && (Math.abs(pushG) > 2 || Math.abs(pushT) > 2 || dy) ? requestAnimationFrame(step) : 0;
+      if (!raf) pushG = pushT = 0;
+    }
+    function wake() { if (on && !raf) { last = performance.now(); lastY = Math.max(0, window.scrollY); raf = requestAnimationFrame(step); } }
+    addEventListener('scroll', wake, { passive: true });
+    new IntersectionObserver(function (es) {
+      on = es[es.length - 1].isIntersecting; stage.classList.toggle('is-on', on); wake();
+    }, { rootMargin: '25% 0px' }).observe(stage);
+    preload();
+  }
   // Motion (after Osmo "Marquee with Scroll Direction"): each row drifts on its own, scrolling through the
   // block carries the products across their whole range (the title half as far), and scrolling up turns the
   // drift around. Title runs left, products right.
@@ -2662,12 +2725,15 @@ mo.observe(sec, { childList: true, subtree: true });
     if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); }
   }, { rootMargin: '25% 0px' }).observe(stage); // starts before it shows, so every product comes in already on its wave
   raf = requestAnimationFrame(frame);
+  preload();
   // all the photos, also the copies waiting beside the screen, load one screen ahead: none pops in while it drifts
-  var near = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting) return;
-    near.disconnect(); stage.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
-  }, { rootMargin: '100% 0px' });
-  near.observe(stage);
+  function preload() {
+    var near = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      near.disconnect(); stage.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
+    }, { rootMargin: '100% 0px' });
+    near.observe(stage);
+  }
 })();
 
 // Gift voucher photo: scroll progress for the "grow on scroll" effect (service.css draws it from --p).
@@ -2797,7 +2863,10 @@ mo.observe(sec, { childList: true, subtree: true });
         });
         a.classList.add('ds-roll-link');
       });
-      spans.forEach(function (span) { SplitText.create(span, { type: 'words, chars', wordsClass: 'ds-roll__w', charsClass: 'ds-roll__c' }); });
+      spans.forEach(function (span) {
+        // a bare "/" between DE and EN is decoration: hidden from screen readers, not labelled
+        SplitText.create(span, { type: 'words, chars', wordsClass: 'ds-roll__w', charsClass: 'ds-roll__c', aria: /[\p{L}\p{N}]/u.test(span.textContent) ? 'auto' : 'hidden' });
+      });
       // one read pass
       var info = spans.map(function (span) {
         var cs = getComputedStyle(span), lh = parseFloat(cs.lineHeight);
@@ -3628,7 +3697,7 @@ mo.observe(sec, { childList: true, subtree: true });
     [].forEach.call(words, function (w) {
       var t = w.textContent.trim();
       if (!t || w.querySelector('.ds-ftl')) return;
-      w.setAttribute('aria-label', t); w.textContent = '';
+      w.setAttribute('role', 'img'); w.setAttribute('aria-label', t); w.textContent = ''; // a name is only allowed on an element with a role
       for (var i = 0; i < t.length; i++) {
         var s = document.createElement('span'); s.className = 'ds-ftl'; s.setAttribute('aria-hidden', 'true');
         s.style.setProperty('--i', i0++); s.textContent = t[i]; w.appendChild(s);
@@ -3999,7 +4068,7 @@ mo.observe(sec, { childList: true, subtree: true });
   }
   var price = en ? '/en/price' : '/preise';
   document.querySelectorAll('#price .wrapper-card-price > [class^="card-price"]').forEach(function (c) {
-    var t = c.querySelector('.text-card-price'); link(c, price, t ? t.textContent.trim() + (en ? ' – prices' : ' – Preise') : null);
+    link(c, price); // its own text is its name
   });
   var wa = document.querySelector('a[href*="wa.me/"]');
   var form = document.getElementById('book') ? '#book' : (en ? '/en/contact#book' : '/kontakt#book');
@@ -4007,7 +4076,7 @@ mo.observe(sec, { childList: true, subtree: true });
   document.querySelectorAll('.cont-text-proc').forEach(function (box) {
     var steps = box.querySelectorAll(':scope > .item-proc');
     if (steps.length !== 4) return;
-    steps.forEach(function (s, i) { var h = s.querySelector('h3'); link(s, to[i], h ? h.textContent.trim() : null); });
+    steps.forEach(function (s, i) { var h = s.querySelector('h3'); link(s, to[i]); /* its own text is its name */ });
   });
 })();
 
@@ -4021,4 +4090,32 @@ mo.observe(sec, { childList: true, subtree: true });
     es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('ds-near'); } });
   }, { rootMargin: '200% 100%' });
   els.forEach(function (e) { io.observe(e); });
+})();
+
+/* Accessibility (Denys 22.12): names for things that only had a picture, a generic label or none. Nothing here changes the look. */
+(function () {
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  function all(s, f) { [].forEach.call(document.querySelectorAll(s), f); }
+  all('iframe[src*="google.com/maps"]:not([title])', function (f) { f.title = en ? 'Map: Blitz Tattoo Studio Dresden' : 'Karte: Blitz Tattoo Studio Dresden'; });
+  // the three quick-contact icons were all called "social link", on the DE Club-Karte page nothing at all
+  all('a[aria-label="social link"], a.whatsapp:not([aria-label]), a.tell:not([aria-label]), a.mail:not([aria-label])', function (a) {
+    if (!a.getAttribute('aria-label') && a.textContent.trim()) return;
+    var h = a.getAttribute('href') || '';
+    var n = /wa\.me|whatsapp/.test(h) ? 'WhatsApp' : /^tel:/.test(h) ? (en ? 'Call us' : 'Anrufen') : /^mailto:/.test(h) ? 'E-Mail' : '';
+    if (n) a.setAttribute('aria-label', n);
+  });
+  all('a[aria-label$="back to hero"], a.fixed-arrow:not([aria-label])', function (a) { a.setAttribute('aria-label', en ? 'Back to top' : 'Nach oben'); });
+  // the page's footer landmark is the red bar outside <main>; the contact block inside <main> is a named region
+  all('.page-wrapper > .footer:not([role])', function (f) { f.setAttribute('role', 'contentinfo'); });
+  all('.section-contact[role="contentinfo"]', function (s) { s.setAttribute('role', 'region'); s.setAttribute('aria-label', en ? 'Contact' : 'Kontakt'); });
+  // the EN logo link has no text and an empty alt
+  all('a.brand:not([aria-label])', function (a) { var i = a.querySelector('img'); if (!a.textContent.trim() && !(i && i.alt)) a.setAttribute('aria-label', 'Blitz Tattoo – ' + (en ? 'Home' : 'Startseite')); });
+  // home: the line under the page title comes straight after the h1, so it is a second-level heading
+  all('h3.text-size-m-22.s-h3', function (h) { h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '2'); });
+  // section titles hidden in Webflow: without them the outline jumps from h1 to h3. After the layout scripts, which look for hidden titles
+  dsJob.after(function () { all('.main-wrapper h2.hidden', function (h) { if (h.textContent.trim()) h.classList.add('ds-sr'); }); });
+  // Webflow names every lightbox link "open lightbox"; a link with its own text goes by that text
+  function box() { all('a.w-lightbox[aria-label="open lightbox"]', function (a) { if (a.textContent.trim()) a.removeAttribute('aria-label'); }); }
+  if (window.jQuery) jQuery(function () { setTimeout(box); }); // after Webflow's own ready
+  dsJob.load(box);
 })();
