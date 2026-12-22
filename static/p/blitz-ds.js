@@ -2608,6 +2608,7 @@ mo.observe(sec, { childList: true, subtree: true });
   function inertia() {
     function K(k, d) { var o = window.dsTune; return o && typeof o[k] === 'number' ? o[k] : d; } // local settings panel only
     var text = stage.children[0], goods = stage.children[1], wT = 0, wG = 0, xT = 0, xG = 0;
+    for (var n = 0; n < 2; n++) text.appendChild(text.firstChild.cloneNode(true)); // five lines of text cover any touch screen; before the animations start, so all run in step
     stage.classList.add('ds-hm--touch');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // stands still
     function mod(v, m) { return ((v % m) + m) % m; }
@@ -2617,24 +2618,38 @@ mo.observe(sec, { childList: true, subtree: true });
     }
     function size() {
       wT = text.firstChild.getBoundingClientRect().width; wG = goods.firstChild.getBoundingClientRect().width;
-      while (wT && text.children.length * wT < stage.offsetWidth + 2 * wT && text.children.length < 8) text.appendChild(text.firstChild.cloneNode(true));
       draw();
     }
     size(); addEventListener('resize', size);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
-    var push = 0, lastY = 0, last = 0, raf = 0, on = false; // push: px per second, + = the way the row drifts
-    function step(t) {
-      var y = Math.max(0, window.scrollY), dt = Math.max(.001, (t - last) / 1000); last = t;
-      var v = (y - lastY) / dt; lastY = y; // the swipe's speed; a late frame gives its average, not a spike
-      var top = K('hmMax', 900), want = top * Math.tanh(v * K('hmGain', .4) / top);
+    // The drift follows the last scroll direction (Denys 23.12: on a slow scroll up the products almost stood still, the drift to
+    // the right ate the small push to the left). The CSS animations are played backwards; 200 rounds in, so they never reach their start.
+    var DRIFT = { goods: 30, text: 36 }, dir = 1; // px per second, about what home.css gives
+    var runs = [].slice.call(stage.querySelectorAll('.ds-hm__list')).map(function (l) { return l.getAnimations && l.getAnimations()[0]; }).filter(Boolean);
+    runs.forEach(function (a) { var d = a.effect.getComputedTiming().duration; a.currentTime = (a.currentTime || 0) + d * 200; });
+    function turn(to) {
+      if (!runs.length) return; // no Web Animations: the drift keeps its way
+      pushG += 2 * DRIFT.goods * dir; pushT += 2 * DRIFT.text * dir; // same speed before and after the turn: no jerk
+      dir = to; runs.forEach(function (a) { a.updatePlaybackRate(dir); });
+    }
+    var pushG = 0, pushT = 0, lastY = 0, back = 0, last = 0, raf = 0, on = false; // push: px per second, + = the way the row drifts at first
+    function ease(push, want, f) {
       var faster = want * push >= 0 && Math.abs(want) > Math.abs(push);
-      var tau = faster ? K('hmAttack', .14) : want * push < 0 ? K('hmTurn', .3) : K('hmRelease', .9); // seconds
+      var tau = faster ? K('hmAttack', .1) : want * push < 0 ? K('hmTurn', .2) : K('hmRelease', .9); // seconds
+      return push + (want - push) * (1 - Math.exp(-f / tau));
+    }
+    function step(t) {
+      var y = Math.max(0, window.scrollY), dt = Math.max(.001, (t - last) / 1000), dy = y - lastY; last = t; lastY = y;
+      // 8 px the other way turn the drift (a trembling finger does not)
+      if (dy * dir < 0) { back += Math.abs(dy); if (back > 8) { back = 0; turn(-dir); } } else if (dy) back = 0;
+      // the swipe's speed; a late frame gives its average, not a spike. A slow scroll carries the row almost 1:1, a hard one less and less
+      var v = dy / dt * K('hmGain', 1), want = v / (1 + Math.abs(v) / K('hmMax', 1100));
       var f = Math.min(dt, .034); // a late frame counts as two at most
-      push += (want - push) * (1 - Math.exp(-f / tau));
-      xG += push * f; xT += push * f * K('hmTitle', .5);
+      pushG = ease(pushG, want, f); pushT = ease(pushT, want * K('hmTitle', .5), f);
+      xG += pushG * f; xT += pushT * f;
       draw();
-      raf = on && (Math.abs(push) > 2 || v) ? requestAnimationFrame(step) : 0;
-      if (!raf) push = 0;
+      raf = on && (Math.abs(pushG) > 2 || Math.abs(pushT) > 2 || dy) ? requestAnimationFrame(step) : 0;
+      if (!raf) pushG = pushT = 0;
     }
     function wake() { if (on && !raf) { last = performance.now(); lastY = Math.max(0, window.scrollY); raf = requestAnimationFrame(step); } }
     addEventListener('scroll', wake, { passive: true });
