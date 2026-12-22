@@ -103,8 +103,8 @@ body:has(.section.hero-shop) .header-2026 .cont-but-nav a.button:hover .arrow { 
   min-height: calc(var(--merch-h) * var(--merch-zoom) + 9rem); padding-top: 7rem; padding-bottom: 2rem;
 }
 .section.hero-shop .cont-hero-text:has(> .ds-mq) > .ds-mq { position: relative; z-index: 0; }
-/* Fallback: the flat set image until global.js takes over (and with reduced motion) */
-.section.hero-shop .cont-hero-text:has(> .ds-mq)::after {
+/* Fallback: the flat set image, with reduced motion or when a product of the set is gone (class from global.js) */
+.section.hero-shop .cont-hero-text.ds-flat-set:has(> .ds-mq)::after {
   content: ""; position: absolute; z-index: 1; left: 50%; top: calc(50% + 2.5rem);
   height: var(--merch-h); aspect-ratio: 1705 / 1645; transform: translate(-50%, -50%);
   background: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/media/shop-hero-merch.webp") center / contain no-repeat;
@@ -131,6 +131,22 @@ body:has(.section.hero-shop) .header-2026 .cont-but-nav a.button:hover .arrow { 
 /* The pen photo is landscape (3:2): shown whole in its card, not cropped. Matched by the file name, which stays the same on
    every site. */
 .card-serv.shop .bg-card-studio img[src*="bfd68d6c-1f2b-4912-9b96-630c90200c89"] { object-fit: contain; }
+/* Before the script wraps the title into the marquee: the same height and the same one line of text, so nothing moves when it
+   does (the products below jumped 330 px on phones). Keep in step with the :has(> .ds-mq) rules above. */
+@media (prefers-reduced-motion: no-preference) {
+  .section.hero-shop:has(.cont-hero-text > h1) { padding-left: 0; padding-right: 0; }
+  .section.hero-shop .cont-hero-text:has(> h1) {
+    position: relative; display: flex; flex-direction: row; align-items: center; overflow: hidden; overflow: clip visible;
+    --merch-zoom: 1.43; --merch-h: min(clamp(19rem, 40vw, 38rem), calc((100svh - 10rem) / var(--merch-zoom)));
+    min-height: calc(var(--merch-h) * var(--merch-zoom) + 9rem); padding: 7rem 0 2rem;
+  }
+  .section.hero-shop .cont-hero-text > h1.hero-about-p:is(h1, #ds-x, #ds-y):is(h1, #ds-x, #ds-y):is(h1, #ds-x, #ds-y) { white-space: nowrap; font-size: clamp(1.25rem, 1.8vw, 1.75rem); line-height: 1; font-weight: 500; letter-spacing: -.03em; text-transform: none; }
+  .section.hero-shop .cont-hero-text > h1 *:is(span, #ds-x, #ds-y):is(span, #ds-x, #ds-y):is(span, #ds-x, #ds-y) { font: inherit; letter-spacing: inherit; }
+  .section.hero-shop .cont-hero-text > h1 .text-color-red:is(span, #ds-x) { color: var(--c-ink); }
+}
+@media screen and (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .section.hero-shop .cont-hero-text:has(> h1) { --merch-zoom: 1.2; --merch-h: min(92vw, 24rem, calc((100svh - 10rem) / var(--merch-zoom))); padding-top: 6rem; }
+}
 /* Shop title marquee at the home strip's size (the h1 keeps its text; only its size changes) */
 .section.hero-shop .ds-mq :is(h1, .ds-mq__copy).hero-about-p:is(h1, div, #ds-x, #ds-y):is(h1, div, #ds-x, #ds-y):is(h1, div, #ds-x, #ds-y):is(h1, div, #ds-x, #ds-y) { font-size: clamp(1.25rem, 1.8vw, 1.75rem); line-height: 1; font-weight: 500; letter-spacing: -.03em; text-transform: none; }
 .section.hero-shop .ds-mq h1 *:is(span, #ds-x, #ds-y):is(span, #ds-x, #ds-y):is(span, #ds-x, #ds-y) { font: inherit; letter-spacing: inherit; } /* (Denys 05.12) the first item, the real H1, had taken the site-wide page-title size (66px, 700): every item is one size */

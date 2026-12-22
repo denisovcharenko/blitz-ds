@@ -1321,8 +1321,15 @@ sec.classList.add('ds-fpar__inner');
 var c = f.cloneNode(false); c.removeAttribute('loading'); f.removeAttribute('src');
 var go = function () { f.replaceWith(c); };
 if (!window.IntersectionObserver) return go();
-var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '200% 0px' });
+var io;
+function near(margin) {
+if (io) io.disconnect();
+io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); removeEventListener('scroll', first); go(); } }, { rootMargin: margin });
 io.observe(wrap);
+}
+// before the first scroll only a footer that is already on the screen counts: on a short page (Shop) two screens reach it at once
+function first() { near('200% 0px'); }
+near('0px'); addEventListener('scroll', first, { passive: true, once: true });
 });
 var dark = document.createElement('div');
 dark.className = 'ds-fpar__dark';
@@ -2030,7 +2037,9 @@ mo.observe(sec, { childList: true, subtree: true });
 // photo takes over; scrolling back up returns them to the set. Decorative (aria-hidden).
 (function () {
   var host = document.querySelector('.section.hero-shop .cont-hero-text');
-  if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // keeps the flat set image
+  if (!host) return;
+  // the flat set image is asked for only where it is shown (shop.css): it was downloaded, 155 KB, on every visit and then replaced
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { host.classList.add('ds-flat-set'); return; }
   // Phones and tablets (client 12.12: the pieces jerked at a normal touch scroll). The layer was fixed to the screen and moved from
   // JS, which always runs a frame or more behind the native touch scroll. On touch / under 992 px the layer now lies on the page
   // (DOC): between two JS frames the pieces travel with the page itself, JS only adds the flight. Size changes are a scale, not
@@ -2055,12 +2064,12 @@ mo.observe(sec, { childList: true, subtree: true });
     var tile = tileFor(p[0]), src = tile && tile.querySelector('img');
     if (!src) return null; // the card is gone: the piece stays out
     var im = document.createElement('img'); im.className = 'ds-fly__p'; im.alt = ''; im.decoding = 'async';
-    im.src = src.getAttribute('src'); if (src.getAttribute('srcset')) im.srcset = src.getAttribute('srcset');
-    im.sizes = '(max-width: 767px) 90vw, 45vw';
+    im.sizes = '(max-width: 767px) 90vw, 45vw'; im.fetchPriority = 'high'; // before the address: or a second size loads first
+    if (src.getAttribute('srcset')) im.srcset = src.getAttribute('srcset'); im.src = src.getAttribute('src');
     fly.appendChild(im);
     return { el: im, x: p[1], y: p[2], w: p[3], r: p[4], a: p[5], tile: tile, lag: [0, .04, .08, .12][i], arc: i === 0 };
   }).filter(Boolean);
-  if (pieces.length < P.length) { fly.innerHTML = ''; return; } // keep the flat set image
+  if (pieces.length < P.length) { fly.innerHTML = ''; host.classList.add('ds-flat-set'); return; } // the flat set image
   host.appendChild(set); document.body.appendChild(fly); host.classList.add('ds-has-set');
   if (DOC) {
     fly.classList.add('ds-fly--doc');
@@ -3930,10 +3939,16 @@ mo.observe(sec, { childList: true, subtree: true });
   }
   v.addEventListener('playing', function () { v.classList.add('is-on'); });
   if (getComputedStyle(bg).position === 'static') bg.style.position = 'relative';
-  pick(); bg.appendChild(v);
-  if (pt.addEventListener) pt.addEventListener('change', pick); else if (pt.addListener) pt.addListener(pick);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }).observe(bg);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+  // The reel is 5 MB: it starts once the page itself is loaded and shown, the still (its first frame) holds the place until then
+  var on = false;
+  function start() { if (on) return; on = true; pick(); bg.appendChild(v); }
+  dsJob.load(function () {
+    if (!document.documentElement.classList.contains('ds-pre')) return start();
+    document.addEventListener('ds-page-in', start, { once: true });
+  });
+  if (pt.addEventListener) pt.addEventListener('change', function () { if (on) pick(); }); else if (pt.addListener) pt.addListener(function () { if (on) pick(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (!on) return; if (e[0].isIntersecting) play(); else v.pause(); }).observe(bg);
+  document.addEventListener('visibilitychange', function () { if (on && !document.hidden) play(); });
 })();
 
 // Groß / Klein / Liste below 992px (Denys 12.12): Klein is hidden there (same grid as Groß, only without descriptions).
