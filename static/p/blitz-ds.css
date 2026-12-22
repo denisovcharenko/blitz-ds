@@ -1,6 +1,12 @@
 /* Blitz design system: prototype layer on top of the site's Webflow CSS.
    Every value below is meant to become a Webflow variable or class style. */
 
+/* Until the brand font arrives, Arial stands in at the brand font's width, so lines break in the same places and nothing jumps
+   when it swaps (PageSpeed 22.12: the hero text moved by one line). Widths measured on the home page text; every stack here ends in Arial. */
+@font-face { font-family: Arial; font-weight: 100 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 94.5%; ascent-override: 101%; descent-override: 25.5%; line-gap-override: 0%; }
+@font-face { font-family: Arial; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 97%; ascent-override: 98.8%; descent-override: 25%; line-gap-override: 0%; }
+@font-face { font-family: Arial; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 95.9%; ascent-override: 99.9%; descent-override: 25.2%; line-gap-override: 0%; }
+
 :root {
   /* Colour: the whole palette (Denys approved 2026-12-04). 10 for dark sections, 4 for light ones. Nothing else. */
   --c-black: #000;                       /* page */
