@@ -4048,5 +4048,6 @@ mo.observe(sec, { childList: true, subtree: true });
   all('h3.text-size-m-22.s-h3', function (h) { h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '2'); });
   // Webflow names every lightbox link "open lightbox"; a link with its own text goes by that text
   function box() { all('a.w-lightbox[aria-label="open lightbox"]', function (a) { if (a.textContent.trim()) a.removeAttribute('aria-label'); }); }
-  dsJob.after(box); dsJob.load(box);
+  if (window.jQuery) jQuery(function () { setTimeout(box); }); // after Webflow's own ready
+  dsJob.load(box);
 })();
