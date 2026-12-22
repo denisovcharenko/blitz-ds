@@ -4032,13 +4032,14 @@ mo.observe(sec, { childList: true, subtree: true });
   var en = /^\/en(\/|$)/.test(location.pathname);
   function all(s, f) { [].forEach.call(document.querySelectorAll(s), f); }
   all('iframe[src*="google.com/maps"]:not([title])', function (f) { f.title = en ? 'Map: Blitz Tattoo Studio Dresden' : 'Karte: Blitz Tattoo Studio Dresden'; });
-  // the three quick-contact icons were all called "social link"
-  all('a[aria-label="social link"]', function (a) {
+  // the three quick-contact icons were all called "social link", on the DE Club-Karte page nothing at all
+  all('a[aria-label="social link"], a.whatsapp:not([aria-label]), a.tell:not([aria-label]), a.mail:not([aria-label])', function (a) {
+    if (!a.getAttribute('aria-label') && a.textContent.trim()) return;
     var h = a.getAttribute('href') || '';
     var n = /wa\.me|whatsapp/.test(h) ? 'WhatsApp' : /^tel:/.test(h) ? (en ? 'Call us' : 'Anrufen') : /^mailto:/.test(h) ? 'E-Mail' : '';
     if (n) a.setAttribute('aria-label', n);
   });
-  all('a[aria-label="button back to hero"]', function (a) { a.setAttribute('aria-label', en ? 'Back to top' : 'Nach oben'); });
+  all('a[aria-label$="back to hero"], a.fixed-arrow:not([aria-label])', function (a) { a.setAttribute('aria-label', en ? 'Back to top' : 'Nach oben'); });
   // the page's footer landmark is the red bar outside <main>; the contact block inside <main> is a named region
   all('.page-wrapper > .footer:not([role])', function (f) { f.setAttribute('role', 'contentinfo'); });
   all('.section-contact[role="contentinfo"]', function (s) { s.setAttribute('role', 'region'); s.setAttribute('aria-label', en ? 'Contact' : 'Kontakt'); });
