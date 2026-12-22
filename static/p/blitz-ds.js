@@ -1598,7 +1598,7 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
   var wrap = document.createElement('div'); wrap.className = 'ds-pre'; wrap.setAttribute('aria-hidden', 'true');
   function tile() { var t = document.createElement('div'); t.className = 'ds-pre__tile'; wrap.appendChild(t); return t; }
   var tiles = files.map(function (f) {
-    var t = tile(), im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.src = encodeURI(dir + f + '-p-500.webp');
+    var t = tile(), im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.fetchPriority = 'low'; im.src = encodeURI(dir + f + '-p-500.webp'); // after the page's own pictures
     t.appendChild(im); return t;
   });
   var hero = null, heroReady = Promise.resolve();
@@ -2082,7 +2082,8 @@ mo.observe(sec, { childList: true, subtree: true });
   // From the first pixel of scroll each piece heads for its card and shrinks to the card's size on the way.
   var ORDER = [3, 0, 1, 2]; // entrance slot per piece (P is back to front: pen, tee, bag, cap)
   pieces.forEach(function (p, i) { p.slot = ORDER[i]; p.el.style.opacity = '0'; });
-  var t0 = 0, introDone = false, OX = .018, OY = -.018;
+  // under the first-visit curtain nobody sees the entrance: the set stands there at once, so the page's main picture is painted earlier
+  var t0 = 0, introDone = document.documentElement.classList.contains('ds-pre'), OX = .018, OY = -.018;
   function startIntro() { if (!t0) { t0 = performance.now() + 150; kick(); } }
   // ease-out: the pieces start moving with the first scroll and settle softly onto their cards
   function ease(t) { return 1 - Math.pow(1 - t, 2.2); }
