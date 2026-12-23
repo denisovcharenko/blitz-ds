@@ -753,8 +753,6 @@
    Webflow: no hover transform on the squares. */
 .ds-tier .ds-tier-bar:is(div, #ds-x):is(div, #ds-x) { margin-top: 8px; }
 .ds-tier .ds-tier-bar span:is(span, #ds-x):is(span, #ds-x) { flex: none; transform: none; transition: none; }
-/* The cursor dot was red on the red card and the red offer, so it ate letters: black there. */
-body:has(:is(.ds-tier.is-on, .ds-offer:hover)):not(:has(.ds-offer a.button:hover)) .ds-dot:not(.is-close) { background-color: #000; border-color: #000; }
 /* Header over the red offer: "All services" stays in the hero instead of riding over the offer (as on phones);
    the booking button is black while it passes over the offer (class from leistungen.js). */
 @media screen and (min-width: 992px) {

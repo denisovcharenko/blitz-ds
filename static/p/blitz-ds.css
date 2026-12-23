@@ -2633,31 +2633,6 @@ html.ds-hx .main-wrapper :is(h1, .hero-about-p) { visibility: hidden; animation:
 .ds-roll--cap .ds-roll__c { text-transform: none; }
 .ds-roll--cap .ds-roll__w > .ds-roll__c:first-child { text-transform: capitalize; }
 
-/* Custom cursor (global.js): red dot, grows over links and buttons, a big red "Close" over the side sheet's veil */
-.ds-dot {
-  --dot-ease: cubic-bezier(.625, .05, 0, 1);
-  position: fixed; z-index: 10050; top: 0; left: 0; pointer-events: none;
-  display: flex; align-items: center; justify-content: center;
-  width: .875rem; height: .875rem; border-radius: 100em;
-  background-color: var(--ds-accent); border: 1px solid var(--ds-accent);
-  opacity: 0;
-  transition: opacity .25s ease, background-color .375s var(--dot-ease), border-color .375s var(--dot-ease), width .375s var(--dot-ease), height .375s var(--dot-ease);
-}
-.ds-dot.is-in { opacity: 1; }
-.ds-dot__t { color: var(--c-white); font-family: Ppneuemontreal, Arial, sans-serif; font-size: 1.125rem; line-height: 1; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; opacity: 0; transform: scale(.6); transition: opacity .2s ease, transform .375s var(--dot-ease); }
-/* the dot stays small over links, buttons and cards (a grown dot covers their words; user, 2026-11-13);
-   only an element marked data-cursor makes it grow */
-body:has([data-cursor]:hover) .ds-dot { width: 3rem; height: 3rem; background-color: rgb(224 11 11 / .3); }
-/* on red surfaces the dot turns white */
-body:has(.section-contact:hover, .page-wrapper > .footer:hover, :is(a.button, .card-promotion-red, .submit, .ds-pre):hover) .ds-dot { background-color: #fff; border-color: #fff; }
-/* the card label cursor is showing: the dot steps aside */
-body:has(.ds-cursor.is-on) .ds-dot { opacity: 0; }
-/* over the veil: the big Close button */
-.ds-dot.is-close:is(.ds-dot, #ds-x) { width: 7.5rem; height: 7.5rem; background-color: var(--ds-accent); border-color: var(--ds-accent); }
-.ds-dot.is-close .ds-dot__t { opacity: 1; transform: none; }
-html.ds-has-dot .ds-panel__veil { cursor: none; }
-@media (hover: none), (pointer: coarse) { .ds-dot { display: none; } }
-
 /* Blog articles open in a half-width sheet (the cards stay in view) */
 @media screen and (min-width: 992px) {
   .ds-panel--half .ds-panel__sheet:is(.ds-panel__sheet, #ds-x) { width: min(100%, max(50%, 48rem)); } /* never so narrow that the contents column has no room */
@@ -3513,8 +3488,6 @@ html[data-rv="b"] .wp-h-rev.ds-sec-title > .wp-p-rev:is(div, #ds-k):is(div, #ds-
 .page-bl .cms-list > .w-dyn-item:nth-child(3n + 1) .card-blog:hover:is(div, #ds-k) { --card-bg: #161616; --card-soft: rgb(255 255 255 / .85); }
 .page-bl .cms-list > .w-dyn-item:nth-child(3n + 2) .card-blog:hover:is(div, #ds-k) { --card-bg: var(--ds-accent); --card-soft: #fff; }
 .page-bl .cms-list > .w-dyn-item:nth-child(3n) .card-blog:hover:is(div, #ds-k) { --card-bg: #ececec; --card-soft: #111; }
-/* the cursor dot: white on the red ones (black on the training cards, service.css) */
-body:has(:is(.page-bl .w-dyn-item:nth-child(3n + 2) .card-blog:hover, .section-club .card-stroke.is-on)) .ds-dot:not(.is-close) { background-color: #fff; border-color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   :is(.ds-tier, .card-promotion, .card-promotion-red, .card-promotion-white, .page-bl .card-blog, .section-club .card-stroke):is(a, div, #ds-k):is(a, div, #ds-k):is(a, div, #ds-k) { --cf-t: 0s; }
 }
