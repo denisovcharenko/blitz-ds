@@ -220,6 +220,7 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
     }, { threshold: .5 });
     io.observe(card);
   });
+})();
 
 // Erstberatung / Consultation, the five large words: the row nearest the middle of the screen is lit, the rest wait in the
 // dark. Only while the block is on screen, so at rest all text keeps its full contrast.
