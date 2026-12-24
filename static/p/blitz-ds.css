@@ -3338,13 +3338,7 @@ body { --ds-num-xl: clamp(56px, 6vw, 100px); }
 }
 .section.trust .text-hero-about._367:is(div, #ds-x) { --trust-mark-top: calc(var(--ds-space-4) + .12em); }
 
-/* T-K7 Thick rule (kopetzki's "Approach"): a 4px rule across the content width, gutter to gutter, over the head of a
-   section that opens a new chapter; the tag and heading start 24px under it. Used sparingly: the price build-up on Preise (DE / EN); removed from the Home booking process (Denys 07.12). White on black (ink on paper sections).
-   Webflow: Thick Rule class = border-top 4px, padding-top 24px, on the section's head block. */
-.section.process > .cont-new > .wp-name-s.process.ds-sec-head:is(div, #ds-x):is(*, #ds-k):is(*, #ds-k) {
-  border-top: 4px solid var(--c-white); padding-top: var(--ds-space-6);
-}
-:is(.ds-light, .has-paper) .wp-name-s.process.ds-sec-head:is(div, #ds-x):is(*, #ds-k):is(*, #ds-k) { border-top-color: var(--c-ink); }
+/* T-K7 Thick rule over the Preise / Price build-up head: REMOVED 24.12 at the client's request (she did not like the white line). Don't bring it back. */
 
 /* T-K8 Footer words letter by letter (letters made by global.js) */
 .section-contact .ds-ft-split:is(div, #ds-x):is(*, #ds-k) { clip-path: inset(-.4em -.2em -.12em -.2em); }
