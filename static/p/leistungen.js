@@ -180,9 +180,10 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
     line.innerHTML = '<span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.5 5.5 3 10l4.5 4.5M12.5 5.5 17 10l-4.5 4.5"/></svg></span>';
     card.appendChild(range); card.appendChild(line);
 
-    // p = divider in % of the width, y = handle in px from its rest at the foot. A change of target never jumps and never trails: the gap to
-    // the new target shrinks to nothing within `span` ms, from then on the divider sits exactly on the mouse.
-    var knob = line.firstChild, p = 50, y = 0, goal = 50, mouse = null, gapP = 0, gapY = 0, t0 = 0, span = 0, raf = 0, touched = false;
+    // p = divider in % of the width, y = handle in px from its rest at the foot. Both hang on one spring without overshoot. Its speed
+    // carries over when the target changes (mouse in, out, on to the next card), so there is no seam. `pull` = how tight the spring is, 1/s:
+    // it takes about 6 / pull s to arrive and trails a moving mouse by 2 / pull s. On entering it starts loose and tightens little by little.
+    var knob = line.firstChild, p = 50, y = 0, goal = 50, mouse = null, vp = 0, vy = 0, pull = 0, pull0 = 0, pull1 = 0, t0 = 0, last = 0, span = 0, raf = 0, touched = false;
     function aim() {
       if (!mouse) return [goal, 0];
       var r = card.getBoundingClientRect(), h = knob.offsetHeight / 2, rest = knob.offsetTop + h;
@@ -201,19 +202,23 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
       });
     }
     function paint() { var o = shade(card.clientWidth); tags[0].style.opacity = o[0]; tags[1].style.opacity = o[1]; card.style.setProperty('--p', p.toFixed(2) + '%'); card.style.setProperty('--y', y.toFixed(1) + 'px'); }
-    function frame() {
-      var k = span ? Math.min(1, (performance.now() - t0) / span) : 1, to = aim();
-      var left = (1 - Math.cos(Math.PI * Math.pow(1 - k, 1.5))) / 2; // starts softly, long soft end
-      p = to[0] + gapP * left; y = to[1] + gapY * left; paint();
-      raf = k < 1 ? requestAnimationFrame(frame) : 0;
+    function frame(t) {
+      var dt = Math.min(.05, Math.max(0, t - last) / 1000), k = span ? Math.min(1, Math.max(0, t - t0) / span) : 1, to = aim(), gp = p - to[0], gy = y - to[1];
+      last = t; pull = pull0 + (pull1 - pull0) * k * k * (3 - 2 * k);
+      var e = calm ? 0 : Math.exp(-pull * dt), cp = vp + pull * gp, cy = vy + pull * gy;
+      gp = (gp + cp * dt) * e; gy = (gy + cy * dt) * e; vp = (vp - pull * cp * dt) * e; vy = (vy - pull * cy * dt) * e;
+      var done = Math.abs(gp) < .02 && Math.abs(gy) < .1 && Math.abs(vp) < .2 && Math.abs(vy) < 1;
+      if (done) gp = gy = vp = vy = 0;
+      p = Math.max(0, Math.min(100, to[0] + gp)); y = to[1] + gy; paint();
+      raf = done && k === 1 ? 0 : requestAnimationFrame(frame);
     }
-    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-    function glide(ms) { var to = aim(); touched = true; gapP = p - to[0]; gapY = y - to[1]; t0 = performance.now(); span = calm ? 0 : ms; kick(); }
+    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    function spring(from, to, ms) { touched = true; pull0 = from; pull1 = to; span = ms; t0 = performance.now(); kick(); }
 
     function leave() {
       if (!mouse) return;
       mouse = null; goal = range.value = 50; card.classList.remove('ds-ba-on');
-      removeEventListener('scroll', scrolled); glide(1600);
+      removeEventListener('scroll', scrolled); spring(2.6, 4.6, 700);
     }
     function scrolled() { // the page moves under a still mouse
       var r = card.getBoundingClientRect();
@@ -224,10 +229,10 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
       var fresh = !mouse;
       mouse = [e.clientX, e.clientY];
       if (!fresh) return kick();
-      card.classList.add('ds-ba-on'); addEventListener('scroll', scrolled, { passive: true }); glide(450);
+      card.classList.add('ds-ba-on'); addEventListener('scroll', scrolled, { passive: true }); spring(4, 22, 1100);
     }
     card.addEventListener('pointerenter', follow); card.addEventListener('pointermove', follow); card.addEventListener('pointerleave', leave);
-    range.addEventListener('input', function () { goal = +range.value; if (!mouse) glide(200); });
+    range.addEventListener('input', function () { var v = +range.value; leave(); goal = range.value = v; spring(16, 16, 0); }); // keys win over a mouse that lies still
 
     var id = null, x0, y0, drag;
     function at(e) { var r = card.getBoundingClientRect(); goal = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); range.value = Math.round(goal); }
@@ -240,12 +245,12 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
       if (e.pointerId !== id) return;
       var dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0);
       if (drag) { at(e); kick(); }
-      else if (dx > 4 && dx > dy) { drag = true; card.classList.add('ds-ba-on'); at(e); glide(200); } // it may be the start of a scroll: wait for it to go sideways
+      else if (dx > 4 && dx > dy) { drag = true; card.classList.add('ds-ba-on'); at(e); spring(16, 40, 300); } // it may be the start of a scroll: wait for it to go sideways
     });
     function end(e) {
       if (e.pointerId !== id) return;
       id = null; card.classList.remove('ds-ba-on');
-      if (e.type === 'pointerup' && !drag) { at(e); glide(450); } // a tap moves it as well
+      if (e.type === 'pointerup' && !drag) { at(e); spring(8, 8, 0); } // a tap moves it as well
     }
     card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
     card.addEventListener('dragstart', function (e) { e.preventDefault(); });
