@@ -3437,7 +3437,9 @@ mo.observe(sec, { childList: true, subtree: true });
     'tattoo-stile': ['natali/natali_main_img_0740.webp', '50% 10%', .269], 'en/tattoo-style': ['natali/natali_main_img_0740.webp', '50% 10%', .269],
     'portfolio': ['natali/natali_main_dsc05133.webp', '63% 31%'], 'en/portfolio': ['natali/natali_main_dsc05133.webp', '63% 31%'],
     'faq': ['natali/natali_other_img_8688.webp', '50% 45%'], 'en/faq': ['natali/natali_other_img_8688.webp', '50% 45%'],
-    'preise': ['cases/case11.webp', '50% 22%'], 'en/price': ['cases/case11.webp', '50% 22%']
+    // fourth value = the whole tattoo as shares of the photo: top, bottom, middle across. The photo is then sized so all of it fits
+    // (Denys 24.12: the tiger on Preise was cut at the bottom)
+    'preise': ['cases/case11.webp', '50% 0%', null, [.195, .85, .455]], 'en/price': ['cases/case11.webp', '50% 0%', null, [.195, .85, .455]]
   };
   var key = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\/index\.html$/, '');
   var pic = PICS[key] || PICS[key.indexOf('en/') === 0 || key === 'en' ? 'en' : ''];
@@ -3458,6 +3460,26 @@ mo.observe(sec, { childList: true, subtree: true });
     };
     if (im.complete && im.naturalWidth) fit(); else im.addEventListener('load', fit);
     if (window.ResizeObserver) new ResizeObserver(fit).observe(box); else addEventListener('resize', fit);
+  }
+  if (pic[3]) {
+    // Whole tattoo in view: instead of cover + scale 1.2 the photo gets its own size, just tall enough for the frame, with the
+    // tattoo's top PAD px under the frame top. On a wide screen the frame starts further right, so its side fade moves along.
+    var fitAll = function () {
+      box.style.left = '';
+      var W = box.clientWidth, H = box.clientHeight, iw = im.naturalWidth, ih = im.naturalHeight, t = pic[3], pad = 25;
+      if (!W || !H || !iw || !ih) return;
+      var r = ih / iw, wide = innerWidth > 991;
+      // the photo's lower edge stays under the frame's while the block is mid-screen; further off the bottom fade is black there
+      var min = wide ? (H - pad) / (1 - t[0] - .02) : H * 1.22;
+      var h = Math.max(min, wide ? Math.min(W * r, (H * .9 - pad) / (t[1] - t[0])) : W * r), w = h / r;
+      if (w < W) { box.style.left = (box.offsetLeft + W - w).toFixed(1) + 'px'; W = w; }
+      var st = im.style, x = Math.min(0, Math.max(W - w, W / 2 - t[2] * w));
+      st.position = 'absolute'; st.maxWidth = 'none'; st.width = w.toFixed(1) + 'px'; st.height = h.toFixed(1) + 'px';
+      st.left = x.toFixed(1) + 'px'; st.top = (pad - t[0] * h).toFixed(1) + 'px';
+      st.setProperty('scale', '1', 'important');
+    };
+    if (im.complete && im.naturalWidth) fitAll(); else im.addEventListener('load', fitAll);
+    if (window.ResizeObserver) new ResizeObserver(fitAll).observe(sec); else addEventListener('resize', fitAll);
   }
   // Parallax (Denys 11.12, every block of this kind): the photo, scaled 1.2 in CSS, drifts inside its own frame while the
   // block is on screen, like the gallery photos. One rAF per scroll, only "translate" is written. Off for reduced motion.
