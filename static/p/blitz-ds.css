@@ -1696,8 +1696,8 @@ html.ds-hdr-compact .ds-back:not(#ds-x) { top: 21px; height: 2.5rem; padding: 0 
 .cont-exmp.ds-has-masonry { display: block !important; }
 .ds-masonry { --m-col: 4; position: relative; width: 100%; column-gap: var(--g, 1rem); }
 .ds-masonry > .wp-im-exmp { position: relative; display: block !important; width: 100%; height: auto !important; aspect-ratio: auto !important; flex: none !important; margin: 0 !important; padding: 0 !important; overflow: hidden; border-radius: var(--ds-radius, 4.762px); background: none !important; }
-.ds-masonry > .wp-im-exmp img { position: static !important; display: block; width: 100% !important; height: auto !important; object-fit: contain !important; border-radius: 0 !important; transition: transform .6s var(--ds-ease, ease); }
-.ds-masonry > .wp-im-exmp:hover img { transform: scale(1.03); }
+.ds-masonry > .wp-im-exmp img { position: static !important; display: block; width: 100% !important; height: auto !important; object-fit: contain !important; border-radius: 0 !important; transform: none !important; } /* zoom = the shared "scale" rule only (Motion block): service.css adds a transform at rest, which snapped off on hover (24.12) */
+.ds-masonry.ds-even > .wp-im-exmp img { height: 100% !important; object-fit: cover !important; } /* columns end on one line: the script trims each photo by about 1 % */
 @media (max-width: 991px) { .ds-masonry { --m-col: 3; } }
 @media (max-width: 767px) { .ds-masonry { --m-col: 2; column-gap: .5rem; } }
 
@@ -2990,6 +2990,7 @@ a:is(.card-crew, .card-crew-third, .card-crew-marketer):hover::before { transfor
 .main-wrapper :is(.button, .button-case, .main-button, .main-button-case, .button-arrow, .button-arrow-case, .layout-btn, .ds-buy, .ub-ig, .w-button) { transition: color var(--dur) var(--e-out), background-color var(--dur) var(--e-out), border-color var(--dur) var(--e-out), transform var(--dur-out) var(--e-out); }
 @media (prefers-reduced-motion: reduce) {
   .main-wrapper :is(.card-team .bg-card-team img, .card-serv-new .bg-card-serv img, .card-serv .bg-card-studio img, .card-cost .bg-card-studio img, .ds-tile-link img, .ds-masonry > .wp-im-exmp img, .ds-ap-card .ds-ap-pic img):is(*, #ds-x, #ds-y) { transition: none; scale: 1 !important; }
+  .main-wrapper .ds-masonry > .wp-im-exmp img:is(*, #ds-x, #ds-y):is(*, #ds-x) { scale: var(--img-base) !important; } /* still, but the painted frame stays cropped */
 }
 /* Heading weight (Denys 2026-12-04, consistency): every page title and section heading uses the home weight, 700.
    Inner-page H1s and the drawn headings (.ds-t-h2) were 500. */

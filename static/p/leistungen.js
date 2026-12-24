@@ -158,14 +158,16 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   watch(); window.addEventListener('resize', watch);
 })();
 
-// Before / after pairs (client 24.12; service.css): the divider follows the mouse or the finger, arrow keys move it too. Touch: a sideways
-// drag moves it, an up/down one scrolls the page (touch-action: pan-y). Each card shows "before" first and opens to the middle once, on screen.
+// Before / after pairs (client 24.12; service.css). Mouse (Denys 24.12): the divider follows it without a press and the handle takes the
+// cursor's place, also up and down; on leaving, both glide back to rest (middle, foot). Finger: a sideways drag moves the divider and it stays
+// there, an up/down one scrolls the page (touch-action: pan-y). Arrow keys work too. Each card shows "before" first and opens to the middle once.
 (function () {
   var en = /^\/en(\/|$)/.test(location.pathname), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var T = en ? ['Before', 'After', 'Compare before and after'] : ['Vorher', 'Nachher', 'Vorher und nachher vergleichen'];
   document.querySelectorAll('.cont-exmp > .wp-exmp').forEach(function (card, n) {
     var arrow = card.querySelector(':scope > .arrow-exmpl'), pics = card.querySelectorAll(':scope > .wp-im-exmp');
     if (!arrow || pics.length !== 2) return;
+    card.classList.add('ds-ba'); // also keeps the full-screen photo view off (blitz-ds.js)
     pics.forEach(function (p, i) {
       var t = document.createElement('span'), img = p.querySelector('img');
       t.className = 'ds-ba-tag'; t.textContent = T[i]; p.appendChild(t);
@@ -177,44 +179,75 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
     line.innerHTML = '<span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.5 5.5 3 10l4.5 4.5M12.5 5.5 17 10l-4.5 4.5"/></svg></span>';
     card.appendChild(range); card.appendChild(line);
 
-    var now = 50, goal = 50, raf = 0, touched = false;
-    function paint() { card.style.setProperty('--p', now.toFixed(2) + '%'); }
-    function step() {
-      now += (goal - now) * .3;
-      if (Math.abs(goal - now) < .1) now = goal;
-      paint(); raf = now === goal ? 0 : requestAnimationFrame(step);
+    // p = divider in % of the width, y = handle in px from its rest at the foot. A change of target never jumps and never trails: the gap to
+    // the new target shrinks to nothing within `span` ms, from then on the divider sits exactly on the mouse.
+    var knob = line.firstChild, p = 50, y = 0, goal = 50, mouse = null, gapP = 0, gapY = 0, t0 = 0, span = 0, raf = 0, touched = false;
+    function aim() {
+      if (!mouse) return [goal, 0];
+      var r = card.getBoundingClientRect(), h = knob.offsetHeight / 2, rest = knob.offsetTop + h;
+      // 6 % more travel than the mouse: the whole photo is open just before the edge, where leaving would close it
+      return [Math.max(0, Math.min(100, 50 + ((mouse[0] - r.left) / r.width * 100 - 50) * 1.06)), Math.max(h, Math.min(r.height - h, mouse[1] - r.top)) - rest];
     }
-    function to(v) { touched = true; goal = Math.max(0, Math.min(100, v)); range.value = Math.round(goal); if (calm) { now = goal; paint(); } else if (!raf) raf = requestAnimationFrame(step); }
-    function at(e) { var r = card.getBoundingClientRect(); to((e.clientX - r.left) / r.width * 100); }
-    range.addEventListener('input', function () { to(+range.value); });
+    function paint() { card.style.setProperty('--p', p.toFixed(2) + '%'); card.style.setProperty('--y', y.toFixed(1) + 'px'); }
+    function frame() {
+      var k = span ? Math.min(1, (performance.now() - t0) / span) : 1, left = Math.pow(1 - k, 3), to = aim();
+      p = to[0] + gapP * left; y = to[1] + gapY * left; paint();
+      raf = k < 1 ? requestAnimationFrame(frame) : 0;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    function glide(ms) { var to = aim(); touched = true; gapP = p - to[0]; gapY = y - to[1]; t0 = performance.now(); span = calm ? 0 : ms; kick(); }
+
+    function leave() {
+      if (!mouse) return;
+      mouse = null; goal = range.value = 50; card.classList.remove('ds-ba-on', 'ds-ba-mouse');
+      removeEventListener('scroll', scrolled); glide(700);
+    }
+    function scrolled() { // the page moves under a still mouse
+      var r = card.getBoundingClientRect();
+      if (mouse[0] < r.left || mouse[0] > r.right || mouse[1] < r.top || mouse[1] > r.bottom) leave(); else kick();
+    }
+    function follow(e) {
+      if (e.pointerType !== 'mouse') return;
+      var fresh = !mouse;
+      mouse = [e.clientX, e.clientY];
+      if (!fresh) return kick();
+      card.classList.add('ds-ba-on', 'ds-ba-mouse'); addEventListener('scroll', scrolled, { passive: true }); glide(260);
+    }
+    card.addEventListener('pointerenter', follow); card.addEventListener('pointermove', follow); card.addEventListener('pointerleave', leave);
+    range.addEventListener('input', function () { goal = +range.value; if (!mouse) glide(200); });
 
     var id = null, x0, y0, drag;
+    function at(e) { var r = card.getBoundingClientRect(); goal = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); range.value = Math.round(goal); }
     card.addEventListener('pointerdown', function (e) {
-      if (e.button || id !== null) return;
-      id = e.pointerId; x0 = e.clientX; y0 = e.clientY; drag = e.pointerType === 'mouse';
-      if (drag) { e.preventDefault(); card.setPointerCapture(id); card.classList.add('ds-ba-on'); at(e); }
+      if (e.pointerType === 'mouse') return e.preventDefault(); // nothing to press
+      if (id !== null) return;
+      id = e.pointerId; x0 = e.clientX; y0 = e.clientY; drag = false;
     });
     card.addEventListener('pointermove', function (e) {
       if (e.pointerId !== id) return;
       var dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0);
-      if (!drag && dx > 4 && dx > dy) { drag = true; card.classList.add('ds-ba-on'); } // a finger may be starting a scroll: wait for it to go sideways
-      if (drag) at(e);
+      if (drag) { at(e); kick(); }
+      else if (dx > 4 && dx > dy) { drag = true; card.classList.add('ds-ba-on'); at(e); glide(200); } // it may be the start of a scroll: wait for it to go sideways
     });
-    function end(e) { if (e.pointerId !== id) return; id = null; card.classList.remove('ds-ba-on'); if (e.type === 'pointerup') at(e); } // a tap moves it as well
+    function end(e) {
+      if (e.pointerId !== id) return;
+      id = null; card.classList.remove('ds-ba-on');
+      if (e.type === 'pointerup' && !drag) { at(e); glide(300); } // a tap moves it as well
+    }
     card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
     card.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
     if (calm || !window.IntersectionObserver || card.getBoundingClientRect().top < innerHeight) return;
-    now = 100; paint();
+    p = 100; paint();
     var io = new IntersectionObserver(function (es) {
       if (!es[es.length - 1].isIntersecting) return;
       io.disconnect();
-      var t0 = 0, wait = (n % 4) * 120;
+      var from = 0, wait = (n % 4) * 120;
       requestAnimationFrame(function open(t) {
         if (touched) return;
-        t0 = t0 || t;
-        var k = Math.max(0, Math.min(1, (t - t0 - wait) / 1200));
-        now = 100 - 50 * (1 - Math.pow(1 - k, 4)); paint();
+        from = from || t;
+        var k = Math.max(0, Math.min(1, (t - from - wait) / 1200));
+        p = 100 - 50 * (1 - Math.pow(1 - k, 4)); paint();
         if (k < 1) requestAnimationFrame(open);
       });
     }, { threshold: .5 });
