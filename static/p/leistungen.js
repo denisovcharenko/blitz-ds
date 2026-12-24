@@ -278,3 +278,14 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);
 })();
+
+// Voucher card: the light copy that the hover sheet uncovers (service.css, .ds-gift__lt). Screen readers and the outline skip it.
+(function () {
+  var card = document.querySelector('a.ds-gift__c--red');
+  if (!card) return;
+  var lt = document.createElement('span');
+  lt.className = 'ds-gift__lt';
+  lt.setAttribute('aria-hidden', 'true');
+  lt.innerHTML = card.innerHTML.replace(/<(\/?)h3\b/g, '<$1div');
+  card.appendChild(lt);
+})();

@@ -980,7 +980,20 @@ html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-colo
 a.ds-gift__c { --cf: var(--c-accent); text-decoration: none; -webkit-tap-highlight-color: transparent;
   background-image: linear-gradient(var(--cf), var(--cf)); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 0;
   transition: background-size var(--dur) cubic-bezier(.4, 0, .2, 1), scale var(--dur) var(--e-out); }
-a.ds-gift__c--red { --cf: var(--c-accent-hover); }
+/* the red card turns light, the colour of the light blog card (Denys 24.12). leistungen.js lays a light copy over the card (.ds-gift__lt) and the
+   sheet uncovers it: every letter changes colour exactly at the edge, so no text is ever white on light */
+a.ds-gift__c--red { --cf: transparent; position: relative; }
+.ds-gift__lt { --ds-line-subtle: var(--ds-line-subtle-light); position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: inherit; border-radius: inherit; pointer-events: none;
+  clip-path: inset(100% 0 0 0); transition: clip-path var(--dur) cubic-bezier(.4, 0, .2, 1); }
+.ds-gift__lt:is(span, #ds-k#ds-k) { background-color: #ececec; color: var(--c-ink); }
+.ds-gift__lt :is(.ds-svc__h, .ds-gift__v, .ds-gift__go, .ds-gift__go > span, #ds-k#ds-k#ds-k#ds-k#ds-k#ds-k) { color: var(--c-ink); }
+.ds-gift__lt .ds-gift__f :is(span, #ds-k#ds-k#ds-k#ds-k#ds-k#ds-k) { color: var(--c-ink-muted); }
+a.ds-gift__c .ds-gift__lt .ds-gift__go i:is(i, #ds-k#ds-k) { background-color: var(--c-accent); border-color: var(--c-accent); color: var(--c-white); }
+a.ds-gift__c--red:is(:focus-visible, :active) .ds-gift__lt { clip-path: inset(0); }
+@media (hover: hover) { a.ds-gift__c--red:hover .ds-gift__lt { clip-path: inset(0); } }
+/* once covered, the card under the copy turns light too, or its red shows as a fringe on the round corners */
+a.ds-gift__c--red:is(:focus-visible, :active, #ds-k#ds-k) { background-color: #ececec; transition: background-color 0s var(--dur), scale var(--dur) var(--e-out); }
+@media (hover: hover) { a.ds-gift__c--red:is(:hover, #ds-k#ds-k) { background-color: #ececec; transition: background-color 0s var(--dur), scale var(--dur) var(--e-out); } }
 .ds-gift__top { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4); }
 .ds-gift__go { display: flex; align-items: center; gap: var(--ds-space-3); font-size: 1rem; line-height: 1; font-weight: 400; color: var(--c-white); white-space: nowrap; }
 .ds-svc .ds-gift__go > span:is(span, #ds-k#ds-k) { font-weight: 400; }
@@ -994,6 +1007,6 @@ a.ds-gift__c:is(:focus-visible, :active) .ds-gift__go i { background-color: var(
   a.ds-gift__c:hover .ds-gift__go i { background-color: var(--c-white); border-color: var(--c-white); color: var(--c-black); }
 }
 a.ds-gift__c:active { scale: .98; }
-@media (prefers-reduced-motion: reduce) { a.ds-gift__c, .ds-gift__go i { transition: none; } a.ds-gift__c:active { scale: none; } }
+@media (prefers-reduced-motion: reduce) { a.ds-gift__c, .ds-gift__lt, .ds-gift__go i { transition: none; } a.ds-gift__c:active { scale: none; } }
 @media screen and (min-width: 768px) { .ds-gift { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media screen and (min-width: 992px) { .ds-gift__c { padding: var(--ds-space-8); } }
