@@ -459,9 +459,8 @@ html.w-mod-js .section-case:is(.home, .eng) .slider-case:is(div, #ds-x):is(div, 
   .section-price :is(.card-price-small, .card-price-small-g):is(div, #ds-x) { background-image: url("../img/price-29.webp"); }
   .section-price .card-price-small-second:is(div, #ds-x) { background-image: url("../img/price-30.webp"); }
 }
-/* were two separate site scripts (dsapproachfix, dsgalleryodd), each one a render-blocking file for a single rule */
+/* was a separate site script (dsapproachfix), a render-blocking file for a single rule */
 .list-approach:is(*, #ds-x) { transform: none !important; }
-@media screen and (min-width: 1024px) { .cont-exmp > .wp-exmp:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--g, 1rem)) / 2); } }
 
 /* ---------- Accessibility 22.12 ----------
    Small text on brand red stays muted white (.64/.78), as designed: Denys 22.12 took full white back, knowing the contrast check fails. */
