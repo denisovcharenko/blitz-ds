@@ -814,7 +814,7 @@ html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-colo
 .cont-exmp > .wp-exmp:has(> .arrow-exmpl):is(div, #ds-x) {
   position: relative; display: block; grid-column: span 3; aspect-ratio: 4 / 5; padding: 0; overflow: hidden;
   background-color: var(--c-surface); border-radius: var(--ds-radius);
-  touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  cursor: default; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
 @media screen and (min-width: 992px) {
   .cont-exmp > .wp-exmp:has(> .arrow-exmpl):first-child:is(:nth-last-child(4n + 3), :nth-last-child(4n + 2)):is(div, #ds-x) { grid-column: 4 / span 3; }
@@ -843,8 +843,7 @@ html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-colo
   position: absolute; top: .75rem; left: .75rem; z-index: 1; padding: .375rem .5rem; border-radius: var(--ds-radius);
   background-color: var(--c-overlay); color: var(--c-white); font-size: var(--ds-tag-fs); font-weight: 500; line-height: 1.1; pointer-events: none;
 }
-.arrow-exmpl ~ .wp-im-exmp > .ds-ba-tag { left: auto; right: .75rem; }
-.ds-ba-mouse:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { cursor: none; } /* the handle is the cursor */
+.ds-ba-tag ~ .ds-ba-tag { left: auto; right: .75rem; }
 /* as wide as the card, so its shift in % is the divider's place; only transforms move */
 .ds-ba-line { position: absolute; inset: 0; z-index: 2; transform: translateX(var(--p, 50%)); pointer-events: none; }
 .ds-ba-line::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background-color: #fff; }
