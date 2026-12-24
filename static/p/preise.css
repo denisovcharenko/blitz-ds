@@ -373,11 +373,11 @@
   .section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::after { background-image: linear-gradient(90deg, rgb(0 0 0 / .7) 7%, rgb(0 0 0 / 0) 67%), linear-gradient(0deg, rgb(0 0 0 / .6) 7%, rgb(0 0 0 / 0) 47%); }
 }
 
-/* Denys 07.12: a studio clip (IMG_5017.MOV) runs in the Preise hero, DE + EN. Same build as Über uns: still frame 0 as the background,
-   then the clip fades in over it (preise.js). Layout and veils stay. Portrait screens get the 9:16 file. The clip is daylight, so it is dimmed.
+/* Denys 24.12 (Iryna: darker, no window): dark cuts of the studio clip run in the Preise hero, DE + EN. Same build as Über uns: still frame 0 as the background,
+   then the clip fades in over it (preise.js). Layout and veils stay. Portrait screens get the 9:16 file. The clip is dark itself: no extra dimming.
    Webflow: Background Video + the still as the background. */
-.section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { isolation: isolate; filter: brightness(.7) saturate(.8); background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/client/video/price-hero-wide-first.jpg"); background-position: 50% 50%; }
-@media (max-aspect-ratio: 1/1) { .section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/client/video/price-hero-tall-first.jpg"); } }
+.section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { isolation: isolate; background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@29715c4cf65ca72b364fd1f579aa0d8f9ff9b717/dist/client/video/price-dark-wide-first.webp"); background-position: 50% 50%; }
+@media (max-aspect-ratio: 1/1) { .section.hero-price .wrapper-hero-background.price:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@29715c4cf65ca72b364fd1f579aa0d8f9ff9b717/dist/client/video/price-dark-tall-first.webp"); } }
 .wrapper-hero-background.price > .ds-pr-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity var(--dur-in, 1.2s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); pointer-events: none; }
 .wrapper-hero-background.price > .ds-pr-video.is-on { opacity: 1; }
 /* Denys 07.12 21:29: the clip over the full width (12 columns) instead of 9 */
