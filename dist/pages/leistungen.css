@@ -1,1 +1,258 @@
-.section.hero-serv{position: relative;overflow: hidden;background-color: var(--ds-black)}.section.hero-serv>.container{box-sizing: border-box;width: 100%;max-width: none;margin: 0;padding: 0 var(--ds-gutter)}.section.hero-serv .cont-hero-text{position: relative;z-index: 1;display: flex;flex-direction: column;align-items: flex-start;gap: 0;width: min(100%,44rem);padding: 9rem 0 var(--ds-space-12)}.section.hero-serv .cont-hero-text>.capptalize-aa{margin-bottom: var(--ds-space-3);font-size: var(--ds-fs-xs);line-height: var(--ds-lh-xs);font-weight: 600;letter-spacing: .02em}.section.hero-serv .hero-about-p.serv.serv{color: var(--ds-white);font-style: normal;font-size: clamp(3rem,7.2vw,6.75rem);line-height: .95;font-weight: 500;letter-spacing: -.035em}.line-hero-serv{display: none}.section.hero-serv .wrapper-main-p{width: auto;max-width: 34rem;margin: var(--ds-space-6) 0 0}.section.hero-serv .wrapper-main-p p{margin: 0;color: var(--inner-muted);font-size: var(--ds-fs-body);line-height: var(--ds-lh-body);font-weight: 400;text-transform: none}.section.offer{background-color: var(--ds-black);background-image: none;color: var(--ds-white)}.section.offer .text-size-300{display: none}.cont-h-serv{display: flex;flex-direction: column;gap: var(--ds-space-3);margin-bottom: var(--ds-space-8)}.cont-h-serv .capptalize-aa,.cont-h-serv .capptalize-aa .text-color-black{color: var(--ds-white)}.cont-h-serv .capptalize-aa{font-size: var(--ds-fs-xs);line-height: var(--ds-lh-xs);font-weight: 600;letter-spacing: .02em}.wp-h-serv{display: flex;flex-wrap: wrap;gap: 0 .28em;font-family: Ppneuemontreal,Arial,sans-serif;font-size: var(--ds-fs-h2);line-height: var(--ds-lh-h2);font-weight: 600;letter-spacing: -.02em;text-transform: uppercase}.wp-h-serv .hero-about-p.s-130{color: var(--ds-white);font-style: normal;-webkit-text-stroke: 0;-webkit-text-fill-color: currentColor}.section.proc{background-color: var(--ds-white);background-image: none;color: var(--ds-black)}.section.proc *{background-image: none}.cont-new.proc{display: flex;flex-direction: column;gap: var(--ds-space-8)}.wp-h-proc{display: flex;flex-direction: column;gap: var(--ds-space-3);width: auto}.wp-h-proc .capptalize-aa,.wp-h-proc .capptalize-aa .text-color-black{color: var(--ds-black);font-size: var(--ds-fs-xs);line-height: var(--ds-lh-xs);font-weight: 600;letter-spacing: .02em}.wp-h-proc h3.hero-about-p{font-family: Ppneuemontreal,Arial,sans-serif;font-size: var(--ds-fs-h2);line-height: var(--ds-lh-h2);font-weight: 600;letter-spacing: -.02em;text-transform: uppercase}.cont-text-proc{position: relative;display: grid;grid-template-columns: repeat(4,minmax(0,1fr));gap: var(--ds-space-4) var(--ds-space-2);height: auto;min-height: 0}.cont-text-proc>:not(.item-proc){display: none}.cont-text-proc .item-proc{position: static;display: flex;flex-direction: column;gap: var(--ds-space-6);width: auto;margin: 0;padding: var(--ds-space-3) 0 0;border-top: 1px solid var(--ds-line-on-light);transform: none}.cont-text-proc .item-proc::before,.cont-text-proc .item-proc::after{display: none}.numb-proc.text-color-red{margin: 0;color: var(--ds-black);font-size: var(--ds-fs-xs);line-height: var(--ds-lh-xs);font-weight: 600;letter-spacing: .04em}.wp-text-item-proc{display: flex;flex-direction: column;gap: var(--ds-space-1);width: auto;margin: 0}.wp-text-item-proc h3{margin: 0;font-size: var(--ds-fs-h4);line-height: var(--ds-lh-h4);font-weight: 600}.wp-text-item-proc .text-size-16{max-width: 22rem;color: var(--inner-muted-light);font-size: var(--ds-fs-sm);line-height: var(--ds-lh-sm)}@media screen and (max-width: 1023px){.cont-text-proc{grid-template-columns: repeat(2,minmax(0,1fr))}}@media screen and (max-width: 767px){.section.hero-serv{display: block;height: auto;min-height: 0;padding: 0}.section.hero-serv>.container{display: flex;flex-direction: column;padding-top: 0;padding-bottom: 0}.section.hero-serv .wrapper-hero-background.serv{position: relative;inset: auto;z-index: 0;width: auto;height: 118vw;margin: 0 calc(var(--ds-gutter) * -1);background-size: auto,cover;background-position: 0 0,88% 12%}.section.hero-serv .cont-hero-text{width: 100%;margin-top: -18vw;padding: 0 0 var(--ds-space-8)}.section.hero-serv .hero-about-p.serv{font-size: clamp(2.5rem,12vw,3.5rem)}.cont-text-proc{grid-template-columns: minmax(0,1fr)}.cont-text-proc .item-proc{gap: var(--ds-space-2)}}.section.hero-serv .wrapper-hero-background.ds-has-video{overflow: hidden}.section.hero-serv .wrapper-hero-background:is(.wrapper-hero-background,#ds-x){overflow: hidden;background-size: cover;background-position: 85% 35%;background-repeat: no-repeat}.section.hero-serv .ds-hero-video{position: absolute;top: 0;left: 0;width: 100%;height: calc(100% - 2px);object-fit: cover;object-position: 85% 35%;filter: brightness(.8) saturate(.9);opacity: 0;transition: opacity .8s var(--ds-ease);pointer-events: none}.section.hero-serv .ds-hero-video.is-on{opacity: 1}.section.hero-serv .wrapper-hero-background::after{content: "";position: absolute;inset: 0;pointer-events: none;background: linear-gradient(90deg,var(--ds-black) 0%,rgb(0 0 0 / .85) 30%,rgb(0 0 0 / .2) 62%,rgb(0 0 0 / 0) 80%),linear-gradient(0deg,var(--ds-black) 0,var(--ds-black) 6px,rgb(0 0 0 / 0) 25%)}@media screen and (max-width: 767px){.section.hero-serv .wrapper-hero-background::after{background: linear-gradient(0deg,var(--ds-black) 0%,rgb(0 0 0 / .55) 45%,rgb(0 0 0 / .1) 100%)}}.cont-text-proc .wp-text-item-proc .text-size-16:is(div,#ds-x):is(div,#ds-x){color: rgb(255 255 255 / .6)}.section.offer .grid-serv:is(div,#ds-x):is(div,#ds-x){display: block}.section.offer .grid-serv>a.card-serv-new:is(a,#ds-x):is(a,#ds-x){display: grid;grid-template-columns: minmax(0,7fr) minmax(0,5fr);grid-template-rows: 1fr auto 1fr;column-gap: calc(var(--g,1rem) * 2);min-height: 0;padding: clamp(28px,4vw,56px) 0;overflow: visible;background: transparent;border-radius: 0;border-top: 1px solid rgb(255 255 255 / .14)}.section.offer .grid-serv>a.card-serv-new:last-child{border-bottom: 1px solid rgb(255 255 255 / .14)}.section.offer .grid-serv>a.card-serv-new:nth-child(even):is(a,#ds-x):is(a,#ds-x){grid-template-columns: minmax(0,5fr) minmax(0,7fr)}.section.offer .card-serv-new .bg-card-serv:is(div,#ds-x):is(div,#ds-x){grid-column: 1;grid-row: 1 / -1;aspect-ratio: 2 / 1;height: auto;border-radius: 4.762px;overflow: hidden}.section.offer .card-serv-new:nth-child(even) .bg-card-serv:is(div,#ds-x):is(div,#ds-x){grid-column: 2}.section.offer .card-serv-new .bg-card-serv img:is(img,#ds-x):is(img,#ds-x){transition: transform 1.6s cubic-bezier(.2,.7,.1,1),scale 1.6s cubic-bezier(.2,.7,.1,1)}.section.offer .card-serv-new .numb-card-serv:is(div,#ds-x):is(div,#ds-x){display: block;grid-column: 2;grid-row: 1;align-self: end;padding: 0;color: #de0c0e;font-size: clamp(56px,6vw,100px);line-height: 1;font-weight: 700;letter-spacing: -.06em}.section.offer .card-serv-new .wp-txt-card-serv:is(div,#ds-x):is(div,#ds-x){grid-column: 2;grid-row: 2;justify-content: flex-start;padding: 12px 0 0}.section.offer .card-serv-new:nth-child(even) :is(.numb-card-serv,.wp-txt-card-serv):is(div,#ds-x):is(div,#ds-x){grid-column: 1}.section.offer .card-serv-new .line-item-approach{display: none}.main-wrapper .section.offer .card-serv-new h3:is(h3,#ds-x):is(h3,#ds-x):is(h3,#ds-x){font-size: clamp(28px,3vw,48px);line-height: 1;letter-spacing: -.02em;text-transform: uppercase}.section.offer .card-serv-new .text-size-16:is(div,#ds-x):is(div,#ds-x){font-size: 17px;line-height: 1.45;max-width: 42ch}.section.offer .grid-serv>.card-serv-new:is(:hover,:focus-visible) h3{color: #fff}.section.offer .grid-serv.ds-rv>.card-serv-new .bg-card-serv{clip-path: inset(100% 0 0 0);transition: clip-path 1.3s cubic-bezier(.2,.7,.1,1)}.section.offer .grid-serv.ds-rv>.card-serv-new .bg-card-serv img:is(img,#ds-x):is(img,#ds-x){scale: 1.35}.section.offer .grid-serv.ds-rv>.card-serv-new.is-in .bg-card-serv{clip-path: inset(0)}.section.offer .grid-serv.ds-rv>.card-serv-new.is-in .bg-card-serv img:is(img,#ds-x):is(img,#ds-x){scale: 1}.section.offer .grid-serv.ds-rv>.card-serv-new :is(.numb-card-serv,.wp-txt-card-serv){opacity: 0;translate: 0 30px;transition: opacity .9s cubic-bezier(.2,.7,.1,1),translate .9s cubic-bezier(.2,.7,.1,1)}.section.offer .grid-serv.ds-rv>.card-serv-new .wp-txt-card-serv{transition-delay: .12s}.section.offer .grid-serv.ds-rv>.card-serv-new.is-in :is(.numb-card-serv,.wp-txt-card-serv){opacity: 1;translate: 0}@media (max-width: 767px){.section.offer .grid-serv>a.card-serv-new:is(a,#ds-x):is(a,#ds-x),.section.offer .grid-serv>a.card-serv-new:nth-child(even):is(a,#ds-x):is(a,#ds-x){grid-template-columns: minmax(0,1fr);grid-template-rows: none;row-gap: 14px}.section.offer .card-serv-new .bg-card-serv:is(div,#ds-x):is(div,#ds-x),.section.offer .card-serv-new:nth-child(even) .bg-card-serv:is(div,#ds-x):is(div,#ds-x){grid-column: 1;grid-row: auto;aspect-ratio: 3 / 2}.section.offer .card-serv-new :is(.numb-card-serv,.wp-txt-card-serv):is(div,#ds-x):is(div,#ds-x),.section.offer .card-serv-new:nth-child(even) :is(.numb-card-serv,.wp-txt-card-serv):is(div,#ds-x):is(div,#ds-x){grid-column: 1;grid-row: auto}.section.offer .card-serv-new .numb-card-serv:is(div,#ds-x):is(div,#ds-x){font-size: 56px}.section.offer .card-serv-new .wp-txt-card-serv:is(div,#ds-x):is(div,#ds-x){padding-top: 0}}@media (prefers-reduced-motion: reduce){.section.offer .grid-serv.ds-rv>.card-serv-new .bg-card-serv{clip-path: none}.section.offer .grid-serv.ds-rv>.card-serv-new :is(.numb-card-serv,.wp-txt-card-serv){opacity: 1;translate: 0}}.section.offer .wp-h-serv.ds-sec-title>.hero-about-p:is(div,#ds-x):is(div,#ds-x){display: none}.section.offer .cont-h-serv .ds-sec-tag:is(.ds-sec-tag,#ds-x):is(.ds-sec-tag,#ds-x):is(.ds-sec-tag,#ds-x){position: static}.section.offer .cont-h-serv:is(.cont-h-serv,#ds-x){margin-bottom: var(--ds-space-4)}.grid-serv .card-serv-new h3>strong:is(strong,#ds-x):is(strong,#ds-x){font: inherit;text-transform: inherit;letter-spacing: inherit;color: inherit}
+/* Leistungen only, on top of inner.css. Loaded on /leistungen and /en/services.
+   Text, heading order and links stay as they are: every change is composition, size, colour or motion. */
+
+/* ---------- Hero: two upright words, the photo stays on the right, nothing underlines ---------- */
+.section.hero-serv { position: relative; overflow: hidden; background-color: var(--ds-black); }
+.section.hero-serv > .container { box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 0 var(--ds-gutter); }
+.section.hero-serv .cont-hero-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  width: min(100%, 44rem);
+  padding: 9rem 0 var(--ds-space-12);
+}
+.section.hero-serv .cont-hero-text > .capptalize-aa { margin-bottom: var(--ds-space-3); font-size: var(--ds-fs-xs); line-height: var(--ds-lh-xs); font-weight: 600; letter-spacing: .02em; }
+.section.hero-serv .hero-about-p.serv.serv {
+  color: var(--ds-white);
+  font-style: normal;
+  font-size: clamp(3rem, 7.2vw, 6.75rem);
+  line-height: .95;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.line-hero-serv { display: none; }
+.section.hero-serv .wrapper-main-p { width: auto; max-width: 34rem; margin: var(--ds-space-6) 0 0; }
+.section.hero-serv .wrapper-main-p p {
+  margin: 0;
+  color: var(--inner-muted);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+  font-weight: 400;
+  text-transform: none;
+}
+
+/* ---------- Services: ten equal cards, the photo beside the text, never under it ---------- */
+.section.offer { background-color: var(--ds-black); background-image: none; color: var(--ds-white); }
+.section.offer .text-size-300 { display: none; } /* the giant ghost word repeated the heading */
+.cont-h-serv { display: flex; flex-direction: column; gap: var(--ds-space-3); margin-bottom: var(--ds-space-8); }
+.cont-h-serv .capptalize-aa, .cont-h-serv .capptalize-aa .text-color-black { color: var(--ds-white); }
+.cont-h-serv .capptalize-aa { font-size: var(--ds-fs-xs); line-height: var(--ds-lh-xs); font-weight: 600; letter-spacing: .02em; }
+.wp-h-serv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .28em;
+  font-family: Ppneuemontreal, Arial, sans-serif;
+  font-size: var(--ds-fs-h2);
+  line-height: var(--ds-lh-h2);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  text-transform: none; /* one heading case on every page, as on home (client edits 1, 22; 2026-12-02) */
+}
+.wp-h-serv .hero-about-p.s-130 { color: var(--ds-white); font-style: normal; -webkit-text-stroke: 0; -webkit-text-fill-color: currentColor; }
+
+/* ---------- Process: four steps on one line, no wave, no curve over the words ---------- */
+.section.proc { background-color: var(--ds-white); background-image: none; color: var(--ds-black); }
+.section.proc * { background-image: none; }
+.cont-new.proc { display: flex; flex-direction: column; gap: var(--ds-space-8); }
+.wp-h-proc { display: flex; flex-direction: column; gap: var(--ds-space-3); width: auto; }
+.wp-h-proc .capptalize-aa, .wp-h-proc .capptalize-aa .text-color-black { color: var(--ds-black); font-size: var(--ds-fs-xs); line-height: var(--ds-lh-xs); font-weight: 600; letter-spacing: .02em; }
+.wp-h-proc h3.hero-about-p {
+  font-family: Ppneuemontreal, Arial, sans-serif;
+  font-size: var(--ds-fs-h2);
+  line-height: var(--ds-lh-h2);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  text-transform: none; /* one heading case on every page, as on home (client edits 1, 22; 2026-12-02) */
+}
+.cont-text-proc {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ds-space-4) var(--ds-space-2);
+  height: auto;
+  min-height: 0;
+}
+.cont-text-proc > :not(.item-proc) { display: none; } /* the drawn red route ran through the step titles */
+.cont-text-proc .item-proc {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-6);
+  width: auto;
+  margin: 0;
+  padding: var(--ds-space-3) 0 0;
+  border-top: 1px solid var(--ds-line-subtle-light);
+  transform: none;
+}
+.cont-text-proc .item-proc::before, .cont-text-proc .item-proc::after { display: none; }
+.numb-proc.text-color-red { margin: 0; color: var(--ds-black); font-size: var(--ds-fs-xs); line-height: var(--ds-lh-xs); font-weight: 600; letter-spacing: .04em; }
+.wp-text-item-proc { display: flex; flex-direction: column; gap: var(--ds-space-1); width: auto; margin: 0; }
+.wp-text-item-proc h3 { margin: 0; font-size: var(--ds-fs-h4); line-height: var(--ds-lh-h4); font-weight: 600; }
+.wp-text-item-proc .text-size-16 { max-width: 22rem; color: var(--inner-muted-light); font-size: var(--ds-fs-sm); line-height: var(--ds-lh-sm); }
+
+/* ---------- Tablet ---------- */
+@media screen and (max-width: 1023px) {
+  .cont-text-proc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Phone ---------- */
+@media screen and (max-width: 767px) {
+  /* The photo becomes its own block above the words, so no letter sits on the tattoo */
+  .section.hero-serv { display: block; height: auto; min-height: 0; padding: 0; }
+  .section.hero-serv > .container { display: flex; flex-direction: column; padding-top: 0; padding-bottom: 0; }
+  .section.hero-serv .wrapper-hero-background.serv {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    width: auto;
+    height: 118vw;
+    margin: 0 calc(var(--ds-gutter) * -1);
+    background-size: auto, cover;
+    background-position: 0 0, 88% 12%;
+  }
+  .section.hero-serv .cont-hero-text { width: 100%; margin-top: -18vw; padding: 0 0 var(--ds-space-8); }
+  .section.hero-serv .hero-about-p.serv { font-size: clamp(2.5rem, 12vw, 3.5rem); }
+
+  .cont-text-proc { grid-template-columns: minmax(0, 1fr); }
+  .cont-text-proc .item-proc { gap: var(--ds-space-2); }
+}
+
+
+/* Hero video (trial): over the photo, darkened on the text side so the heading and paragraph stay readable */
+.section.hero-serv .wrapper-hero-background.ds-has-video { overflow: hidden; }
+/* Before the clip fades in, the Webflow photo underneath showed at its natural size with a hard bottom edge for a
+   moment (the "line" on load): it now covers the box like the clip, and the fade below is there from the first paint */
+.section.hero-serv .wrapper-hero-background:is(.wrapper-hero-background, #ds-x) { overflow: hidden; background-size: cover; background-position: 85% 35%; background-repeat: no-repeat; }
+/* the clip stops 2px short of the bottom: the box ends on a half pixel (e.g. 727.5px) and the video's own layer showed
+   its last row there as a thin light line along the bottom; the black fade covers those 2px */
+.section.hero-serv .ds-hero-video { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 2px); object-fit: cover; object-position: 85% 35%; filter: brightness(.8) saturate(.9); opacity: 0; transition: opacity .8s var(--ds-ease); pointer-events: none; }
+.section.hero-serv .ds-hero-video.is-on { opacity: 1; }
+.section.hero-serv .wrapper-hero-background::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--ds-black) 0%, rgb(0 0 0 / .85) 30%, rgb(0 0 0 / .2) 62%, rgb(0 0 0 / 0) 80%),
+    linear-gradient(0deg, var(--ds-black) 0, var(--ds-black) 6px, rgb(0 0 0 / 0) 25%);
+}
+@media screen and (max-width: 767px) {
+  .section.hero-serv .wrapper-hero-background::after { background: linear-gradient(0deg, var(--ds-black) 0%, rgb(0 0 0 / .55) 45%, rgb(0 0 0 / .1) 100%); }
+}
+
+/* step text: same grey as the price cards on Preise (user, 2026-11-13) */
+.cont-text-proc .wp-text-item-proc .text-size-16:is(div, #ds-x):is(div, #ds-x) { color: var(--c-white-dim); }
+
+/* /leistungen "Unsere Services": Reveal layout (variant 24) — one row per service, photo and text alternate sides,
+   the photo opens from the bottom and the text rises in when the row scrolls in (leistungen.js adds .is-in). */
+.section.offer .grid-serv:is(div, #ds-x):is(div, #ds-x) { display: block; }
+.section.offer .grid-serv > a.card-serv-new:is(a, #ds-x):is(a, #ds-x) {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: 1fr auto 1fr; column-gap: calc(var(--g, 1rem) * 2);
+  min-height: 0; padding: clamp(28px, 4vw, 56px) 0; overflow: visible; background: transparent; border-radius: 0; border-top: 1px solid var(--c-line); }
+.section.offer .grid-serv > a.card-serv-new:last-child { border-bottom: 1px solid var(--c-line); }
+.section.offer .grid-serv > a.card-serv-new:nth-child(even):is(a, #ds-x):is(a, #ds-x) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.section.offer .card-serv-new .bg-card-serv:is(div, #ds-x):is(div, #ds-x) { grid-column: 1; grid-row: 1 / -1; aspect-ratio: 2 / 1; height: auto; border-radius: 4.762px; overflow: hidden; }
+.section.offer .card-serv-new:nth-child(even) .bg-card-serv:is(div, #ds-x):is(div, #ds-x) { grid-column: 2; }
+.section.offer .card-serv-new .bg-card-serv img:is(img, #ds-x):is(img, #ds-x) { transition: transform 1.6s cubic-bezier(.2, .7, .1, 1), scale 1.6s cubic-bezier(.2, .7, .1, 1); }
+.section.offer .card-serv-new .numb-card-serv:is(div, #ds-x):is(div, #ds-x) {
+  display: block; grid-column: 2; grid-row: 1; align-self: end; padding: 0; color: var(--c-accent); font-size: clamp(56px, 6vw, 100px); line-height: 1; font-weight: var(--ds-fw-num, 500); letter-spacing: -.06em; }
+.section.offer .card-serv-new .wp-txt-card-serv:is(div, #ds-x):is(div, #ds-x) { grid-column: 2; grid-row: 2; justify-content: flex-start; padding: 12px 0 0; }
+.section.offer .card-serv-new:nth-child(even) :is(.numb-card-serv, .wp-txt-card-serv):is(div, #ds-x):is(div, #ds-x) { grid-column: 1; }
+.section.offer .card-serv-new .line-item-approach { display: none; }
+.main-wrapper .section.offer .card-serv-new h3:is(h3, #ds-x):is(h3, #ds-x):is(h3, #ds-x) { font-size: clamp(28px, 3vw, 48px); line-height: 1; letter-spacing: -.02em; text-transform: none; }
+.section.offer .card-serv-new .text-size-16:is(div, #ds-x):is(div, #ds-x) { font-size: 17px; line-height: 1.45; max-width: 42ch; }
+.section.offer .grid-serv > .card-serv-new:is(:hover, :focus-visible) h3 { color: #fff; }
+/* reveal (only once the script is running, so nothing stays hidden without JS) */
+.section.offer .grid-serv.ds-rv > .card-serv-new .bg-card-serv { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s cubic-bezier(.2, .7, .1, 1); }
+.section.offer .grid-serv.ds-rv > .card-serv-new .bg-card-serv img:is(img, #ds-x):is(img, #ds-x) { scale: 1.35; }
+.section.offer .grid-serv.ds-rv > .card-serv-new.is-in .bg-card-serv { clip-path: inset(0); }
+.section.offer .grid-serv.ds-rv > .card-serv-new.is-in .bg-card-serv img:is(img, #ds-x):is(img, #ds-x) { scale: 1; }
+.section.offer .grid-serv.ds-rv > .card-serv-new :is(.numb-card-serv, .wp-txt-card-serv) { opacity: 0; translate: 0 30px; transition: opacity .9s cubic-bezier(.2, .7, .1, 1), translate .9s cubic-bezier(.2, .7, .1, 1); }
+.section.offer .grid-serv.ds-rv > .card-serv-new .wp-txt-card-serv { transition-delay: .12s; }
+.section.offer .grid-serv.ds-rv > .card-serv-new.is-in :is(.numb-card-serv, .wp-txt-card-serv) { opacity: 1; translate: 0; }
+@media (max-width: 767px) {
+  .section.offer .grid-serv > a.card-serv-new:is(a, #ds-x):is(a, #ds-x),
+  .section.offer .grid-serv > a.card-serv-new:nth-child(even):is(a, #ds-x):is(a, #ds-x) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 14px; }
+  .section.offer .card-serv-new .bg-card-serv:is(div, #ds-x):is(div, #ds-x),
+  .section.offer .card-serv-new:nth-child(even) .bg-card-serv:is(div, #ds-x):is(div, #ds-x) { grid-column: 1; grid-row: auto; aspect-ratio: 3 / 2; }
+  .section.offer .card-serv-new :is(.numb-card-serv, .wp-txt-card-serv):is(div, #ds-x):is(div, #ds-x),
+  .section.offer .card-serv-new:nth-child(even) :is(.numb-card-serv, .wp-txt-card-serv):is(div, #ds-x):is(div, #ds-x) { grid-column: 1; grid-row: auto; }
+  .section.offer .card-serv-new .numb-card-serv:is(div, #ds-x):is(div, #ds-x) { font-size: 56px; }
+  .section.offer .card-serv-new .wp-txt-card-serv:is(div, #ds-x):is(div, #ds-x) { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section.offer .grid-serv.ds-rv > .card-serv-new .bg-card-serv { clip-path: none; }
+  .section.offer .grid-serv.ds-rv > .card-serv-new :is(.numb-card-serv, .wp-txt-card-serv) { opacity: 1; translate: 0; }
+}
+
+/* "Our Services" was written twice in a row: the hero and the offer section right under it (user, 2026-11-19). The
+   offer section drops its big decorative title and opens with its label alone; its real h2 stays in the HTML as it was
+   (Webflow already keeps it visually hidden), so the outline and the text for search do not change. */
+.section.offer .wp-h-serv.ds-sec-title > .hero-about-p:is(div, #ds-x):is(div, #ds-x) { display: none; }
+.section.offer .cont-h-serv .ds-sec-tag:is(.ds-sec-tag, #ds-x):is(.ds-sec-tag, #ds-x):is(.ds-sec-tag, #ds-x) { position: static; }
+.section.offer .cont-h-serv:is(.cont-h-serv, #ds-x) { margin-bottom: var(--ds-space-4); }
+
+/* Card 09 (Narben Cover-up) has its title wrapped in a strong with a smaller text role: it takes the card title's own type */
+.grid-serv .card-serv-new h3 > strong:is(strong, #ds-x):is(strong, #ds-x) { font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; }
+
+/* ---------- Leistungen list (client edit 32, 2026-12-02; Denys on the call: "parallax on the cards so they move in their
+   frame, then maybe no hover"). Each photo drifts inside its frame while the page scrolls (leistungen.js); no hover zoom
+   and no cursor label; "Mehr erfahren" stays as a plain link under the text. In Webflow: an image larger than its frame
+   + a "while scrolling in view" Move Y interaction; hover states removed from the card. ---------- */
+.section.offer .card-serv-new .bg-card-serv:is(.bg-card-serv, #ds-x) { overflow: hidden; }
+.section.offer .card-serv-new .bg-card-serv img:is(img, #ds-x):is(img, #ds-x):is(img, #ds-x) { height: 124%; margin-top: -12%; transform: translate3d(0, var(--py, 0px), 0); transition: scale 1.6s cubic-bezier(.2, .7, .1, 1); will-change: transform; }
+.section.offer .grid-serv > .card-serv-new:is(:hover, :focus-visible) .bg-card-serv img:is(img, #ds-x):is(img, #ds-x):is(img, #ds-x) { transform: translate3d(0, var(--py, 0px), 0); filter: none; }
+html.ds-cursor-cards .main-wrapper .section.offer a.card-serv-new .but-serv:is(div, #ds-x) { position: static !important; width: auto !important; height: auto !important; margin: var(--ds-space-4) 0 0 !important; overflow: visible !important; clip: auto !important; white-space: normal !important; }
+.section.offer a.card-serv-new { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .section.offer .card-serv-new .bg-card-serv img:is(img, #ds-x):is(img, #ds-x):is(img, #ds-x) { height: 100%; margin-top: 0; transform: none; } }
+
+/* Row dividers on the line token (were .14 white, brighter than the grid lines) */
+.section.offer .grid-serv > a.card-serv-new:is(a, #ds-x):is(a, #ds-x):is(a, #ds-x) { border-top-color: var(--ds-line-subtle); }
+.section.offer .grid-serv > a.card-serv-new:last-child:is(a, #ds-x) { border-bottom-color: var(--ds-line-subtle); }
+
+/* Service rows: checkerboard (Denys picked variant B, 2026-12-04). Desktop: each row is half photo, half text, full bleed,
+   sides alternate; number, title and text sit centred on one axis, both ways, in their half. */
+@media screen and (min-width: 992px) {
+  .section.offer .grid-serv:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; }
+  .section.offer .grid-serv > a.card-serv-new:is(a, #ds-x):is(a, #ds-x):is(a, #ds-x),
+  .section.offer .grid-serv > a.card-serv-new:nth-child(even):is(a, #ds-x):is(a, #ds-x):is(a, #ds-x) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 0; row-gap: 0; padding: 0; border: 0; }
+  .section.offer .card-serv-new .bg-card-serv:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { grid-row: 1 / -1; aspect-ratio: 4 / 3; border-radius: 0; }
+  .section.offer .card-serv-new .numb-card-serv:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { grid-row: 2; align-self: end; }
+  .section.offer .card-serv-new .wp-txt-card-serv:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { grid-row: 3; align-self: start; display: flex; flex-direction: column; align-items: center; }
+  .section.offer .card-serv-new :is(.numb-card-serv, .wp-txt-card-serv):is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { justify-self: center; width: 100%; max-width: calc(4 * var(--col, 6rem) + 3 * var(--g, 1rem)); box-sizing: border-box; padding-inline: var(--ds-space-8); text-align: center; }
+  .section.offer .card-serv-new .wp-txt-card-serv :is(.wp-text-card-serv-new, .wp-text-card-serv-new > *, .wp-icone-serv, .but-serv, h3):is(*, #ds-x):is(*, #ds-x):is(*, #ds-x) { margin-left: auto; margin-right: auto; text-align: center; align-self: center; }
+  .section.offer .card-serv-new .wp-text-card-serv-new:is(div, #ds-x):is(div, #ds-x) { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  /* the invisible 'more' line (the cursor says it) would push the stack up */
+  html .main-wrapper .section.offer a.card-serv-new .but-serv:is(div, #ds-x):is(div, #ds-x) { display: none !important; }
+}
+
+/* Service rows, balance (Denys 05.12): the text group sits a little above the middle of its half (optical centre: more
+   room below than above), the title is smaller, and it follows the number more closely. Every row, DE and EN. */
+@media screen and (min-width: 992px) {
+  .section.offer .grid-serv > a.card-serv-new:is(a, #ds-x):is(a, #ds-x):is(a, #ds-x):is(a, #ds-x),
+  .section.offer .grid-serv > a.card-serv-new:nth-child(even):is(a, #ds-x):is(a, #ds-x):is(a, #ds-x):is(a, #ds-x) { grid-template-rows: 1fr auto auto 1.5fr; }
+  .section.offer .card-serv-new .wp-txt-card-serv:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { padding-top: .5rem; }
+  .main-wrapper .section.offer .card-serv-new h3:is(h3, #ds-x):is(h3, #ds-x):is(h3, #ds-x):is(h3, #ds-x) { margin-top: 0; font-size: clamp(24px, 2.2vw, 36px); line-height: 1.05; }
+}
+
+/* Denys 06.12 fluid T9: "MEHR ERFAHREN" on the service rows keeps the secondary button's height at every width. The rule
+   above (height: auto !important, for the cursor-label variant) squashed it to 18px below 992; a min-height restores the
+   DS control height without touching that rule. Webflow: But Serv min-height 2.75rem (= the DS control height). */
+html.ds-cursor-cards .main-wrapper .section.offer a.card-serv-new .but-serv:is(div, #ds-x),
+.section.offer a.card-serv-new .but-serv:is(div, #ds-x) { min-height: var(--ds-control-h); }
+
+/* Denys 07.12, panel picks: Services hero, DE + EN, desktop: photo zoomed to 121% at 59% 31%, its dark veils 20% shorter.
+   Webflow: background size / position and the overlay gradients on the hero background at Desktop. */
+@media screen and (min-width: 992px) {
+  .section.hero-serv .wrapper-hero-background.serv:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { --se-gs: -20; background-size: 121% auto; background-position: 59% 31%; }
+  .section.hero-serv .wrapper-hero-background.serv:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::before { background-image: linear-gradient(0deg, #000 -20%, rgb(0 0 0 / .85) 2%, rgb(0 0 0 / .45) 35%, transparent 80%); }
+  .section.hero-serv .wrapper-hero-background.serv:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k)::after {
+    background-image: linear-gradient(90deg, #000 -20%, rgb(0 0 0 / .85) 10%, rgb(0 0 0 / .2) 42%, transparent 60%),
+      linear-gradient(0deg, #000 -20%, #000 calc(6px - 20%), transparent 5%);
+  }
+}
+
+/* Hero, Denys 07.12 21:13: the photo 9 columns on the right (was 60% of the screen), point 51% 39%; zoom, light and veils stay */
+@media screen and (min-width: 992px) {
+  .section.hero-serv .wrapper-hero-background.serv:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { left: auto; right: 0; top: 0; bottom: auto; height: 100%; max-height: none; width: calc(var(--ds-gutter) + 9 * var(--col) + 8 * var(--g)); max-width: none; background-position: 51% 39%; }
+}
