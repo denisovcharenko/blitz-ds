@@ -1070,15 +1070,34 @@ box.appendChild(list);
 box.classList.add('ds-has-masonry');
 var layout = function () {
 var cs = getComputedStyle(list), cols = parseInt(cs.getPropertyValue('--m-col')) || 4, gap = parseFloat(cs.columnGap) || 16;
-if (cols < 2) { list.style.height = ''; items.forEach(function (el) { el.style.cssText = ''; }); return; }
-var w = (list.clientWidth - (cols - 1) * gap) / cols, h = Array(cols).fill(0);
+if (cols < 2) { list.style.height = ''; items.forEach(function (el) { el.style.cssText = ''; }); list.classList.remove('ds-even'); return; }
+var w = (list.clientWidth - (cols - 1) * gap) / cols, h = Array(cols).fill(0), col = h.map(function () { return []; }), ready = true;
+list.classList.remove('ds-even');
 items.forEach(function (el) {
-el.style.position = 'absolute'; el.style.width = w + 'px';
-var i = h.indexOf(Math.min.apply(null, h));
+el.style.position = 'absolute'; el.style.width = w + 'px'; el.style.removeProperty('height');
+var i = h.indexOf(Math.min.apply(null, h)), im = el.querySelector('img');
+if (!im.naturalWidth) ready = false;
 el.style.left = i * (w + gap) + 'px'; el.style.top = h[i] + 'px';
-h[i] += el.offsetHeight + gap;
+var eh = im.naturalWidth ? w * im.naturalHeight / im.naturalWidth : el.offsetHeight;
+col[i].push([el, eh]);
+h[i] += eh + gap;
 });
-list.style.height = Math.max(0, Math.max.apply(null, h) - gap) + 'px';
+var end = Math.max.apply(null, h) - gap;
+// all columns end on one line (Denys 24.12): the difference is shared by the photos of each column, every photo loses or gains about 1 %.
+// Only when every photo is loaded and the change stays under 6 %, so no tattoo is cut
+if (ready) {
+var goal = Math.round(h.reduce(function (a, b) { return a + b; }, 0) / cols - gap);
+var k = col.map(function (c, i) { var gaps = (c.length - 1) * gap; return c.length ? (goal - gaps) / (h[i] - gap - gaps) : 0; });
+if (k.every(function (x) { return Math.abs(x - 1) < .06; })) {
+col.forEach(function (c, i) {
+var y = 0;
+c.forEach(function (it) { var eh = it[1] * k[i]; it[0].style.top = y + 'px'; it[0].style.setProperty('height', eh + 'px', 'important'); y += eh + gap; });
+});
+list.classList.add('ds-even');
+end = goal;
+}
+}
+list.style.height = Math.max(0, end) + 'px';
 };
 var t; var later = function () { clearTimeout(t); t = setTimeout(layout, 60); };
 layout();
