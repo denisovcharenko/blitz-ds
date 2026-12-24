@@ -1127,6 +1127,10 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
 .ds-mos-go span { align-self: flex-start; } /* label at the top, arrow stays bottom right (Denys 07.12) */
 .ds-mos-go i { position: absolute; right: 16px; bottom: 16px; font-style: normal; }
 @media (min-width: 768px) and (max-width: 900px) { .ds-mos-go { padding: 12px; font-size: 13px; } .ds-mos-go i { right: 12px; bottom: 12px; } } /* longer label "… Instagram" (Denys 07.12) in the narrow tablet tile */
+/* Eye and skull sleeve (client 24.12): the photo starts at its top edge, so the whole shoulder shows from the first moment; only the
+   dark bottom is cropped. The slide would hide the shoulder at one of its ends, so this photo stands still (--s 0).
+   Webflow: this image without the scroll move, object-position 70% 0. */
+.ds-mos img[src*="natali_main_dsc05133"] { --s: 0; object-position: 70% 0; transform-origin: 50% 0; }
 @media (max-width: 767px) {
   .ds-mos { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 44vw; }
   .ds-mos > * { grid-area: auto !important; }
