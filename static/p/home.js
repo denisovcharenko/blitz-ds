@@ -232,7 +232,7 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   // The last two replace the raccoon and the monkey (client 24.12).
   // a name that is missing falls back to the earlier pick (slide index).
   var PICK = ['natali_main_img_8582', 'natali_other_img_3794', 'natali_other_img_7654', 'natali_main_dsc05133',
-              'natali_main_img_5428', 'natali_other_img_3407', 'nataly-himmelstor-treppe-90', 'blitz-frauengesichter-bauch'];
+              'natali_main_img_5428', 'natali_other_img_3407', 'nataly-himmelstor-treppe-home', 'blitz-frauengesichter-bauch-home'];
   var OLD = [9, 21, 22, 19, 20, 14, 10, 13];
   PICK = PICK.map(function (name, i) {
     for (var k = 0; k < imgs.length; k++) if ((imgs[k].getAttribute('src') || '').indexOf(name) > -1) return k;
