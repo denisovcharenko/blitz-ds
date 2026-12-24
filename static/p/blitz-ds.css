@@ -2577,7 +2577,9 @@ div.ds-pre { position: fixed; inset: 0; z-index: 2147483001; overflow: hidden; b
 .ds-pre__tile.is-hero { background-color: var(--c-surface); }
 .ds-pre__hero { position: absolute; top: 0; left: 0; background-size: cover; background-repeat: no-repeat; }
 .ds-pre__full { position: absolute; z-index: 999; overflow: hidden; visibility: hidden; transform-origin: 0 0; will-change: transform; }
-.ds-pre__fullimg { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; transform-origin: 0 0; will-change: transform; }
+.ds-pre__fullimg { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+/* the clean photo and, over it, the page's own look of it (global.js twin): they cross while the window opens */
+.ds-pre__look { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; will-change: opacity; }
 .ds-pre__tile canvas { display: block; width: 100%; height: 100%; }
 /* paper: baked into the photos (global.js); only the hero card carries it as a live overlay, off before it opens up */
 .ds-pre .ds-pre__tile.is-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--pre-paper, none) center / cover; mix-blend-mode: multiply; opacity: 0; transition: opacity .5s ease; }
@@ -2586,6 +2588,8 @@ div.ds-pre { position: fixed; inset: 0; z-index: 2147483001; overflow: hidden; b
 div.ds-pre { transition: background-color .5s ease; }
 .ds-pre.is-quick { transition: opacity .4s ease; }
 .ds-pre.is-quick.is-out { opacity: 0; }
+div.ds-pre.is-seam, div.ds-pre.is-soft { background-color: var(--ds-black, #000); } /* stays black and fades as a whole, together with its photo */
+.ds-pre.is-soft { transition: opacity .45s ease; }
 @media (prefers-reduced-motion: reduce) { html.ds-pre::before, .ds-pre { display: none; } }
 
 /* Hero heading: hidden from the first paint (html.ds-hx, early head snippet) until global.js splits it and the lines
