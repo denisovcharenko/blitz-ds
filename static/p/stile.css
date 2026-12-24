@@ -263,3 +263,23 @@
 /* Echte Projekte, thigh mandala (case08, client call 15.12 item 23, Denys ok 20:23): the slide fills the frame and is anchored to the bottom, so the whole tattoo shows with a small margin under it and at the sides; the hip line stays in frame at desktop and phone. */
 .cont-new.exmpl .slider-case .wrapper-image-slide:has(> img[src*="case08"]) { height: 100%; }
 .cont-new.exmpl .slider-case .wrapper-image-slide > img[src*="case08"]:is(img, #ds-x):is(img, #ds-x) { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 10% 100%; }
+
+/* ---------- "Echte Projekte": whole tattoos, never cut (Denys, 2026-12-24). The frame was square and lost a quarter of every photo;
+   almost all of them are upright 3:4, so the frame is 3:4 too. Desktop: columns 8-12, or 9-12 where the screen is too low for that,
+   always one view high; arrows stay just left of the photo. Phones: full width.
+   In Webflow: slider 3:4, grid-column 8 / -1. ---------- */
+.cont-new.exmpl .slider-case.big .wrapper-image-slide { width: 100%; height: 100%; }
+.cont-new.exmpl .slider-case.big .wrapper-image-slide > img:is(img, #ds-x) { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* the wide pair of legs, and the sleeve that fills its photo from edge to edge: shown whole, on the black of the page */
+.cont-new.exmpl .slider-case.big .wrapper-image-slide > img:is([src*="case05"], [src*="natali_main_img_1687"]):is(img, #ds-x) { object-fit: contain; }
+/* taller than the frame: the free part is at the bottom, so the shoulder stays */
+.cont-new.exmpl .slider-case.big .wrapper-image-slide > img[src*="dsc05133"]:is(img, #ds-x) { object-position: 50% 0; }
+@media screen and (min-width: 992px) {
+  .cont-new.exmpl .slider-case.big:is(.big, #ds-x):is(div, #ds-x):is(div, #ds-x) { grid-column: 8 / -1; height: min(calc(var(--span-5) * 4 / 3), calc(100svh - 3rem)); }
+}
+@media screen and (min-width: 992px) and (min-aspect-ratio: 192/100) {
+  .cont-new.exmpl .slider-case.big:is(.big, #ds-x):is(div, #ds-x):is(div, #ds-x) { grid-column: 9 / -1; height: min(calc(var(--span-4) * 4 / 3), calc(100svh - 3rem)); }
+}
+@media screen and (max-width: 991px) {
+  .cont-new.exmpl .slider-case.big:is(.big, #ds-x):is(div, #ds-x):is(div, #ds-x) { height: auto; min-height: 0; max-height: none; aspect-ratio: 3 / 4; }
+}
