@@ -806,7 +806,7 @@ html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-colo
   .section.red.gl-pad > .cont-new.gap-24:has(> .card-team ~ .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) > div:first-child:is(div, #ds-x):is(div, #ds-x) { grid-column: 1 / -1; }
 }
 
-/* ---------- Before / after (client 24.12): one card per pair, a divider you drag. ----------
+/* ---------- Before / after (client 24.12): one card per pair, a divider that follows the mouse or the finger. ----------
    Cover-up, Narben Cover-up, Auffrischen (DE + EN). "Before" lies below in black and white, "after" on top in colour, cut at --p.
    Markup is Webflow's pair (photo, arrow, photo); leistungen.js adds the labels, the divider and the keyboard control.
    Rows: the 12-column grid. 992+: 3 columns a card; when a row is not full the first one starts under the heading (column 4), so 7 = 3 + 4. */
@@ -814,7 +814,7 @@ html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-colo
 .cont-exmp > .wp-exmp:has(> .arrow-exmpl):is(div, #ds-x) {
   position: relative; display: block; grid-column: span 3; aspect-ratio: 4 / 5; padding: 0; overflow: hidden;
   background-color: var(--c-surface); border-radius: var(--ds-radius);
-  cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
 @media screen and (min-width: 992px) {
   .cont-exmp > .wp-exmp:has(> .arrow-exmpl):first-child:is(:nth-last-child(4n + 3), :nth-last-child(4n + 2)):is(div, #ds-x) { grid-column: 4 / span 3; }
@@ -844,15 +844,19 @@ html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-colo
   background-color: var(--c-overlay); color: var(--c-white); font-size: var(--ds-tag-fs); font-weight: 500; line-height: 1.1; pointer-events: none;
 }
 .arrow-exmpl ~ .wp-im-exmp > .ds-ba-tag { left: auto; right: .75rem; }
-.ds-ba-line { position: absolute; top: 0; bottom: 0; left: var(--p, 50%); z-index: 2; width: 2px; margin-left: -1px; background-color: #fff; pointer-events: none; }
+.ds-ba-mouse:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { cursor: none; } /* the handle is the cursor */
+/* as wide as the card, so its shift in % is the divider's place; only transforms move */
+.ds-ba-line { position: absolute; inset: 0; z-index: 2; transform: translateX(var(--p, 50%)); pointer-events: none; }
+.ds-ba-line::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background-color: #fff; }
 .ds-ba-line > span {
-  position: absolute; left: 50%; bottom: .75rem; width: 2.5rem; height: 2.5rem; margin-left: -1.25rem; /* at the foot, off the tattoo */ display: flex; align-items: center; justify-content: center;
+  position: absolute; left: -1.25rem; bottom: .75rem; width: 2.5rem; height: 2.5rem; /* rests at the foot, off the tattoo */ display: flex; align-items: center; justify-content: center;
+  transform: translateY(var(--y, 0px));
   border-radius: var(--ds-radius); background-color: #fff; color: #000; transition: background-color .3s var(--ds-ease), color .3s var(--ds-ease);
 }
 .ds-ba-line svg { display: block; width: 1.25rem; height: 1.25rem; }
 .ds-ba-on > .ds-ba-line > span, .ds-ba-range:focus-visible + .ds-ba-line > span { background-color: var(--c-accent); color: #fff; }
 .ds-ba-range:focus-visible + .ds-ba-line > span { outline: 2px solid #fff; outline-offset: 2px; }
-@media (hover: hover) { .wp-exmp:hover > .ds-ba-line > span { background-color: var(--c-accent); color: #fff; } }
+.ds-ba-on > .ds-ba-line, .ds-ba-on > .ds-ba-line > span { will-change: transform; }
 /* for the keyboard and screen readers only; the mouse and the finger work on the whole card */
 .ds-ba-range { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 

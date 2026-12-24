@@ -991,7 +991,7 @@ img.src = __dsB+'client/photo/dsc05006-2.webp'; // client edit 29 (2026-12-02): 
 var EASE = 'cubic-bezier(.22, 1, .36, 1)', veil = null, clone = null, src = null, busy = false, openY = 0;
 function ok(img) {
 if (!img || img.tagName !== 'IMG' || !img.complete || !img.naturalWidth) return false;
-if (!img.closest('.main-wrapper') || img.closest('a[href], button, .card-team, .ds-ap-card, .ds-ap-pic, .ub, .cont-new.follow, .example-wp, .section-contact, .ti-widget, .ds-faces, .slider.two-slides, .ub, .ds-lb-cell, .w-embed, [class*="hero-background"], [class*="hero-bg"], .header-2026')) return false;
+if (!img.closest('.main-wrapper') || img.closest('a[href], button, .ds-ba, .card-team, .ds-ap-card, .ds-ap-pic, .ub, .cont-new.follow, .example-wp, .section-contact, .ti-widget, .ds-faces, .slider.two-slides, .ub, .ds-lb-cell, .w-embed, [class*="hero-background"], [class*="hero-bg"], .header-2026')) return false;
 if (/\.svg(\?|$)/i.test(img.currentSrc || img.src)) return false;
 var r = img.getBoundingClientRect();
 return r.width >= 160 && r.height >= 160;
