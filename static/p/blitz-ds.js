@@ -4116,3 +4116,16 @@ mo.observe(sec, { childList: true, subtree: true });
   if (window.jQuery) jQuery(function () { setTimeout(box); }); // after Webflow's own ready
   dsJob.load(box);
 })();
+
+// Voucher cards -> message form (Denys 24.12): /kontakt?karte=gutschein#book writes the chosen card into the message field.
+// The parameter then leaves the address, so links to #book on this page stay in-page links. A text already there is never replaced.
+(function () {
+  var m = /[?&]karte=(gutschein|deposit)(?=&|$)/.exec(location.search);
+  if (!m) return;
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  var f = document.querySelector('#book form [name="Enter-a-few-words-about-your-future-tattoo"]');
+  if (f && !f.value) f.value = m[1] === 'gutschein'
+    ? (en ? 'Order a gift voucher, amount in €: ' : 'Gutschein bestellen, Betrag in €: ')
+    : (en ? 'Order a prepaid card, amount in €: ' : 'Depositkarte bestellen, Betrag in €: ');
+  history.replaceState(history.state, '', location.pathname + location.hash);
+})();

@@ -3068,6 +3068,10 @@ body { --ds-body-size: .9375rem; }
 :root { --red: var(--c-accent); --ds-shutter: var(--c-accent); --ft-red-bottom: var(--c-accent); --ft-red-top: var(--c-accent-hover); --ds-grey-block: var(--c-surface); --ds-light-block: var(--c-paper); --ds-light-ink: var(--c-ink); --ds-light-muted: var(--c-ink-muted); --about-muted: var(--c-white-muted); --about-muted-light: var(--c-ink-muted); --inner-muted: var(--c-white-muted); --inner-muted-light: var(--c-ink-muted); }
 body { --ds-lead: var(--c-white-muted); --ds-lead-light: var(--c-ink-muted); --ds-line-subtle: rgb(128 128 128 / .33); --ds-line-subtle-light: rgb(0 0 0 / .33); --grid-line: rgb(128 128 128 / .33); } /* dividers = grid lines, 33% (Denys 2026-12-07); --c-line stays .11, it is also a card fill */
 .ds-light, [class*="ds-light"] { --ds-line-subtle: var(--ds-line-subtle-light); }
+/* dividers on brand red = white 10%, never the grey grid line (Denys 2026-12-24). The dashed tear line of the walk-in ticket keeps its colour, so the token sits on the list, not on the stub */
+.ds-ticket__list, .ds-gift__c--red, .ds-pm-card.is-hot li, .ds-tier.is-on, .section-contact .wrapper-contact-links { --ds-line-subtle: rgb(255 255 255 / .1); }
+.ds-pm-card.is-hot li:is(li, #ds-x) { border-top-color: var(--ds-line-subtle); }
+@media screen and (max-width: 991px) { .section-contact .marker:is(.marker, #ds-x):is(div, #ds-x) { background: rgb(255 255 255 / .1); } }
 
 /* Numbers on the style photos (05, 06…): tight like every other DS number (Denys 2026-12-04), no wide tabular digits */
 .grid-studio .card-serv:has(.bg-card-studio) .hero-about-p.numb:is(.numb, #ds-x):is(.numb, #ds-x):is(.numb, #ds-x) { font-variant-numeric: normal; letter-spacing: -.06em; }
