@@ -158,8 +158,8 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   watch(); window.addEventListener('resize', watch);
 })();
 
-// Before / after pairs (client 24.12; service.css). Mouse (Denys 24.12): the divider follows it without a press and the handle takes the
-// cursor's place, also up and down; on leaving, both glide back to rest (middle, foot). Finger: a sideways drag moves the divider and it stays
+// Before / after pairs (client 24.12; service.css). Mouse (Denys 24.12): the divider follows it without a press and the handle goes along,
+// also up and down, just above the arrow so its sign stays free; on leaving, both glide back slowly to rest (middle, foot). Finger: a sideways drag moves the divider and it stays
 // there, an up/down one scrolls the page (touch-action: pan-y). Arrow keys work too. Each card shows "before" first and opens to the middle once.
 (function () {
   var en = /^\/en(\/|$)/.test(location.pathname), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -168,9 +168,10 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
     var arrow = card.querySelector(':scope > .arrow-exmpl'), pics = card.querySelectorAll(':scope > .wp-im-exmp');
     if (!arrow || pics.length !== 2) return;
     card.classList.add('ds-ba'); // also keeps the full-screen photo view off (blitz-ds.js)
+    var tags = [];
     pics.forEach(function (p, i) {
       var t = document.createElement('span'), img = p.querySelector('img');
-      t.className = 'ds-ba-tag'; t.textContent = T[i]; p.appendChild(t);
+      t.className = 'ds-ba-tag'; t.textContent = T[i]; tags.push(t); card.appendChild(t);
       if (img && img.srcset) img.sizes = Math.ceil(img.getBoundingClientRect().width || card.clientWidth) + 'px'; // Webflow asks for the full screen's width
     });
     var range = document.createElement('input'), line = document.createElement('div');
@@ -185,12 +186,24 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
     function aim() {
       if (!mouse) return [goal, 0];
       var r = card.getBoundingClientRect(), h = knob.offsetHeight / 2, rest = knob.offsetTop + h;
-      // 6 % more travel than the mouse: the whole photo is open just before the edge, where leaving would close it
-      return [Math.max(0, Math.min(100, 50 + ((mouse[0] - r.left) / r.width * 100 - 50) * 1.06)), Math.max(h, Math.min(r.height - h, mouse[1] - r.top)) - rest];
+      // near the sides the line runs ahead of the mouse: the whole photo is open just before the edge, where leaving would close it
+      var x = (mouse[0] - r.left) / r.width * 100 - 50, d = Math.abs(x);
+      if (d > 40) d = Math.min(50, 40 + (d - 40) * 1.25);
+      return [50 + (x < 0 ? -d : d), Math.max(h, Math.min(r.height - h, mouse[1] - r.top - h / 2)) - rest];
     }
-    function paint() { card.style.setProperty('--p', p.toFixed(2) + '%'); card.style.setProperty('--y', y.toFixed(1) + 'px'); }
+    // A label goes with its side: both fade the same way as the line comes near, whole, never cut through the word. On a narrow card
+    // the line at rest stands right beside the label, so the fade starts no earlier than there.
+    function shade(w) {
+      var a = tags[0].offsetLeft + tags[0].offsetWidth, b = w - tags[1].offsetLeft, x = p / 100 * w;
+      return [[x - a, w / 2 - a], [w - x - b, w / 2 - b]].map(function (g) {
+        var span = Math.max(8, Math.min(24, g[1])), from = Math.min(0, g[1] - span);
+        return Math.max(0, Math.min(1, (g[0] - from) / span)).toFixed(2);
+      });
+    }
+    function paint() { var o = shade(card.clientWidth); tags[0].style.opacity = o[0]; tags[1].style.opacity = o[1]; card.style.setProperty('--p', p.toFixed(2) + '%'); card.style.setProperty('--y', y.toFixed(1) + 'px'); }
     function frame() {
-      var k = span ? Math.min(1, (performance.now() - t0) / span) : 1, left = Math.pow(1 - k, 3), to = aim();
+      var k = span ? Math.min(1, (performance.now() - t0) / span) : 1, to = aim();
+      var left = (1 - Math.cos(Math.PI * Math.pow(1 - k, 1.5))) / 2; // starts softly, long soft end
       p = to[0] + gapP * left; y = to[1] + gapY * left; paint();
       raf = k < 1 ? requestAnimationFrame(frame) : 0;
     }
@@ -199,8 +212,8 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
 
     function leave() {
       if (!mouse) return;
-      mouse = null; goal = range.value = 50; card.classList.remove('ds-ba-on', 'ds-ba-mouse');
-      removeEventListener('scroll', scrolled); glide(700);
+      mouse = null; goal = range.value = 50; card.classList.remove('ds-ba-on');
+      removeEventListener('scroll', scrolled); glide(1600);
     }
     function scrolled() { // the page moves under a still mouse
       var r = card.getBoundingClientRect();
@@ -211,7 +224,7 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
       var fresh = !mouse;
       mouse = [e.clientX, e.clientY];
       if (!fresh) return kick();
-      card.classList.add('ds-ba-on', 'ds-ba-mouse'); addEventListener('scroll', scrolled, { passive: true }); glide(260);
+      card.classList.add('ds-ba-on'); addEventListener('scroll', scrolled, { passive: true }); glide(450);
     }
     card.addEventListener('pointerenter', follow); card.addEventListener('pointermove', follow); card.addEventListener('pointerleave', leave);
     range.addEventListener('input', function () { goal = +range.value; if (!mouse) glide(200); });
@@ -232,7 +245,7 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
     function end(e) {
       if (e.pointerId !== id) return;
       id = null; card.classList.remove('ds-ba-on');
-      if (e.type === 'pointerup' && !drag) { at(e); glide(300); } // a tap moves it as well
+      if (e.type === 'pointerup' && !drag) { at(e); glide(450); } // a tap moves it as well
     }
     card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
     card.addEventListener('dragstart', function (e) { e.preventDefault(); });
