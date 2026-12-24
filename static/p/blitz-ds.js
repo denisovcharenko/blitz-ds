@@ -1918,7 +1918,7 @@ mo.observe(sec, { childList: true, subtree: true });
   var ITEMS = ['.grid-studio:not(:has(.card-serv.shop)) > *', '.grid-serv:not(.ds-rv) > .card-serv-new', '.grid-price > *',
     '.cont-process > .card-process', '.wp-im-gal', '.faq > .qestion', '.list-approach > .item-approach', '.card-top',
     '.w-dyn-item:has(> .card-blog)', '.wp-info-contact > .item-info-contact',
-    '.container-crew-hero > *', '.wrapper-card-price > *', '.wrapper-card-promotion > *', '.main-contact > .contact', '.section-contact .wrapper-contact-links'].join(', '); // + Home cards
+    '.container-crew-hero > *', '.wrapper-card-price > *', '.wrapper-card-promotion > *', '.main-contact > .contact', '.section-contact .wrapper-contact-links', '.ds-bento > *', '.ds-ticket', '.ds-ask > *', '.ds-gift > *'].join(', '); // + Home cards
   (window.dsMotion || Promise.resolve(null)).then(function (g) {
     if (!g) return;
     // only items still below the screen; whatever is visible on load stays as it is
