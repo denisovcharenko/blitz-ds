@@ -157,3 +157,91 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
   }
   watch(); window.addEventListener('resize', watch);
 })();
+
+// Before / after pairs (client 24.12; service.css): the divider follows the mouse or the finger, arrow keys move it too. Touch: a sideways
+// drag moves it, an up/down one scrolls the page (touch-action: pan-y). Each card shows "before" first and opens to the middle once, on screen.
+(function () {
+  var en = /^\/en(\/|$)/.test(location.pathname), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var T = en ? ['Before', 'After', 'Compare before and after'] : ['Vorher', 'Nachher', 'Vorher und nachher vergleichen'];
+  document.querySelectorAll('.cont-exmp > .wp-exmp').forEach(function (card, n) {
+    var arrow = card.querySelector(':scope > .arrow-exmpl'), pics = card.querySelectorAll(':scope > .wp-im-exmp');
+    if (!arrow || pics.length !== 2) return;
+    pics.forEach(function (p, i) {
+      var t = document.createElement('span'), img = p.querySelector('img');
+      t.className = 'ds-ba-tag'; t.textContent = T[i]; p.appendChild(t);
+      if (img && img.srcset) img.sizes = Math.ceil(img.getBoundingClientRect().width || card.clientWidth) + 'px'; // Webflow asks for the full screen's width
+    });
+    var range = document.createElement('input'), line = document.createElement('div');
+    range.type = 'range'; range.min = 0; range.max = 100; range.value = 50; range.className = 'ds-ba-range'; range.setAttribute('aria-label', T[2]);
+    line.className = 'ds-ba-line';
+    line.innerHTML = '<span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.5 5.5 3 10l4.5 4.5M12.5 5.5 17 10l-4.5 4.5"/></svg></span>';
+    card.appendChild(range); card.appendChild(line);
+
+    var now = 50, goal = 50, raf = 0, touched = false;
+    function paint() { card.style.setProperty('--p', now.toFixed(2) + '%'); }
+    function step() {
+      now += (goal - now) * .3;
+      if (Math.abs(goal - now) < .1) now = goal;
+      paint(); raf = now === goal ? 0 : requestAnimationFrame(step);
+    }
+    function to(v) { touched = true; goal = Math.max(0, Math.min(100, v)); range.value = Math.round(goal); if (calm) { now = goal; paint(); } else if (!raf) raf = requestAnimationFrame(step); }
+    function at(e) { var r = card.getBoundingClientRect(); to((e.clientX - r.left) / r.width * 100); }
+    range.addEventListener('input', function () { to(+range.value); });
+
+    var id = null, x0, y0, drag;
+    card.addEventListener('pointerdown', function (e) {
+      if (e.button || id !== null) return;
+      id = e.pointerId; x0 = e.clientX; y0 = e.clientY; drag = e.pointerType === 'mouse';
+      if (drag) { e.preventDefault(); card.setPointerCapture(id); card.classList.add('ds-ba-on'); at(e); }
+    });
+    card.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== id) return;
+      var dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0);
+      if (!drag && dx > 4 && dx > dy) { drag = true; card.classList.add('ds-ba-on'); } // a finger may be starting a scroll: wait for it to go sideways
+      if (drag) at(e);
+    });
+    function end(e) { if (e.pointerId !== id) return; id = null; card.classList.remove('ds-ba-on'); if (e.type === 'pointerup') at(e); } // a tap moves it as well
+    card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+    card.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    if (calm || !window.IntersectionObserver || card.getBoundingClientRect().top < innerHeight) return;
+    now = 100; paint();
+    var io = new IntersectionObserver(function (es) {
+      if (!es[es.length - 1].isIntersecting) return;
+      io.disconnect();
+      var t0 = 0, wait = (n % 4) * 120;
+      requestAnimationFrame(function open(t) {
+        if (touched) return;
+        t0 = t0 || t;
+        var k = Math.max(0, Math.min(1, (t - t0 - wait) / 1200));
+        now = 100 - 50 * (1 - Math.pow(1 - k, 4)); paint();
+        if (k < 1) requestAnimationFrame(open);
+      });
+    }, { threshold: .5 });
+    io.observe(card);
+  });
+})();
+
+// Erstberatung / Consultation, the five large words: the row nearest the middle of the screen is lit, the rest wait in the
+// dark. Only while the block is on screen, so at rest all text keeps its full contrast.
+(function () {
+  var list = document.querySelector('.ds-ask');
+  if (!list || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var rows = [].slice.call(list.children), on = null, raf = 0, seen = false;
+  function paint() {
+    raf = 0;
+    var mid = innerHeight / 2, best = null, d = Infinity;
+    rows.forEach(function (r) { var b = r.getBoundingClientRect(), k = Math.abs((b.top + b.bottom) / 2 - mid); if (k < d) { d = k; best = r; } });
+    if (best === on) return;
+    if (on) on.classList.remove('is-on');
+    (on = best).classList.add('is-on');
+  }
+  function kick() { if (seen && !raf) raf = requestAnimationFrame(paint); }
+  new IntersectionObserver(function (e) {
+    seen = e[e.length - 1].isIntersecting;
+    list.classList.toggle('is-live', seen);
+    kick();
+  }, { rootMargin: '-15% 0px' }).observe(list);
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
+})();

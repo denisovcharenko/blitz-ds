@@ -805,3 +805,171 @@ html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-colo
     grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); }
   .section.red.gl-pad > .cont-new.gap-24:has(> .card-team ~ .card-team):not(:has(> .card-team ~ .card-team ~ .card-team)) > div:first-child:is(div, #ds-x):is(div, #ds-x) { grid-column: 1 / -1; }
 }
+
+/* ---------- Before / after (client 24.12): one card per pair, a divider you drag. ----------
+   Cover-up, Narben Cover-up, Auffrischen (DE + EN). "Before" lies below in black and white, "after" on top in colour, cut at --p.
+   Markup is Webflow's pair (photo, arrow, photo); leistungen.js adds the labels, the divider and the keyboard control.
+   Rows: the 12-column grid. 992+: 3 columns a card; when a row is not full the first one starts under the heading (column 4), so 7 = 3 + 4. */
+.cont-exmp:has(> .wp-exmp > .arrow-exmpl) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.cont-exmp > .wp-exmp:has(> .arrow-exmpl):is(div, #ds-x) {
+  position: relative; display: block; grid-column: span 3; aspect-ratio: 4 / 5; padding: 0; overflow: hidden;
+  background-color: var(--c-surface); border-radius: var(--ds-radius);
+  cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+@media screen and (min-width: 992px) {
+  .cont-exmp > .wp-exmp:has(> .arrow-exmpl):first-child:is(:nth-last-child(4n + 3), :nth-last-child(4n + 2)):is(div, #ds-x) { grid-column: 4 / span 3; }
+}
+@media screen and (min-width: 600px) and (max-width: 991px) {
+  .cont-exmp > .wp-exmp:has(> .arrow-exmpl):first-child:nth-last-child(4n + 3):is(div, #ds-x),
+  .cont-exmp > .wp-exmp:first-child:nth-last-child(4n + 3) ~ .wp-exmp:nth-child(-n + 3):has(> .arrow-exmpl):is(div, #ds-x) { grid-column: span 4; }
+  .cont-exmp > .wp-exmp:has(> .arrow-exmpl):first-child:nth-last-child(2):is(div, #ds-x),
+  .cont-exmp > .wp-exmp:first-child:nth-last-child(2) ~ .wp-exmp:has(> .arrow-exmpl):is(div, #ds-x) { grid-column: span 6; }
+}
+@media screen and (max-width: 599px) {
+  /* phones: an odd set opens with one full-width card, the rest go two in a row; two pairs stand full width */
+  .cont-exmp > .wp-exmp:has(> .arrow-exmpl):is(div, #ds-x) { grid-column: span 6; }
+  .cont-exmp > .wp-exmp:has(> .arrow-exmpl):first-child:is(:nth-last-child(odd), :nth-last-child(2)):is(div, #ds-x),
+  .cont-exmp > .wp-exmp:first-child:nth-last-child(2) ~ .wp-exmp:has(> .arrow-exmpl):is(div, #ds-x) { grid-column: 1 / -1; }
+}
+.cont-exmp > .wp-exmp > .arrow-exmpl:is(div, #ds-x) { display: none; }
+.cont-exmp > .wp-exmp:has(> .arrow-exmpl) > .wp-im-exmp:is(div, #ds-x) { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
+.cont-exmp > .wp-exmp > .arrow-exmpl ~ .wp-im-exmp:is(div, #ds-x) { -webkit-clip-path: inset(0 0 0 var(--p, 50%)); clip-path: inset(0 0 0 var(--p, 50%)); }
+.cont-exmp > .wp-exmp:has(> .arrow-exmpl) > .wp-im-exmp > img:is(img, #ds-x) {
+  position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: var(--w, 100%); height: var(--h, 100%); max-width: none;
+  object-fit: cover; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); pointer-events: none;
+}
+.cont-exmp > .wp-exmp > .wp-im-exmp:has(+ .arrow-exmpl) > img { filter: grayscale(1); }
+.ds-ba-tag {
+  position: absolute; top: .75rem; left: .75rem; z-index: 1; padding: .375rem .5rem; border-radius: var(--ds-radius);
+  background-color: var(--c-overlay); color: var(--c-white); font-size: var(--ds-tag-fs); font-weight: 500; line-height: 1.1; pointer-events: none;
+}
+.arrow-exmpl ~ .wp-im-exmp > .ds-ba-tag { left: auto; right: .75rem; }
+.ds-ba-line { position: absolute; top: 0; bottom: 0; left: var(--p, 50%); z-index: 2; width: 2px; margin-left: -1px; background-color: #fff; pointer-events: none; }
+.ds-ba-line > span {
+  position: absolute; left: 50%; bottom: .75rem; width: 2.5rem; height: 2.5rem; margin-left: -1.25rem; /* at the foot, off the tattoo */ display: flex; align-items: center; justify-content: center;
+  border-radius: var(--ds-radius); background-color: #fff; color: #000; transition: background-color .3s var(--ds-ease), color .3s var(--ds-ease);
+}
+.ds-ba-line svg { display: block; width: 1.25rem; height: 1.25rem; }
+.ds-ba-on > .ds-ba-line > span, .ds-ba-range:focus-visible + .ds-ba-line > span { background-color: var(--c-accent); color: #fff; }
+.ds-ba-range:focus-visible + .ds-ba-line > span { outline: 2px solid #fff; outline-offset: 2px; }
+@media (hover: hover) { .wp-exmp:hover > .ds-ba-line > span { background-color: var(--c-accent); color: #fff; } }
+/* for the keyboard and screen readers only; the mouse and the finger work on the whole card */
+.ds-ba-range { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+
+/* Photos of a pair laid over each other: arm on arm, old tattoo under the new one. Shares of the card: --w photo width, --x/--y its
+   middle, --r turn. A new photo without a line here simply fills the card. */
+/* Catrina / hooded figure */
+.cont-exmp .wp-im-exmp img[src*="cover-up-07-vorher"] { --h: auto; --w: 106.7%; --x: 50.4%; --y: 54.6%; --r: -2.6deg; }
+.cont-exmp .wp-im-exmp img[src*="cover-up-07-nachher"] { --h: auto; --w: 101.1%; --x: 50.2%; --y: 51.1%; --r: 0.0deg; }
+/* swallow / anime girl */
+.cont-exmp .wp-im-exmp img[src*="ed328_"] { --h: auto; --w: 154.3%; --x: 52.3%; --y: 50.1%; --r: -3.5deg; }
+.cont-exmp .wp-im-exmp img[src*="ed324_"] { --h: auto; --w: 145.1%; --x: 50.0%; --y: 50.1%; --r: 0.0deg; }
+/* helmet / leopard */
+.cont-exmp .wp-im-exmp img[src*="IMG_8608-v2"] { --h: auto; --w: 143.8%; --x: 47.2%; --y: 50.0%; --r: 2.2deg; }
+.cont-exmp .wp-im-exmp img[src*="ed375_IMG_8061"] { --h: auto; --w: 128.7%; --x: 48.6%; --y: 50.0%; --r: 0.0deg; }
+/* skull / skull */
+.cont-exmp .wp-im-exmp img[src*="ed2bb_"] { --h: auto; --w: 112.1%; --x: 53.1%; --y: 49.8%; --r: -0.0deg; }
+.cont-exmp .wp-im-exmp img[src*="ed2bd_"] { --h: auto; --w: 108.7%; --x: 49.4%; --y: 50.0%; --r: 0.0deg; }
+/* skull with flower / woman with a helmet */
+.cont-exmp .wp-im-exmp img[src*="ed2c4_"] { --h: auto; --w: 111.6%; --x: 49.3%; --y: 50.1%; --r: 2.0deg; }
+.cont-exmp .wp-im-exmp img[src*="ed2be_"] { --h: auto; --w: 108.7%; --x: 51.3%; --y: 50.0%; --r: 0.0deg; }
+/* infinity / rose */
+.cont-exmp .wp-im-exmp img[src*="ed3a0_IMG_2205"] { --h: auto; --w: 147.1%; --x: 60.4%; --y: 50.3%; --r: 1.0deg; }
+.cont-exmp .wp-im-exmp img[src*="ed39f_IMG_2206"] { --h: auto; --w: 145.1%; --x: 51.5%; --y: 50.1%; --r: 0.0deg; }
+/* back, flowers */
+.cont-exmp .wp-im-exmp img[src*="ed2c1_"] { --h: auto; --w: 110.6%; --x: 49.0%; --y: 49.8%; --r: 1.3deg; }
+.cont-exmp .wp-im-exmp img[src*="ed2bf_"] { --h: auto; --w: 108.7%; --x: 50.8%; --y: 50.0%; --r: 0.0deg; }
+/* forearm scar / eagle */
+.cont-exmp .wp-im-exmp img[src*="natali_scar_img_0246"] { --h: auto; --w: 141.1%; --x: 52.9%; --y: 46.6%; --r: -16.8deg; }
+.cont-exmp .wp-im-exmp img[src*="natali_scar_img_0248"] { --h: auto; --w: 136.1%; --x: 51.3%; --y: 45.1%; --r: 18.0deg; }
+/* shoulder scars / gears */
+.cont-exmp .wp-im-exmp img[src*="ed3a2_IMG_2362"] { --h: auto; --w: 145.1%; --x: 39.0%; --y: 50.1%; --r: 0.0deg; }
+.cont-exmp .wp-im-exmp img[src*="ed3a1_IMG_2363"] { --h: auto; --w: 145.1%; --x: 50.0%; --y: 50.1%; --r: 0.0deg; }
+/* runes */
+.cont-exmp .wp-im-exmp img[src*="ed35a_IMG_8936"] { --h: auto; --w: 145.1%; --x: 45.6%; --y: 50.2%; --r: 0.0deg; }
+.cont-exmp .wp-im-exmp img[src*="ed359_IMG_9350"] { --h: auto; --w: 145.1%; --x: 52.9%; --y: 50.1%; --r: 0.0deg; }
+/* eagle */
+.cont-exmp .wp-im-exmp img[src*="ed34c_"] { --h: auto; --w: 147.3%; --x: 50.2%; --y: 50.3%; --r: -0.9deg; }
+.cont-exmp .wp-im-exmp img[src*="ed350_"] { --h: auto; --w: 145.1%; --x: 54.1%; --y: 50.1%; --r: 0.0deg; }
+/* bearded skull */
+.cont-exmp .wp-im-exmp img[src*="ed377_IMG_0798"] { --h: auto; --w: 120.2%; --x: 49.4%; --y: 51.8%; --r: 9.3deg; }
+.cont-exmp .wp-im-exmp img[src*="ed378_IMG_0800"] { --h: auto; --w: 111.4%; --x: 55.2%; --y: 44.4%; --r: 0.0deg; }
+
+/* ---------- Service pages, one own block each (client 24.12: the pages felt like one template) ----------
+   Custom: .ds-bento («Warum Blitz?»). Walk-in: .ds-ticket. Erstberatung: .ds-ask (large words). Gutschein: .ds-gift (two cards).
+   The markup sits in HTML embeds on the 8 pages (DE + EN); wf-pre unwraps them. Only design-system tokens here. */
+.ds-svc :is(.ds-svc__h, #ds-k#ds-k#ds-k#ds-k#ds-k) { margin: 0; font-size: var(--ds-h4); line-height: 1.15; font-weight: 500; letter-spacing: -.02em; color: inherit; text-transform: none; }
+.ds-svc :is(.ds-svc__p, .ds-ticket__list li, #ds-k#ds-k#ds-k#ds-k#ds-k) { margin: 0; font-size: var(--ds-body-size); line-height: 1.3; font-weight: 400; letter-spacing: 0; color: var(--c-white-muted); text-wrap: pretty; }
+.ds-svc :is(.ds-svc__meta, #ds-k#ds-k#ds-k#ds-k#ds-k) { font-size: var(--ds-meta-size); line-height: 1.3; font-weight: 400; color: var(--c-ink-muted); }
+.ds-svc :is(.ds-svc__num, .ds-gift__v, #ds-k#ds-k#ds-k#ds-k#ds-k) { display: block; font-size: var(--ds-num-xl); line-height: .8; font-weight: var(--ds-fw-num); letter-spacing: -.04em; color: var(--c-white); white-space: nowrap; }
+.ds-svc :is(h2, #ds-k#ds-k#ds-k#ds-k#ds-k) { margin-top: 0; margin-bottom: 0; font-size: var(--home-h2); line-height: var(--ds-h2-lh); font-weight: var(--ds-fw-heading); letter-spacing: -.04em; text-transform: none; text-wrap: balance; }
+.ds-svc__in { width: 100%; }
+.ds-svc__head { display: grid; gap: var(--ds-space-4); margin-bottom: var(--ds-space-12); }
+
+/* Custom: red tile, tattoo, two numbers */
+.ds-bento { display: grid; gap: var(--g); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ds-bento__c { box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--ds-space-12); padding: var(--ds-space-4); border-radius: var(--ds-radius); background-color: var(--c-surface); overflow: hidden; }
+.ds-bento__c--red { grid-column: 1 / -1; min-height: 16rem; background-color: var(--c-accent); color: var(--c-white); }
+.ds-bento__c--red .ds-svc__h { max-width: 16em; }
+.ds-bento__c--red .ds-svc__h + .ds-svc__p { margin-top: var(--ds-space-2) !important; max-width: 24rem; }
+.ds-bento__c--pic { grid-column: 1 / -1; padding: 0; aspect-ratio: 4 / 5; }
+.ds-bento__c--pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+@media screen and (min-width: 992px) {
+  .ds-bento { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .ds-bento__c { padding: var(--ds-space-6); }
+  .ds-bento__c--red { grid-column: 1; grid-row: 1 / -1; min-height: 0; }
+  .ds-bento__c--pic { grid-column: 2; grid-row: 1 / -1; padding: 0; }
+}
+
+/* Walk-in: a paper ticket with a red stub, punched at the tear line */
+.ds-ticket { --r: .75rem; display: grid; }
+.ds-ticket__main, .ds-ticket__stub { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: var(--ds-space-12); padding: var(--ds-space-6) var(--ds-space-4); border-radius: var(--ds-radius); }
+.ds-ticket__main { background-color: var(--c-paper); color: var(--c-ink);
+  -webkit-mask: radial-gradient(circle var(--r) at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle var(--r) at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.ds-ticket__stub { background-color: var(--c-accent); color: var(--c-white); border-top: 2px dashed var(--c-black);
+  -webkit-mask: radial-gradient(circle var(--r) at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle var(--r) at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.ds-ticket :is(h2, #ds-k#ds-k#ds-k#ds-k#ds-k) { max-width: 10em; color: var(--c-ink); }
+.ds-ticket__facts { display: grid; gap: var(--ds-space-4); }
+.ds-ticket__facts .ds-svc__h { margin-top: var(--ds-space-1) !important; }
+.ds-ticket__list { list-style: none; margin: 0; padding: 0; }
+.ds-ticket__list li { padding: var(--ds-space-3) 0 !important; border-top: 1px solid var(--c-line-strong); color: var(--c-white) !important; }
+.ds-ticket__list li:last-child { border-bottom: 1px solid var(--c-line-strong); }
+@media screen and (min-width: 768px) { .ds-ticket__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media screen and (min-width: 992px) {
+  .ds-ticket { grid-template-columns: var(--span-8) minmax(0, 1fr); min-height: 30rem; }
+  .ds-ticket__main, .ds-ticket__stub { padding: var(--ds-space-8); }
+  .ds-ticket__main { border-right: 0;
+    -webkit-mask: radial-gradient(circle var(--r) at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--r) at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat;
+    mask: radial-gradient(circle var(--r) at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--r) at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
+  .ds-ticket__stub { border-top: 0; border-left: 2px dashed var(--c-black);
+    -webkit-mask: radial-gradient(circle var(--r) at 0 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--r) at 0 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat;
+    mask: radial-gradient(circle var(--r) at 0 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--r) at 0 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
+}
+
+/* the dark-theme pass (blitz-ds.js) turns light boxes dark; the ticket stays paper, like the blog card */
+.ds-ticket .ds-ticket__main:is(div, #ds-k#ds-k) { background-color: var(--c-paper); color: var(--c-ink); }
+
+/* Erstberatung: five large words; on screen the one in the middle is lit (leistungen.js) */
+.ds-ask { list-style: none; margin: 0; padding: 0; }
+.ds-ask__row { display: grid; gap: var(--ds-space-3); padding: var(--ds-space-6) 0; border-top: 1px solid var(--ds-line-subtle); transition: opacity var(--dur, .4s) var(--ds-ease); }
+.ds-ask__row:last-child { border-bottom: 1px solid var(--ds-line-subtle); }
+.ds-ask__row :is(.ds-ask__w, #ds-k#ds-k#ds-k#ds-k#ds-k) { font-size: var(--ds-num-xl); line-height: .9; font-weight: var(--ds-fw-heading); letter-spacing: -.04em; color: var(--c-white); }
+/* questions: card-title step in the lead colour */
+.ds-ask .ds-ask__row .ds-svc__h:is(span, #ds-k#ds-k#ds-k#ds-k#ds-k#ds-k) { color: var(--c-white-muted); }
+.ds-ask.is-live .ds-ask__row:not(.is-on) { opacity: .3; }
+@media screen and (min-width: 992px) {
+  .ds-ask__row { grid-template-columns: var(--span-6) minmax(0, 1fr); column-gap: var(--g); align-items: end; }
+}
+
+/* Gutschein: the two cards side by side, in the shape of a bank card */
+.ds-gift { display: grid; gap: var(--g); }
+.ds-gift__c { box-sizing: border-box; aspect-ratio: 1.586; display: flex; flex-direction: column; padding: var(--ds-space-4); border-radius: var(--ds-radius); background-color: var(--c-surface); color: var(--c-white); }
+.ds-gift__c--red { background-color: var(--c-accent); }
+.ds-gift__v { margin-top: auto; }
+.ds-gift__f { display: flex; justify-content: space-between; gap: var(--ds-space-4); margin-top: var(--ds-space-6); padding-top: var(--ds-space-3); border-top: 1px solid var(--c-line-strong); }
+.ds-gift__f :is(span, #ds-k#ds-k#ds-k#ds-k#ds-k) { font-size: var(--ds-body-size); line-height: 1.3; font-weight: 400; color: var(--c-white-muted); }
+.ds-gift__f span:last-child { text-align: right; }
+@media screen and (min-width: 768px) { .ds-gift { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media screen and (min-width: 992px) { .ds-gift__c { padding: var(--ds-space-8); } }

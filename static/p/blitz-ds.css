@@ -1983,8 +1983,6 @@ html:root { font-size: clamp(14px, max(min(4.1026vw, 16px), calc(10px + .4167vw)
   /* no :has() here (PageSpeed 22.12): with :first-child it restyled the whole page on every DOM insertion; the excluded classes are the other .gap-24 blocks */
   .cont-new.gap-24 > div:first-child:not(.wp-h-interest, .wp-name-s, .capptalize-aa):is(div, #ds-x) { width: auto; }
 }
-/* before/after pairs: no grey plate behind them (all widths, like the masonry gallery) */
-.cont-exmp > .wp-exmp:has(.arrow-exmpl):is(div, #ds-x) { background: transparent; padding-left: 0; padding-right: 0; }
 @media screen and (max-width: 991px) {
   /* style cards: two per row on phones (three on tablets), titles sized to fit */
   .main-wrapper .grid-studio:has(> a.card-serv):is(div, #ds-x) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .75rem; row-gap: 2rem; }
@@ -2433,27 +2431,6 @@ html.ds-shutter-in::after { content: ""; position: fixed; inset: 0; z-index: 214
 .cont-new.cards > .cont-text-card:not(.second) .text-size-16:is(div, #ds-x) { color: var(--c-white); }
 .cont-new.cards > .cont-text-card:not(.second) a.button:hover .main-button-case { color: var(--ds-accent); }
 
-/* Before/after pairs (cover-up, scar cover-up): each pair on its own plate, the arrow in a red disc
-   sitting on the seam between the two photos */
-.cont-exmp > .wp-exmp:has(.arrow-exmpl):is(div, #ds-x):is(div, #ds-x) {
-  position: relative; gap: .5rem; padding: .5rem;
-  background-color: var(--c-surface); border: 1px solid var(--c-line); border-radius: .75rem;
-}
-.cont-exmp > .wp-exmp:has(.arrow-exmpl) > .wp-im-exmp:is(div, #ds-x) { flex: 1 1 0; min-width: 0; border-radius: .5rem; }
-.cont-exmp > .wp-exmp:has(.arrow-exmpl) > .arrow-exmpl:is(div, #ds-x) {
-  position: absolute; left: 50%; top: 50%; z-index: 2; width: 3.5rem; height: 3.5rem; margin: 0;
-  display: flex; align-items: center; justify-content: center; transform: translate(-50%, -50%);
-  border-radius: 50%; background-color: var(--c-accent); color: var(--c-white);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-.cont-exmp > .wp-exmp:has(.arrow-exmpl) > .arrow-exmpl svg { width: 1.25rem; height: auto; }
-@media screen and (max-width: 767px) {
-  .cont-exmp > .wp-exmp:has(.arrow-exmpl) > .arrow-exmpl:is(div, #ds-x) { width: 2.5rem; height: 2.5rem; }
-  .cont-exmp > .wp-exmp:has(.arrow-exmpl) > .arrow-exmpl svg { width: 1rem; }
-}
-/* Three photos in a row: two discs, one on each seam */
-.cont-exmp > .wp-exmp:has(> .arrow-exmpl ~ .arrow-exmpl) > .arrow-exmpl:nth-child(2):is(div, #ds-x) { left: calc(.5rem + (100% - 2rem) / 3 + .25rem); }
-.cont-exmp > .wp-exmp:has(> .arrow-exmpl ~ .arrow-exmpl) > .arrow-exmpl:nth-child(4):is(div, #ds-x) { left: calc(.5rem + (100% - 2rem) * 2 / 3 + .75rem); }
 @media screen and (max-width: 767px) {
   :is(#ds-x, .ti-widget) .ti-header-write-btn-container.ds-rev-actions { flex-direction: column !important; align-items: stretch !important; width: 100% !important; max-width: none !important; }
   .ds-rev-actions > a.button-case, .ds-rev-actions > a.button-case .main-button-case { width: 100%; justify-content: center; }
