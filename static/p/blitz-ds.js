@@ -3467,7 +3467,9 @@ mo.observe(sec, { childList: true, subtree: true });
   var PICS = {
     '': ['natali/natali_other_img_4751.webp', '52% 64%'], 'en': ['natali/natali_other_img_4751.webp', '52% 64%'],
     'uber-uns': ['cases/case15.webp', '50% 45%'], 'en/about-us': ['cases/case15.webp', '50% 45%'],
-    'leistungen': ['natali/natali_main_img_1968.webp', '50% 40%'], 'en/services': ['natali/natali_main_img_1968.webp', '50% 40%'],
+    // client 24.12: samurai and butterfly from her new works, uploaded to Webflow (a full address is used as it is)
+    'leistungen': ['https://cdn.prod.website-files.com/6af4aa809d5f6ede210ed0fb/6b2d513a6c83cbee27e31321_nataly-samurai-pagode-45.webp', '50% 50%', null, [.04, .97, .5]],
+    'en/services': ['https://cdn.prod.website-files.com/6af4aa809d5f6ede210ed0fb/6b2d513a6c83cbee27e31321_nataly-samurai-pagode-45.webp', '50% 50%', null, [.04, .97, .5]],
     'leistungen/custom-tattoo': ['cases/case03.webp', '50% 40%'], 'en/services/custom-design': ['cases/case03.webp', '50% 40%'],
     'leistungen/erstberatung': ['natali/natali_other_img_2192.webp', '50% 45%'], 'en/services/consultation': ['natali/natali_other_img_2192.webp', '50% 45%'],
     'leistungen/cover-up': ['natali/natali_main_img_7945.webp', '50% 35%'], 'en/services/cover-up': ['natali/natali_main_img_7945.webp', '50% 35%'],
@@ -3478,7 +3480,8 @@ mo.observe(sec, { childList: true, subtree: true });
     'leistungen/walk-in-day': ['natali/natali_other_img_8906.webp', '50% 45%'], 'en/services/walk-in': ['natali/natali_other_img_8906.webp', '50% 45%'],
     // third value = where the top of the head is, as a share of the photo's height: the crop is then computed for the frame
     // (Denys 15.12: head never cut, ~25px of skin above it, as much of the tattoo below as fits)
-    'tattoo-stile': ['natali/natali_main_img_0740.webp', '50% 10%', .269], 'en/tattoo-style': ['natali/natali_main_img_0740.webp', '50% 10%', .269],
+    'tattoo-stile': ['https://cdn.prod.website-files.com/6af4aa809d5f6ede210ed0fb/6b2d513aedf4f83b3b52aab4_nataly-schmetterling-buchtext.webp', '50% 50%', null, [.33, .65, .5]],
+    'en/tattoo-style': ['https://cdn.prod.website-files.com/6af4aa809d5f6ede210ed0fb/6b2d513aedf4f83b3b52aab4_nataly-schmetterling-buchtext.webp', '50% 50%', null, [.33, .65, .5]],
     'portfolio': ['natali/natali_main_dsc05133.webp', '63% 31%'], 'en/portfolio': ['natali/natali_main_dsc05133.webp', '63% 31%'],
     'faq': ['natali/natali_other_img_8688.webp', '50% 45%'], 'en/faq': ['natali/natali_other_img_8688.webp', '50% 45%'],
     // fourth value = the whole tattoo as shares of the photo: top, bottom, middle across. The photo is then sized so all of it fits
@@ -3488,7 +3491,7 @@ mo.observe(sec, { childList: true, subtree: true });
   var key = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\/index\.html$/, '');
   var pic = PICS[key] || PICS[key.indexOf('en/') === 0 || key === 'en' ? 'en' : ''];
   var box = document.createElement('div'); box.className = 'ds-go-vid'; box.setAttribute('aria-hidden', 'true');
-  var im = document.createElement('img'); im.src = base + pic[0]; im.alt = ''; im.loading = 'lazy'; im.className = 'is-on';
+  var im = document.createElement('img'); im.src = /^https:/.test(pic[0]) ? pic[0] : base + pic[0]; im.alt = ''; im.loading = 'lazy'; im.className = 'is-on';
   im.style.objectPosition = pic[1];
   box.appendChild(im); sec.insertBefore(box, sec.firstChild); sec.classList.add('ds-go-video');
   if (pic[2] != null) {

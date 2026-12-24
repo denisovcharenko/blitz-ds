@@ -1131,6 +1131,8 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
    dark bottom is cropped. The slide would hide the shoulder at one of its ends, so this photo stands still (--s 0).
    Webflow: this image without the scroll move, object-position 70% 0. */
 .ds-mos img[src*="natali_main_dsc05133"] { --s: 0; object-position: 70% 0; transform-origin: 50% 0; }
+/* Client 24.12: both photos are cut close to the tattoo, so they stand still too. */
+.ds-mos img[src*="nataly-himmelstor-treppe-90"], .ds-mos img[src*="blitz-frauengesichter-bauch"] { --s: 0; object-position: 50% 50%; }
 @media (max-width: 767px) {
   .ds-mos { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 44vw; }
   .ds-mos > * { grid-area: auto !important; }

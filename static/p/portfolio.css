@@ -109,3 +109,18 @@ html.ds-gal-px .section.galery .wp-im-gal img:is(img, #ds-x) { scale: 1.25; tran
 .section.galery .cont-im-gal img:is([src*="6aff22cb496f813b569bec64"]) { aspect-ratio: 1201 / 1600; }
 .section.galery .cont-im-gal img:is([src*="6aff226a09b7512e39d4f2e4"]) { aspect-ratio: 968 / 1196; }
 .section.galery .cont-im-gal img:is([src*="6aff230903d78515d8b3a451"]) { aspect-ratio: 1086 / 1448; }
+
+/* Client 24.12: 12 new works. Cut close to the tattoo, so they are shown whole: no zoom, no slide inside the frame. */
+.section.galery .cont-im-gal img:is([src*="6b2d51391dafe24e4ba6ad5e"]) { aspect-ratio: 1200 / 1600; } /* nataly-himmelstor-treppe */
+.section.galery .cont-im-gal img:is([src*="6b2d513a6c83cbee27e31321"]) { aspect-ratio: 992 / 1240; } /* nataly-samurai-pagode-45 */
+.section.galery .cont-im-gal img:is([src*="6b2d513afd1e72eb2d44430c"]) { aspect-ratio: 1004 / 1234; } /* nataly-tribal-ruecken */
+.section.galery .cont-im-gal img:is([src*="6b2d5139369c2b5aa9c60918"]) { aspect-ratio: 1200 / 1500; } /* nataly-drache-yin-yang-sleeve-45 */
+.section.galery .cont-im-gal img:is([src*="6b2d5138800d64f3225239a7"]) { aspect-ratio: 910 / 1170; } /* nataly-baum-schulter */
+.section.galery .cont-im-gal img:is([src*="6b2d513ac4e1c1233f1b17a2"]) { aspect-ratio: 878 / 1186; } /* nataly-wellensittich-farbe */
+.section.galery .cont-im-gal img:is([src*="6b2d513982113fff18b00ca1"]) { aspect-ratio: 949 / 1186; } /* nataly-chihuahua-bienen-45 */
+.section.galery .cont-im-gal img:is([src*="6b2d5138b79008d25843ecce"]) { aspect-ratio: 830 / 1076; } /* luis-daemonenmaske-frau */
+.section.galery .cont-im-gal img:is([src*="6b2d5138d5e08dfd8f5082fe"]) { aspect-ratio: 830 / 1076; } /* luis-tiger */
+.section.galery .cont-im-gal img:is([src*="6b2d513b859ac8239072381c"]) { aspect-ratio: 1200 / 1599; } /* ulyana-kolibri-lilie-stethoskop */
+.section.galery .cont-im-gal img:is([src*="6b2d51359996b46a191531a4"]) { aspect-ratio: 856 / 1048; } /* blitz-frauengesichter-bauch */
+.section.galery .cont-im-gal img:is([src*="6b2d5139cf4d60d35db2d80c"]) { aspect-ratio: 652 / 880; } /* nataly-hannya-ahorn */
+html .section.galery .wp-im-gal img:is(img, #ds-x):is(img, #ds-x):is([src*="6b2d51391dafe24e4ba6ad5e"], [src*="6b2d513a6c83cbee27e31321"], [src*="6b2d513afd1e72eb2d44430c"], [src*="6b2d5139369c2b5aa9c60918"], [src*="6b2d5138800d64f3225239a7"], [src*="6b2d513ac4e1c1233f1b17a2"], [src*="6b2d513982113fff18b00ca1"], [src*="6b2d5138b79008d25843ecce"], [src*="6b2d5138d5e08dfd8f5082fe"], [src*="6b2d513b859ac8239072381c"], [src*="6b2d51359996b46a191531a4"], [src*="6b2d5139cf4d60d35db2d80c"]) { scale: 1; translate: none; animation: none; will-change: auto; }
