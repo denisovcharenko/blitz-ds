@@ -1,13 +1,13 @@
 var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/';
 // Preise, on top of global.js
-// ---------- Hero clip (Denys 24.12): dark cuts of the studio clip, 0.5 MB. The still (frame 0, preise.css) shows first; the clip is asked
+// ---------- Hero clip (Denys 24.12, Iryna): foam on the tattoo, cuts of her clip "02 bLITZ_1", 0.5 MB. To go back to the studio cuts: price-dark-* @29715c4 here, in preise.css and in dsload. The still (frame 0, preise.css) shows first; the clip is asked
 // for only after the page has loaded and shows (PageSpeed), then fades in. Portrait screens get the 9:16 file. Reduced motion / data saver: still only.
 (function () {
   var bg = document.querySelector('.wrapper-hero-background.price');
   if (!bg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var tall = matchMedia('(max-aspect-ratio: 1/1)'), v = document.createElement('video'), started = false, seen = true;
-  function src() { return 'https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@29715c4cf65ca72b364fd1f579aa0d8f9ff9b717/dist/client/video/price-dark-' + (tall.matches ? 'tall' : 'wide') + '.mp4'; }
+  function src() { return 'https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@2c27e7e1afff4cd5148a0a9ddc703b2ff1532478/dist/client/video/price-foam-' + (tall.matches ? 'tall' : 'wide') + '.mp4'; }
   v.className = 'ds-pr-video'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
   v.addEventListener('playing', function () { v.classList.add('is-on'); });
