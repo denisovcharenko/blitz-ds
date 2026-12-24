@@ -3174,6 +3174,50 @@ mo.observe(sec, { childList: true, subtree: true });
   }
 })();
 
+// A link to a section (/#book, /kontakt#book, /faq#preise, #book ...) ends exactly on it (client 24.12: "Projekt bewerten lassen" opened
+// above the form, in Safari). The browser jumps once, while the page is still being put together and may be sliding in; whatever
+// changes height above the section afterwards moves it away, and Safari does not correct that. The place is kept until the page has
+// settled, and let go at the visitor's first own move. A reload or "back" keeps the browser's own position.
+(function () {
+  if (window.self !== window.top) return;
+  function top(el) { // place in the page without transforms: the page slides in and blocks reveal while this is measured
+    var y = 0, m = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    for (var n = el; n; n = n.offsetParent) y += n.offsetTop;
+    return Math.max(0, y - m);
+  }
+  var release = null, MOVES = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  function hold(el) {
+    if (release) release();
+    var ro = null, quiet = 0, last = 0;
+    function align() {
+      var y = Math.min(top(el), document.documentElement.scrollHeight - innerHeight);
+      if (Math.abs(scrollY - y) < 1) return;
+      scrollTo({ top: y, behavior: 'instant' }); // not through Lenis: it skips a move to the place it believes it is at; it follows this one by itself
+    }
+    function changed() { align(); clearTimeout(quiet); if (document.readyState === 'complete') quiet = setTimeout(end, 2500); }
+    function loaded() { changed(); last = setTimeout(end, 8000); }
+    function end() {
+      if (release !== end) return;
+      release = null; clearTimeout(quiet); clearTimeout(last);
+      if (ro) ro.disconnect();
+      removeEventListener('load', loaded); removeEventListener('scroll', align); document.removeEventListener('ds-page-in', changed);
+      MOVES.forEach(function (t) { removeEventListener(t, end, true); });
+    }
+    release = end;
+    MOVES.forEach(function (t) { addEventListener(t, end, { capture: true, passive: true }); });
+    addEventListener('scroll', align, { passive: true }); // Safari jumps to the section a second time while the page is still sliding in, and misses
+    document.addEventListener('ds-page-in', changed);
+    if (window.ResizeObserver) { ro = new ResizeObserver(changed); ro.observe(document.body); }
+    align();
+    if (document.readyState === 'complete') loaded(); else addEventListener('load', loaded);
+  }
+  function target() { try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return null; } }
+  window.dsAnchor = { top: top, hold: hold, drop: function () { if (release) release(); } };
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  var t = location.hash.length > 1 && (!nav || nav.type === 'navigate') && target();
+  if (t) hold(t);
+})();
+
 // Smooth scroll like the Domani site (user, 2026-11-19): Lenis 1.3.27, duration 1.2 with an exponential ease-out on the
 // wheel, touch stays native. In-page links travel with an in-out ease, 1.2 s growing with distance up to 2.4 s.
 // Paused while the page itself must not scroll: preloader (html.ds-pre), side sheet (html.ds-panel-open), open menu.
@@ -3201,10 +3245,10 @@ mo.observe(sec, { childList: true, subtree: true });
     });
     window.dsLenis = l;
     var inOutQuart = function (t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; };
-    window.dsScrollTo = function (y) {
+    window.dsScrollTo = function (y, done) {
       y = Math.max(0, y);
       l.start();
-      l.scrollTo(y, { duration: Math.min(2.4, 1.2 + Math.abs(y - scrollY) / 6000), easing: inOutQuart, force: true });
+      l.scrollTo(y, { duration: Math.min(2.4, 1.2 + Math.abs(y - scrollY) / 6000), easing: inOutQuart, force: true, onComplete: done });
     };
     // pause while something holds the page still
     var header = document.querySelector('.header-2026');
@@ -3231,8 +3275,8 @@ mo.observe(sec, { childList: true, subtree: true });
       // stopping the click kept Webflow from closing it, and the locked page could not scroll, so the tap did nothing
       var burger = a.closest('.w-nav-menu') && document.querySelector('.header-2026 .w-nav-button.w--open');
       function go() {
-        var off = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
-        window.dsScrollTo(t.getBoundingClientRect().top + scrollY - off);
+        window.dsAnchor.drop();
+        window.dsScrollTo(window.dsAnchor.top(t), function () { window.dsAnchor.hold(t); }); // photos that loaded on the way may have moved it
       }
       if (burger) { burger.click(); setTimeout(go, 60); } else go(); // the page unlocks once the menu has let go of it
       history.replaceState(null, '', u.hash);

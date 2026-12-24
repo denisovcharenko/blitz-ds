@@ -113,9 +113,9 @@
   .cont-new.form > .wp-form :is(input, textarea, select, .w-button, button, a.button):is(input, textarea, select, a, button, #ds-x) { width: 100%; max-width: 100%; box-sizing: border-box; }
 }
 
-/* CTAs land on the form (Denys, 2026-12-04): every button to the contact page links to #book; the form section keeps
-   clear of the fixed header when the page opens there. */
-#book { scroll-margin-top: 6rem; }
+/* CTAs land on the form (Denys, 2026-12-04): every button to the contact page links to #book. The block is a full screen
+   high, so it opens edge to edge (24.12; before: 6rem of the section above stayed in view). */
+#book { scroll-margin-top: 0; }
 
 /* "Schreib uns" (Denys picked B1, 2026-12-04): the photo fills the block, a white form card sits on it,
    bottom-left, 24px in from the photo edges (desktop). In Webflow: grid 1x1, photo and form in the same cell, form white. */
