@@ -220,4 +220,27 @@ var __dsB='https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f062
     }, { threshold: .5 });
     io.observe(card);
   });
+
+// Erstberatung / Consultation, the five large words: the row nearest the middle of the screen is lit, the rest wait in the
+// dark. Only while the block is on screen, so at rest all text keeps its full contrast.
+(function () {
+  var list = document.querySelector('.ds-ask');
+  if (!list || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var rows = [].slice.call(list.children), on = null, raf = 0, seen = false;
+  function paint() {
+    raf = 0;
+    var mid = innerHeight / 2, best = null, d = Infinity;
+    rows.forEach(function (r) { var b = r.getBoundingClientRect(), k = Math.abs((b.top + b.bottom) / 2 - mid); if (k < d) { d = k; best = r; } });
+    if (best === on) return;
+    if (on) on.classList.remove('is-on');
+    (on = best).classList.add('is-on');
+  }
+  function kick() { if (seen && !raf) raf = requestAnimationFrame(paint); }
+  new IntersectionObserver(function (e) {
+    seen = e[e.length - 1].isIntersecting;
+    list.classList.toggle('is-live', seen);
+    kick();
+  }, { rootMargin: '-15% 0px' }).observe(list);
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
 })();

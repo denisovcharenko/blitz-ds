@@ -894,3 +894,82 @@ html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-colo
 /* bearded skull */
 .cont-exmp .wp-im-exmp img[src*="ed377_IMG_0798"] { --h: auto; --w: 120.2%; --x: 49.4%; --y: 51.8%; --r: 9.3deg; }
 .cont-exmp .wp-im-exmp img[src*="ed378_IMG_0800"] { --h: auto; --w: 111.4%; --x: 55.2%; --y: 44.4%; --r: 0.0deg; }
+
+/* ---------- Service pages, one own block each (client 24.12: the pages felt like one template) ----------
+   Custom: .ds-bento («Warum Blitz?»). Walk-in: .ds-ticket. Erstberatung: .ds-ask (large words). Gutschein: .ds-gift (two cards).
+   The markup sits in HTML embeds on the 8 pages (DE + EN); wf-pre unwraps them. Only design-system tokens here. */
+.ds-svc :is(.ds-svc__h, #ds-k#ds-k#ds-k#ds-k#ds-k) { margin: 0; font-size: var(--ds-h4); line-height: 1.15; font-weight: 500; letter-spacing: -.02em; color: inherit; text-transform: none; }
+.ds-svc :is(.ds-svc__p, .ds-ticket__list li, #ds-k#ds-k#ds-k#ds-k#ds-k) { margin: 0; font-size: var(--ds-body-size); line-height: 1.3; font-weight: 400; letter-spacing: 0; color: var(--c-white-muted); text-wrap: pretty; }
+.ds-svc :is(.ds-svc__meta, #ds-k#ds-k#ds-k#ds-k#ds-k) { font-size: var(--ds-meta-size); line-height: 1.3; font-weight: 400; color: var(--c-ink-muted); }
+.ds-svc :is(.ds-svc__num, .ds-gift__v, #ds-k#ds-k#ds-k#ds-k#ds-k) { display: block; font-size: var(--ds-num-xl); line-height: .8; font-weight: var(--ds-fw-num); letter-spacing: -.04em; color: var(--c-white); white-space: nowrap; }
+.ds-svc :is(h2, #ds-k#ds-k#ds-k#ds-k#ds-k) { margin-top: 0; margin-bottom: 0; font-size: var(--home-h2); line-height: var(--ds-h2-lh); font-weight: var(--ds-fw-heading); letter-spacing: -.04em; text-transform: none; text-wrap: balance; }
+.ds-svc__in { width: 100%; }
+.ds-svc__head { display: grid; gap: var(--ds-space-4); margin-bottom: var(--ds-space-12); }
+
+/* Custom: red tile, tattoo, two numbers */
+.ds-bento { display: grid; gap: var(--g); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ds-bento__c { box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--ds-space-12); padding: var(--ds-space-4); border-radius: var(--ds-radius); background-color: var(--c-surface); overflow: hidden; }
+.ds-bento__c--red { grid-column: 1 / -1; min-height: 16rem; background-color: var(--c-accent); color: var(--c-white); }
+.ds-bento__c--red .ds-svc__h { max-width: 16em; }
+.ds-bento__c--red .ds-svc__h + .ds-svc__p { margin-top: var(--ds-space-2) !important; max-width: 24rem; }
+.ds-bento__c--pic { grid-column: 1 / -1; padding: 0; aspect-ratio: 4 / 5; }
+.ds-bento__c--pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+@media screen and (min-width: 992px) {
+  .ds-bento { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .ds-bento__c { padding: var(--ds-space-6); }
+  .ds-bento__c--red { grid-column: 1; grid-row: 1 / -1; min-height: 0; }
+  .ds-bento__c--pic { grid-column: 2; grid-row: 1 / -1; padding: 0; }
+}
+
+/* Walk-in: a paper ticket with a red stub, punched at the tear line */
+.ds-ticket { --r: .75rem; display: grid; }
+.ds-ticket__main, .ds-ticket__stub { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: var(--ds-space-12); padding: var(--ds-space-6) var(--ds-space-4); border-radius: var(--ds-radius); }
+.ds-ticket__main { background-color: var(--c-paper); color: var(--c-ink);
+  -webkit-mask: radial-gradient(circle var(--r) at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle var(--r) at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.ds-ticket__stub { background-color: var(--c-accent); color: var(--c-white); border-top: 2px dashed var(--c-black);
+  -webkit-mask: radial-gradient(circle var(--r) at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle var(--r) at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.ds-ticket :is(h2, #ds-k#ds-k#ds-k#ds-k#ds-k) { max-width: 10em; color: var(--c-ink); }
+.ds-ticket__facts { display: grid; gap: var(--ds-space-4); }
+.ds-ticket__facts .ds-svc__h { margin-top: var(--ds-space-1) !important; }
+.ds-ticket__list { list-style: none; margin: 0; padding: 0; }
+.ds-ticket__list li { padding: var(--ds-space-3) 0 !important; border-top: 1px solid var(--c-line-strong); color: var(--c-white) !important; }
+.ds-ticket__list li:last-child { border-bottom: 1px solid var(--c-line-strong); }
+@media screen and (min-width: 768px) { .ds-ticket__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media screen and (min-width: 992px) {
+  .ds-ticket { grid-template-columns: var(--span-8) minmax(0, 1fr); min-height: 30rem; }
+  .ds-ticket__main, .ds-ticket__stub { padding: var(--ds-space-8); }
+  .ds-ticket__main { border-right: 0;
+    -webkit-mask: radial-gradient(circle var(--r) at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--r) at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat;
+    mask: radial-gradient(circle var(--r) at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--r) at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
+  .ds-ticket__stub { border-top: 0; border-left: 2px dashed var(--c-black);
+    -webkit-mask: radial-gradient(circle var(--r) at 0 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--r) at 0 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat;
+    mask: radial-gradient(circle var(--r) at 0 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--r) at 0 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
+}
+
+/* the dark-theme pass (blitz-ds.js) turns light boxes dark; the ticket stays paper, like the blog card */
+.ds-ticket .ds-ticket__main:is(div, #ds-k#ds-k) { background-color: var(--c-paper); color: var(--c-ink); }
+
+/* Erstberatung: five large words; on screen the one in the middle is lit (leistungen.js) */
+.ds-ask { list-style: none; margin: 0; padding: 0; }
+.ds-ask__row { display: grid; gap: var(--ds-space-3); padding: var(--ds-space-6) 0; border-top: 1px solid var(--ds-line-subtle); transition: opacity var(--dur, .4s) var(--ds-ease); }
+.ds-ask__row:last-child { border-bottom: 1px solid var(--ds-line-subtle); }
+.ds-ask__row :is(.ds-ask__w, #ds-k#ds-k#ds-k#ds-k#ds-k) { font-size: var(--ds-num-xl); line-height: .9; font-weight: var(--ds-fw-heading); letter-spacing: -.04em; color: var(--c-white); }
+/* questions: card-title step in the lead colour */
+.ds-ask .ds-ask__row .ds-svc__h:is(span, #ds-k#ds-k#ds-k#ds-k#ds-k#ds-k) { color: var(--c-white-muted); }
+.ds-ask.is-live .ds-ask__row:not(.is-on) { opacity: .3; }
+@media screen and (min-width: 992px) {
+  .ds-ask__row { grid-template-columns: var(--span-6) minmax(0, 1fr); column-gap: var(--g); align-items: end; }
+}
+
+/* Gutschein: the two cards side by side, in the shape of a bank card */
+.ds-gift { display: grid; gap: var(--g); }
+.ds-gift__c { box-sizing: border-box; aspect-ratio: 1.586; display: flex; flex-direction: column; padding: var(--ds-space-4); border-radius: var(--ds-radius); background-color: var(--c-surface); color: var(--c-white); }
+.ds-gift__c--red { background-color: var(--c-accent); }
+.ds-gift__v { margin-top: auto; }
+.ds-gift__f { display: flex; justify-content: space-between; gap: var(--ds-space-4); margin-top: var(--ds-space-6); padding-top: var(--ds-space-3); border-top: 1px solid var(--c-line-strong); }
+.ds-gift__f :is(span, #ds-k#ds-k#ds-k#ds-k#ds-k) { font-size: var(--ds-body-size); line-height: 1.3; font-weight: 400; color: var(--c-white-muted); }
+.ds-gift__f span:last-child { text-align: right; }
+@media screen and (min-width: 768px) { .ds-gift { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media screen and (min-width: 992px) { .ds-gift__c { padding: var(--ds-space-8); } }
