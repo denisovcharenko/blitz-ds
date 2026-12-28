@@ -826,10 +826,8 @@ html.ds-over-offer .header-2026 a.button.hidden-m:is(a, #ds-x) { background-colo
   .cont-exmp > .wp-exmp:first-child:nth-last-child(2) ~ .wp-exmp:has(> .arrow-exmpl):is(div, #ds-x) { grid-column: span 6; }
 }
 @media screen and (max-width: 599px) {
-  /* phones: an odd set opens with one full-width card, the rest go two in a row; two pairs stand full width */
-  .cont-exmp > .wp-exmp:has(> .arrow-exmpl):is(div, #ds-x) { grid-column: span 6; }
-  .cont-exmp > .wp-exmp:has(> .arrow-exmpl):first-child:is(:nth-last-child(odd), :nth-last-child(2)):is(div, #ds-x),
-  .cont-exmp > .wp-exmp:first-child:nth-last-child(2) ~ .wp-exmp:has(> .arrow-exmpl):is(div, #ds-x) { grid-column: 1 / -1; }
+  /* phones: every pair full width, one under another (Denys 28.12) */
+  .cont-exmp > .wp-exmp:has(> .arrow-exmpl):is(div, #ds-x) { grid-column: 1 / -1; }
 }
 .cont-exmp > .wp-exmp > .arrow-exmpl:is(div, #ds-x) { display: none; }
 .cont-exmp > .wp-exmp:has(> .arrow-exmpl) > .wp-im-exmp:is(div, #ds-x) { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
