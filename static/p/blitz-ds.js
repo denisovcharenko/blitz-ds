@@ -991,7 +991,7 @@ img.src = __dsB+'client/photo/dsc05006-2.webp'; // client edit 29 (2026-12-02): 
 var EASE = 'cubic-bezier(.22, 1, .36, 1)', veil = null, clone = null, src = null, busy = false, openY = 0;
 function ok(img) {
 if (!img || img.tagName !== 'IMG' || !img.complete || !img.naturalWidth) return false;
-if (!img.closest('.main-wrapper') || img.closest('a[href], button, .card-team, .ds-ap-card, .ds-ap-pic, .ub, .cont-new.follow, .example-wp, .section-contact, .ti-widget, .ds-faces, .slider.two-slides, .ub, .ds-lb-cell, .w-embed, [class*="hero-background"], [class*="hero-bg"], .header-2026')) return false;
+if (!img.closest('.main-wrapper') || img.closest('a[href], button, .ds-ba, .card-team, .ds-ap-card, .ds-ap-pic, .ub, .cont-new.follow, .example-wp, .section-contact, .ti-widget, .ds-faces, .slider.two-slides, .ub, .ds-lb-cell, .w-embed, [class*="hero-background"], [class*="hero-bg"], .header-2026')) return false;
 if (/\.svg(\?|$)/i.test(img.currentSrc || img.src)) return false;
 var r = img.getBoundingClientRect();
 return r.width >= 160 && r.height >= 160;
@@ -1070,15 +1070,34 @@ box.appendChild(list);
 box.classList.add('ds-has-masonry');
 var layout = function () {
 var cs = getComputedStyle(list), cols = parseInt(cs.getPropertyValue('--m-col')) || 4, gap = parseFloat(cs.columnGap) || 16;
-if (cols < 2) { list.style.height = ''; items.forEach(function (el) { el.style.cssText = ''; }); return; }
-var w = (list.clientWidth - (cols - 1) * gap) / cols, h = Array(cols).fill(0);
+if (cols < 2) { list.style.height = ''; items.forEach(function (el) { el.style.cssText = ''; }); list.classList.remove('ds-even'); return; }
+var w = (list.clientWidth - (cols - 1) * gap) / cols, h = Array(cols).fill(0), col = h.map(function () { return []; }), ready = true;
+list.classList.remove('ds-even');
 items.forEach(function (el) {
-el.style.position = 'absolute'; el.style.width = w + 'px';
-var i = h.indexOf(Math.min.apply(null, h));
+el.style.position = 'absolute'; el.style.width = w + 'px'; el.style.removeProperty('height');
+var i = h.indexOf(Math.min.apply(null, h)), im = el.querySelector('img');
+if (!im.naturalWidth) ready = false;
 el.style.left = i * (w + gap) + 'px'; el.style.top = h[i] + 'px';
-h[i] += el.offsetHeight + gap;
+var eh = im.naturalWidth ? w * im.naturalHeight / im.naturalWidth : el.offsetHeight;
+col[i].push([el, eh]);
+h[i] += eh + gap;
 });
-list.style.height = Math.max(0, Math.max.apply(null, h) - gap) + 'px';
+var end = Math.max.apply(null, h) - gap;
+// all columns end on one line (Denys 24.12): the difference is shared by the photos of each column, every photo loses or gains about 1 %.
+// Only when every photo is loaded and the change stays under 6 %, so no tattoo is cut
+if (ready) {
+var goal = Math.round(h.reduce(function (a, b) { return a + b; }, 0) / cols - gap);
+var k = col.map(function (c, i) { var gaps = (c.length - 1) * gap; return c.length ? (goal - gaps) / (h[i] - gap - gaps) : 0; });
+if (k.every(function (x) { return Math.abs(x - 1) < .06; })) {
+col.forEach(function (c, i) {
+var y = 0;
+c.forEach(function (it) { var eh = it[1] * k[i]; it[0].style.top = y + 'px'; it[0].style.setProperty('height', eh + 'px', 'important'); y += eh + gap; });
+});
+list.classList.add('ds-even');
+end = goal;
+}
+}
+list.style.height = Math.max(0, end) + 'px';
 };
 var t; var later = function () { clearTimeout(t); t = setTimeout(layout, 60); };
 layout();
@@ -1563,6 +1582,42 @@ for (var j = 0; j < bands.length; j++) bands[j].style.visibility = ''; // inline
 if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
 });
 })();
+// The page's hero photo: the first hero background that carries an image, or (Denys 07.12, desktop home) whose ::before does
+// (the still with faded edges): then the photo's box is the ::before's. { el, cs, box, url } or null.
+window.dsHeroPhoto = function () {
+  var found = null;
+  [].slice.call(document.querySelectorAll('.main-wrapper .wrapper-hero-background')).some(function (el) {
+    var cs = getComputedStyle(el), r = el.getBoundingClientRect(), box = null, b;
+    if (cs.display === 'none') return false;
+    if (/url\(/.test(cs.backgroundImage) && r.height > 0) box = r;
+    else {
+      b = getComputedStyle(el, '::before');
+      var w = parseFloat(b.width), h = parseFloat(b.height);
+      if (/url\(/.test(b.backgroundImage) && w > 0 && h > 0) { box = { left: r.left + (parseFloat(b.left) || 0), top: r.top + (parseFloat(b.top) || 0), width: w, height: h }; cs = b; }
+    }
+    if (!box) return false;
+    found = { el: el, cs: cs, box: box, url: (cs.backgroundImage.match(/url\((["']?)(.*?)\1\)/) || [])[2] }; // file names can hold ( )
+    return true;
+  });
+  return found;
+};
+
+// Slow network (Denys 24.12, seamless first screen): when the page shows (preloader or shutter gone) before its hero photo has
+// arrived, the photo fades in once it is there instead of popping up.
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('ds-pre') && !root.classList.contains('ds-shutter-in')) return;
+  var ph = window.dsHeroPhoto();
+  if (!ph || !ph.el.animate) return;
+  var here = false, im = new Image(); im.src = ph.url;
+  var ready = (im.decode ? im.decode().catch(function () {}) : Promise.resolve()).then(function () { here = true; });
+  document.addEventListener('ds-page-in', function () {
+    if (here) return;
+    ph.el.style.setProperty('opacity', '0', 'important');
+    ready.then(function () { ph.el.style.removeProperty('opacity'); ph.el.animate([{ opacity: 0 }, {}], { duration: 800, easing: 'cubic-bezier(.25, 1, .5, 1)' }); });
+  }, { once: true });
+})();
+
 // Preloader (first page of a visit): the style photos turn in as a wheel, burst across the screen and gather into
 // one deck. The card left on top is this page's own hero photo: it grows into exactly the place the hero photo has
 // on the page, and the page appears around it. Pages without a hero photo end on the deck clearing away.
@@ -1581,23 +1636,29 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
     '6a5df6c7d035020513ec727f_Frame 2072750470 (1)', '6a36778e040dcc1b9f37a4f0_Frame 2072750312', '6a36778eeee401aaf119a6e3_Frame 2072750313',
     '6a5df7605ac4b1774d8b1729_Frame 2072750473', '6a5df76270aaa092e09dc71b_Frame 2072750474', '6a36778e59c3fcd384ead7dc_Frame 2072750316'];
 
-  // this page's hero photo: the first hero background that carries an image
-  // (Denys 07.12) or, as on the desktop home, its ::before (the still with faded edges): then the photo's box and mask are the ::before's
-  var heroEl = null, heroCs = null, heroBox = null, heroMask = '';
-  [].slice.call(document.querySelectorAll('.main-wrapper .wrapper-hero-background')).some(function (el) {
-    var cs = getComputedStyle(el);
-    if (/url\(/.test(cs.backgroundImage) && cs.display !== 'none' && el.getBoundingClientRect().height > 0) { heroEl = el; heroCs = cs; heroBox = el.getBoundingClientRect(); return true; }
-    var b = getComputedStyle(el, '::before'), r = el.getBoundingClientRect(), w = parseFloat(b.width), h = parseFloat(b.height);
-    if (/url\(/.test(b.backgroundImage) && cs.display !== 'none' && w > 0 && h > 0) {
-      heroEl = el; heroCs = b;
-      heroBox = { left: r.left + (parseFloat(b.left) || 0), top: r.top + (parseFloat(b.top) || 0), width: w, height: h };
-      var mi = b.maskImage || b.webkitMaskImage;
-      if (mi && mi !== 'none') heroMask = ';-webkit-mask-image:' + mi + ';-webkit-mask-composite:source-in;mask-image:' + mi + ';mask-composite:intersect';
-      return true;
-    }
-  });
+  var photo = window.dsHeroPhoto(), heroEl = photo && photo.el, heroCs = photo && photo.cs, heroBox = photo && photo.box;
 
   var wrap = document.createElement('div'); wrap.className = 'ds-pre'; wrap.setAttribute('aria-hidden', 'true');
+  // a still copy of the hero background with its ::before and ::after, placed relative to the photo's box
+  function twin(el, box) {
+    var KEEP = ['background-image', 'background-position', 'background-size', 'background-repeat', 'background-color', 'background-blend-mode', 'filter', 'opacity', 'mix-blend-mode',
+      '-webkit-mask-image', '-webkit-mask-size', '-webkit-mask-position', '-webkit-mask-repeat', '-webkit-mask-composite', 'mask-image', 'mask-size', 'mask-position', 'mask-repeat', 'mask-composite'];
+    function copy(cs, x, y, w, h) {
+      var d = document.createElement('div');
+      KEEP.forEach(function (k) { var v = cs.getPropertyValue(k); if (v) d.style.setProperty(k, v); });
+      d.style.position = 'absolute'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.width = w + 'px'; d.style.height = h + 'px';
+      return d;
+    }
+    var r = el.getBoundingClientRect(), t = copy(getComputedStyle(el), r.left - box.left, r.top - box.top, r.width, r.height);
+    t.style.isolation = 'isolate'; t.style.overflow = 'hidden';
+    ['::before', '::after'].forEach(function (p) {
+      var c = getComputedStyle(el, p);
+      if (c.content === 'none' || c.display === 'none') return;
+      var d = copy(c, parseFloat(c.left) || 0, parseFloat(c.top) || 0, parseFloat(c.width) || 0, parseFloat(c.height) || 0);
+      d.style.zIndex = c.zIndex; t.appendChild(d);
+    });
+    return t;
+  }
   function tile() { var t = document.createElement('div'); t.className = 'ds-pre__tile'; wrap.appendChild(t); return t; }
   var tiles = files.map(function (f) {
     var t = tile(), im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.fetchPriority = 'low'; im.src = encodeURI(dir + f + '-p-500.webp'); // after the page's own pictures
@@ -1609,8 +1670,8 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
     hero = tile(); hero.classList.add('is-hero');
     var heroImg = document.createElement('div'); heroImg.className = 'ds-pre__hero'; hero.appendChild(heroImg);
     var hr = heroBox;
-    var url = (heroCs.backgroundImage.match(/url\((["']?)(.*?)\1\)/) || [])[2]; // file names can hold ( )
-    heroImg.style.cssText = 'width:' + hr.width + 'px;height:' + hr.height + 'px;background-image:url("' + url + '");background-position:' + heroCs.backgroundPosition + heroMask;
+    var url = photo.url, look = 'background-image:url("' + url + '");background-position:' + heroCs.backgroundPosition + ';background-size:' + heroCs.backgroundSize;
+    heroImg.style.cssText = 'width:' + hr.width + 'px;height:' + hr.height + 'px;' + look;
     // subject guess from the photo's own alignment: 100% 30% (pushed right, a bit up) puts it right of centre, upper half
     var bp = heroCs.backgroundPosition.split(' ').map(function (v) { return /%$/.test(v) ? parseFloat(v) / 100 : .5; });
     var fx = hr.width * (.25 + .5 * bp[0]), fy = hr.height * (.25 + .5 * (bp[1] == null ? .5 : bp[1]));
@@ -1619,18 +1680,34 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
   }
   var deck = hero ? tiles.concat(hero) : tiles; // the hero card is the last one: on top of the deck
   var N = deck.length;
-  // the same hero photo at its real size and place, shown through a card-sized window that opens to the full photo
+  // The same hero photo at its real size and place, shown through a card-sized window that opens to the full photo.
+  // Two copies lie in it (Denys 24.12, seamless first screen): the clean photo of the card, and the photo exactly as the page
+  // shows it (its darkening filter, faded edges and both gradient veils, read from the page's own styles). While the window
+  // opens the clean one turns into the page's one, so there is nothing left to jump when the overlay goes.
   var full = null;
   if (hero) {
     full = document.createElement('div'); full.className = 'ds-pre__full';
     full.style.cssText = 'left:' + hr.left + 'px;top:' + hr.top + 'px;width:' + hr.width + 'px;height:' + hr.height + 'px';
     var fullImg = document.createElement('div'); fullImg.className = 'ds-pre__fullimg';
-    fullImg.style.cssText = 'background-image:url("' + url + '");background-position:' + heroCs.backgroundPosition + heroMask;
+    var clean = document.createElement('div'), final = document.createElement('div');
+    clean.className = final.className = 'ds-pre__look'; clean.style.cssText = look; final.style.opacity = '.001'; // drawn from the start, so it is ready when it fades in
+    fullImg.appendChild(clean); fullImg.appendChild(final); final.appendChild(twin(heroEl, hr));
     full.appendChild(fullImg); wrap.appendChild(full);
   }
   document.body.appendChild(wrap);
-  function finish() { window.dsPreEnd = Math.round(performance.now()); done(); root.classList.remove('ds-pre', 'ds-pre-quick'); if (wrap.parentNode) wrap.parentNode.removeChild(wrap); document.dispatchEvent(new Event('ds-page-in')); }
-  var safety = /[?&]preloader=hold/.test(location.search) ? 0 : setTimeout(finish, Math.max(300, (quick ? 1400 : 3800) - performance.now())); // never trap the page behind it: 4 s from the start of the page load at most
+  var ended = false;
+  function finish(soft) { // soft: the show is cut short (slow network, busy phone): the page fades in instead of a hard cut
+    if (ended) return;
+    ended = true; window.dsPreEnd = Math.round(performance.now()); done(); clearTimeout(safety);
+    function drop() { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }
+    if (soft !== true) drop();
+    else { wrap.classList.add('is-soft'); wrap.getBoundingClientRect(); wrap.style.opacity = '0'; setTimeout(drop, 500); }
+    root.classList.remove('ds-pre', 'ds-pre-quick');
+    if (!shown) page();
+  }
+  var shown = false;
+  function page() { shown = true; wrap.classList.add('is-out'); document.dispatchEvent(new Event('ds-page-in')); }
+  var safety = /[?&]preloader=hold/.test(location.search) ? 0 : setTimeout(function () { if (window.dsPre) window.dsPre.kill(); finish(true); }, Math.max(300, (quick ? 1400 : 3800) - performance.now())); // never trap the page behind it: 4 s from the start of the page load at most
 
   // Paper: one static paper-shader frame (the red offer card's look) becomes an image every photo is "printed" on.
   // Made in the background; the photos take it on as soon as it exists (a soft fade), never wait for it.
@@ -1695,8 +1772,7 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
     });
     if (hero) heroImg.style.transform = 'translate(' + (qw / 2 - fx).toFixed(1) + 'px,' + (qh / 2 - fy).toFixed(1) + 'px)';
     root.classList.remove('ds-pre');
-    setTimeout(function () { wrap.classList.add('is-out'); document.dispatchEvent(new Event('ds-page-in')); }, 600);
-    setTimeout(function () { window.dsPreEnd = Math.round(performance.now()); clearTimeout(safety); done(); root.classList.remove('ds-pre-quick'); if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 1000);
+    setTimeout(function () { finish(true); }, 600);
     return;
   }
   var wait = new Promise(function (r) { setTimeout(r, 800); }); // slow network: start with what has arrived
@@ -1704,13 +1780,13 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
   var heroWait = Promise.race([heroReady, new Promise(function (r) { setTimeout(r, Math.max(0, 2300 - performance.now())); })]);
   Promise.all([window.dsMotion || Promise.resolve(null), Promise.race([loaded, wait]), heroWait]).then(function (res) {
     var g = res[0];
-    if (!g || performance.now() > 2400) { clearTimeout(safety); finish(); return; } // too late for a full show: just open the page
+    if (!g || performance.now() > 2400) { finish(true); return; } // too late for a full show: just open the page
     var vw = innerWidth, vh = innerHeight;
     var w0 = Math.max(110, Math.min(Math.min(vw, vh) * .22, 240)), h0 = w0 * 4 / 3;
     var rnd = function (a, b) { return a + Math.random() * (b - a); };
     g.set(deck, { xPercent: -50, yPercent: -50, width: w0, height: h0, x: 0, y: 0, opacity: 0, force3D: true, zIndex: function (i) { return i + 1; } });
     root.classList.remove('ds-pre'); // the overlay itself covers from here
-    var tl = g.timeline({ onComplete: function () { clearTimeout(safety); finish(); } });
+    var tl = g.timeline({ onComplete: finish });
     tl.timeScale(T('preSpeed', 1));
     var CAP = Math.min(3.6, (3650 - performance.now()) / 1000); // what is left of the 4 s budget (with a margin for a busy main thread)
     window.dsPre = tl; // inspection handle
@@ -1765,6 +1841,7 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
         var ix = lerp(I0.x, r.left, e), iy = lerp(I0.y, r.top, e), rr = rad * (1 - e);
         full.style.transform = 'translate3d(' + (ox - r.left).toFixed(2) + 'px,' + (oy - r.top).toFixed(2) + 'px,0) scale(' + sx.toFixed(5) + ',' + sy.toFixed(5) + ')';
         full.style.borderRadius = (rr / sx).toFixed(2) + 'px / ' + (rr / sy).toFixed(2) + 'px'; // stays round, not stretched
+        final.style.opacity = Math.max(.001, clamp(e / .6)).toFixed(3); clean.style.opacity = clamp((1 - e) / .4).toFixed(3); // one after the other: no dip in brightness
         fullImg.style.transform = 'translate3d(' + ((ix - ox) / sx).toFixed(2) + 'px,' + ((iy - oy) / sy).toFixed(2) + 'px,0) scale(' + (1 / sx).toFixed(5) + ',' + (1 / sy).toFixed(5) + ')';
       };
       reveal();
@@ -1773,13 +1850,15 @@ if (window.gsap) gsap.set(page(), { clearProps: 'transform' });
       tl.add(function () { full.style.opacity = '1'; hero.style.visibility = 'hidden'; }, '-=.05');
       tl.to(tiles, { duration: .35, opacity: 0, ease: 'power1.in' }, '<');
       tl.to(open, { p: 1, duration: 1.1, ease: 'expo.inOut', onUpdate: reveal }, '<');
-      // 5. the page appears around it: the overlay clears, the real hero (gradients, text) fades in over the photo
-      tl.add(function () { wrap.classList.add('is-out'); document.dispatchEvent(new Event('ds-page-in')); }, '-=.15');
-      tl.to(full, { duration: .55, opacity: 0, ease: 'power1.inOut' });
+      // 5. the page appears around it: the whole overlay fades as one picture. Its photo is the page's photo by now, so
+      //    only the menu and the text come up, the photo stands still
+      wrap.classList.add('is-seam');
+      tl.add(page, '-=.15');
+      tl.to(wrap, { duration: .55, opacity: 0, ease: 'power1.inOut' }, '<');
     } else {
       // no hero photo here: the deck lifts away and the overlay fades
       tl.to(deck, { duration: .7, ease: 'expo.in', y: -vh * .6, opacity: 0, stagger: .015 }, '-=.1');
-      tl.add(function () { wrap.classList.add('is-out'); document.dispatchEvent(new Event('ds-page-in')); }, '-=.35');
+      tl.add(page, '-=.35');
       tl.to({}, { duration: .5 }); // let the overlay's fade (CSS) finish before it is removed
     }
     // SEO rule: the whole first-visit preloader never runs longer than CAP seconds
@@ -1918,7 +1997,7 @@ mo.observe(sec, { childList: true, subtree: true });
   var ITEMS = ['.grid-studio:not(:has(.card-serv.shop)) > *', '.grid-serv:not(.ds-rv) > .card-serv-new', '.grid-price > *',
     '.cont-process > .card-process', '.wp-im-gal', '.faq > .qestion', '.list-approach > .item-approach', '.card-top',
     '.w-dyn-item:has(> .card-blog)', '.wp-info-contact > .item-info-contact',
-    '.container-crew-hero > *', '.wrapper-card-price > *', '.wrapper-card-promotion > *', '.main-contact > .contact', '.section-contact .wrapper-contact-links'].join(', '); // + Home cards
+    '.container-crew-hero > *', '.wrapper-card-price > *', '.wrapper-card-promotion > *', '.main-contact > .contact', '.section-contact .wrapper-contact-links', '.ds-bento > *', '.ds-ticket', '.ds-ask > *', '.ds-gift > *'].join(', '); // + Home cards
   (window.dsMotion || Promise.resolve(null)).then(function (g) {
     if (!g) return;
     // only items still below the screen; whatever is visible on load stays as it is
@@ -3467,7 +3546,9 @@ mo.observe(sec, { childList: true, subtree: true });
   var PICS = {
     '': ['natali/natali_other_img_4751.webp', '52% 64%'], 'en': ['natali/natali_other_img_4751.webp', '52% 64%'],
     'uber-uns': ['cases/case15.webp', '50% 45%'], 'en/about-us': ['cases/case15.webp', '50% 45%'],
-    'leistungen': ['natali/natali_main_img_1968.webp', '50% 40%'], 'en/services': ['natali/natali_main_img_1968.webp', '50% 40%'],
+    // client 24.12: samurai and butterfly from her new works, uploaded to Webflow (a full address is used as it is)
+    'leistungen': ['https://cdn.prod.website-files.com/6af4aa809d5f6ede210ed0fb/6b2d513a6c83cbee27e31321_nataly-samurai-pagode-45.webp', '50% 50%', null, [.04, .97, .5]],
+    'en/services': ['https://cdn.prod.website-files.com/6af4aa809d5f6ede210ed0fb/6b2d513a6c83cbee27e31321_nataly-samurai-pagode-45.webp', '50% 50%', null, [.04, .97, .5]],
     'leistungen/custom-tattoo': ['cases/case03.webp', '50% 40%'], 'en/services/custom-design': ['cases/case03.webp', '50% 40%'],
     'leistungen/erstberatung': ['natali/natali_other_img_2192.webp', '50% 45%'], 'en/services/consultation': ['natali/natali_other_img_2192.webp', '50% 45%'],
     'leistungen/cover-up': ['natali/natali_main_img_7945.webp', '50% 35%'], 'en/services/cover-up': ['natali/natali_main_img_7945.webp', '50% 35%'],
@@ -3478,7 +3559,8 @@ mo.observe(sec, { childList: true, subtree: true });
     'leistungen/walk-in-day': ['natali/natali_other_img_8906.webp', '50% 45%'], 'en/services/walk-in': ['natali/natali_other_img_8906.webp', '50% 45%'],
     // third value = where the top of the head is, as a share of the photo's height: the crop is then computed for the frame
     // (Denys 15.12: head never cut, ~25px of skin above it, as much of the tattoo below as fits)
-    'tattoo-stile': ['natali/natali_main_img_0740.webp', '50% 10%', .269], 'en/tattoo-style': ['natali/natali_main_img_0740.webp', '50% 10%', .269],
+    'tattoo-stile': ['https://cdn.prod.website-files.com/6af4aa809d5f6ede210ed0fb/6b2d513aedf4f83b3b52aab4_nataly-schmetterling-buchtext.webp', '50% 50%', null, [.33, .65, .5]],
+    'en/tattoo-style': ['https://cdn.prod.website-files.com/6af4aa809d5f6ede210ed0fb/6b2d513aedf4f83b3b52aab4_nataly-schmetterling-buchtext.webp', '50% 50%', null, [.33, .65, .5]],
     'portfolio': ['natali/natali_main_dsc05133.webp', '63% 31%'], 'en/portfolio': ['natali/natali_main_dsc05133.webp', '63% 31%'],
     'faq': ['natali/natali_other_img_8688.webp', '50% 45%'], 'en/faq': ['natali/natali_other_img_8688.webp', '50% 45%'],
     // fourth value = the whole tattoo as shares of the photo: top, bottom, middle across. The photo is then sized so all of it fits
@@ -3488,7 +3570,7 @@ mo.observe(sec, { childList: true, subtree: true });
   var key = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\/index\.html$/, '');
   var pic = PICS[key] || PICS[key.indexOf('en/') === 0 || key === 'en' ? 'en' : ''];
   var box = document.createElement('div'); box.className = 'ds-go-vid'; box.setAttribute('aria-hidden', 'true');
-  var im = document.createElement('img'); im.src = base + pic[0]; im.alt = ''; im.loading = 'lazy'; im.className = 'is-on';
+  var im = document.createElement('img'); im.src = /^https:/.test(pic[0]) ? pic[0] : base + pic[0]; im.alt = ''; im.loading = 'lazy'; im.className = 'is-on';
   im.style.objectPosition = pic[1];
   box.appendChild(im); sec.insertBefore(box, sec.firstChild); sec.classList.add('ds-go-video');
   if (pic[2] != null) {
@@ -4007,8 +4089,8 @@ mo.observe(sec, { childList: true, subtree: true });
   var on = false;
   function start() { if (on) return; on = true; pick(); bg.appendChild(v); }
   dsJob.load(function () {
-    if (!document.documentElement.classList.contains('ds-pre')) return start();
-    document.addEventListener('ds-page-in', start, { once: true });
+    if (!document.documentElement.classList.contains('ds-shutter-in') && !document.querySelector('div.ds-pre:not(.is-out)')) return start();
+    document.addEventListener('ds-page-in', start, { once: true }); setTimeout(start, 8000);
   });
   if (pt.addEventListener) pt.addEventListener('change', function () { if (on) pick(); }); else if (pt.addListener) pt.addListener(function () { if (on) pick(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (!on) return; if (e[0].isIntersecting) play(); else v.pause(); }).observe(bg);
@@ -4112,4 +4194,17 @@ mo.observe(sec, { childList: true, subtree: true });
   function box() { all('a.w-lightbox[aria-label="open lightbox"]', function (a) { if (a.textContent.trim()) a.removeAttribute('aria-label'); }); }
   if (window.jQuery) jQuery(function () { setTimeout(box); }); // after Webflow's own ready
   dsJob.load(box);
+})();
+
+// Voucher cards -> message form (Denys 24.12): /kontakt?karte=gutschein#book writes the chosen card into the message field.
+// The parameter then leaves the address, so links to #book on this page stay in-page links. A text already there is never replaced.
+(function () {
+  var m = /[?&]karte=(gutschein|deposit)(?=&|$)/.exec(location.search);
+  if (!m) return;
+  var en = /^\/en(\/|$)/.test(location.pathname);
+  var f = document.querySelector('#book form [name="Enter-a-few-words-about-your-future-tattoo"]');
+  if (f && !f.value) f.value = m[1] === 'gutschein'
+    ? (en ? 'Order a gift voucher, amount in €: ' : 'Gutschein bestellen, Betrag in €: ')
+    : (en ? 'Order a prepaid card, amount in €: ' : 'Depositkarte bestellen, Betrag in €: ');
+  history.replaceState(history.state, '', location.pathname + location.hash);
 })();

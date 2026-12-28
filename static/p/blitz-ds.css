@@ -1696,8 +1696,8 @@ html.ds-hdr-compact .ds-back:not(#ds-x) { top: 21px; height: 2.5rem; padding: 0 
 .cont-exmp.ds-has-masonry { display: block !important; }
 .ds-masonry { --m-col: 4; position: relative; width: 100%; column-gap: var(--g, 1rem); }
 .ds-masonry > .wp-im-exmp { position: relative; display: block !important; width: 100%; height: auto !important; aspect-ratio: auto !important; flex: none !important; margin: 0 !important; padding: 0 !important; overflow: hidden; border-radius: var(--ds-radius, 4.762px); background: none !important; }
-.ds-masonry > .wp-im-exmp img { position: static !important; display: block; width: 100% !important; height: auto !important; object-fit: contain !important; border-radius: 0 !important; transition: transform .6s var(--ds-ease, ease); }
-.ds-masonry > .wp-im-exmp:hover img { transform: scale(1.03); }
+.ds-masonry > .wp-im-exmp img { position: static !important; display: block; width: 100% !important; height: auto !important; object-fit: contain !important; border-radius: 0 !important; transform: none !important; } /* zoom = the shared "scale" rule only (Motion block): service.css adds a transform at rest, which snapped off on hover (24.12) */
+.ds-masonry.ds-even > .wp-im-exmp img { height: 100% !important; object-fit: cover !important; } /* columns end on one line: the script trims each photo by about 1 % */
 @media (max-width: 991px) { .ds-masonry { --m-col: 3; } }
 @media (max-width: 767px) { .ds-masonry { --m-col: 2; column-gap: .5rem; } }
 
@@ -1983,8 +1983,6 @@ html:root { font-size: clamp(14px, max(min(4.1026vw, 16px), calc(10px + .4167vw)
   /* no :has() here (PageSpeed 22.12): with :first-child it restyled the whole page on every DOM insertion; the excluded classes are the other .gap-24 blocks */
   .cont-new.gap-24 > div:first-child:not(.wp-h-interest, .wp-name-s, .capptalize-aa):is(div, #ds-x) { width: auto; }
 }
-/* before/after pairs: no grey plate behind them (all widths, like the masonry gallery) */
-.cont-exmp > .wp-exmp:has(.arrow-exmpl):is(div, #ds-x) { background: transparent; padding-left: 0; padding-right: 0; }
 @media screen and (max-width: 991px) {
   /* style cards: two per row on phones (three on tablets), titles sized to fit */
   .main-wrapper .grid-studio:has(> a.card-serv):is(div, #ds-x) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .75rem; row-gap: 2rem; }
@@ -2433,27 +2431,6 @@ html.ds-shutter-in::after { content: ""; position: fixed; inset: 0; z-index: 214
 .cont-new.cards > .cont-text-card:not(.second) .text-size-16:is(div, #ds-x) { color: var(--c-white); }
 .cont-new.cards > .cont-text-card:not(.second) a.button:hover .main-button-case { color: var(--ds-accent); }
 
-/* Before/after pairs (cover-up, scar cover-up): each pair on its own plate, the arrow in a red disc
-   sitting on the seam between the two photos */
-.cont-exmp > .wp-exmp:has(.arrow-exmpl):is(div, #ds-x):is(div, #ds-x) {
-  position: relative; gap: .5rem; padding: .5rem;
-  background-color: var(--c-surface); border: 1px solid var(--c-line); border-radius: .75rem;
-}
-.cont-exmp > .wp-exmp:has(.arrow-exmpl) > .wp-im-exmp:is(div, #ds-x) { flex: 1 1 0; min-width: 0; border-radius: .5rem; }
-.cont-exmp > .wp-exmp:has(.arrow-exmpl) > .arrow-exmpl:is(div, #ds-x) {
-  position: absolute; left: 50%; top: 50%; z-index: 2; width: 3.5rem; height: 3.5rem; margin: 0;
-  display: flex; align-items: center; justify-content: center; transform: translate(-50%, -50%);
-  border-radius: 50%; background-color: var(--c-accent); color: var(--c-white);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-.cont-exmp > .wp-exmp:has(.arrow-exmpl) > .arrow-exmpl svg { width: 1.25rem; height: auto; }
-@media screen and (max-width: 767px) {
-  .cont-exmp > .wp-exmp:has(.arrow-exmpl) > .arrow-exmpl:is(div, #ds-x) { width: 2.5rem; height: 2.5rem; }
-  .cont-exmp > .wp-exmp:has(.arrow-exmpl) > .arrow-exmpl svg { width: 1rem; }
-}
-/* Three photos in a row: two discs, one on each seam */
-.cont-exmp > .wp-exmp:has(> .arrow-exmpl ~ .arrow-exmpl) > .arrow-exmpl:nth-child(2):is(div, #ds-x) { left: calc(.5rem + (100% - 2rem) / 3 + .25rem); }
-.cont-exmp > .wp-exmp:has(> .arrow-exmpl ~ .arrow-exmpl) > .arrow-exmpl:nth-child(4):is(div, #ds-x) { left: calc(.5rem + (100% - 2rem) * 2 / 3 + .75rem); }
 @media screen and (max-width: 767px) {
   :is(#ds-x, .ti-widget) .ti-header-write-btn-container.ds-rev-actions { flex-direction: column !important; align-items: stretch !important; width: 100% !important; max-width: none !important; }
   .ds-rev-actions > a.button-case, .ds-rev-actions > a.button-case .main-button-case { width: 100%; justify-content: center; }
@@ -2600,7 +2577,9 @@ div.ds-pre { position: fixed; inset: 0; z-index: 2147483001; overflow: hidden; b
 .ds-pre__tile.is-hero { background-color: var(--c-surface); }
 .ds-pre__hero { position: absolute; top: 0; left: 0; background-size: cover; background-repeat: no-repeat; }
 .ds-pre__full { position: absolute; z-index: 999; overflow: hidden; visibility: hidden; transform-origin: 0 0; will-change: transform; }
-.ds-pre__fullimg { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; transform-origin: 0 0; will-change: transform; }
+.ds-pre__fullimg { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+/* the clean photo and, over it, the page's own look of it (global.js twin): they cross while the window opens */
+.ds-pre__look { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; will-change: opacity; }
 .ds-pre__tile canvas { display: block; width: 100%; height: 100%; }
 /* paper: baked into the photos (global.js); only the hero card carries it as a live overlay, off before it opens up */
 .ds-pre .ds-pre__tile.is-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--pre-paper, none) center / cover; mix-blend-mode: multiply; opacity: 0; transition: opacity .5s ease; }
@@ -2609,6 +2588,8 @@ div.ds-pre { position: fixed; inset: 0; z-index: 2147483001; overflow: hidden; b
 div.ds-pre { transition: background-color .5s ease; }
 .ds-pre.is-quick { transition: opacity .4s ease; }
 .ds-pre.is-quick.is-out { opacity: 0; }
+div.ds-pre.is-seam, div.ds-pre.is-soft { background-color: var(--ds-black, #000); } /* stays black and fades as a whole, together with its photo */
+.ds-pre.is-soft { transition: opacity .45s ease; }
 @media (prefers-reduced-motion: reduce) { html.ds-pre::before, .ds-pre { display: none; } }
 
 /* Hero heading: hidden from the first paint (html.ds-hx, early head snippet) until global.js splits it and the lines
@@ -3013,6 +2994,7 @@ a:is(.card-crew, .card-crew-third, .card-crew-marketer):hover::before { transfor
 .main-wrapper :is(.button, .button-case, .main-button, .main-button-case, .button-arrow, .button-arrow-case, .layout-btn, .ds-buy, .ub-ig, .w-button) { transition: color var(--dur) var(--e-out), background-color var(--dur) var(--e-out), border-color var(--dur) var(--e-out), transform var(--dur-out) var(--e-out); }
 @media (prefers-reduced-motion: reduce) {
   .main-wrapper :is(.card-team .bg-card-team img, .card-serv-new .bg-card-serv img, .card-serv .bg-card-studio img, .card-cost .bg-card-studio img, .ds-tile-link img, .ds-masonry > .wp-im-exmp img, .ds-ap-card .ds-ap-pic img):is(*, #ds-x, #ds-y) { transition: none; scale: 1 !important; }
+  .main-wrapper .ds-masonry > .wp-im-exmp img:is(*, #ds-x, #ds-y):is(*, #ds-x) { scale: var(--img-base) !important; } /* still, but the painted frame stays cropped */
 }
 /* Heading weight (Denys 2026-12-04, consistency): every page title and section heading uses the home weight, 700.
    Inner-page H1s and the drawn headings (.ds-t-h2) were 500. */
@@ -3091,6 +3073,10 @@ body { --ds-body-size: .9375rem; }
 :root { --red: var(--c-accent); --ds-shutter: var(--c-accent); --ft-red-bottom: var(--c-accent); --ft-red-top: var(--c-accent-hover); --ds-grey-block: var(--c-surface); --ds-light-block: var(--c-paper); --ds-light-ink: var(--c-ink); --ds-light-muted: var(--c-ink-muted); --about-muted: var(--c-white-muted); --about-muted-light: var(--c-ink-muted); --inner-muted: var(--c-white-muted); --inner-muted-light: var(--c-ink-muted); }
 body { --ds-lead: var(--c-white-muted); --ds-lead-light: var(--c-ink-muted); --ds-line-subtle: rgb(128 128 128 / .33); --ds-line-subtle-light: rgb(0 0 0 / .33); --grid-line: rgb(128 128 128 / .33); } /* dividers = grid lines, 33% (Denys 2026-12-07); --c-line stays .11, it is also a card fill */
 .ds-light, [class*="ds-light"] { --ds-line-subtle: var(--ds-line-subtle-light); }
+/* dividers on brand red = white 10%, never the grey grid line (Denys 2026-12-24). The dashed tear line of the walk-in ticket keeps its colour, so the token sits on the list, not on the stub */
+.ds-ticket__list, .ds-gift__c--red, .ds-pm-card.is-hot li, .ds-tier.is-on, .section-contact .wrapper-contact-links { --ds-line-subtle: rgb(255 255 255 / .1); }
+.ds-pm-card.is-hot li:is(li, #ds-x) { border-top-color: var(--ds-line-subtle); }
+@media screen and (max-width: 991px) { .section-contact .marker:is(.marker, #ds-x):is(div, #ds-x) { background: rgb(255 255 255 / .1); } }
 
 /* Numbers on the style photos (05, 06…): tight like every other DS number (Denys 2026-12-04), no wide tabular digits */
 .grid-studio .card-serv:has(.bg-card-studio) .hero-about-p.numb:is(.numb, #ds-x):is(.numb, #ds-x):is(.numb, #ds-x) { font-variant-numeric: normal; letter-spacing: -.06em; }
