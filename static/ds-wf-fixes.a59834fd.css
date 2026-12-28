@@ -1,0 +1,196 @@
+/* Blitz, Webflow only: the first paint already has the finished layout (2026-12-08).
+   Every rule except no. 2 switches itself off once the scripts have run: home.js moves the facts into .ds-facts,
+   blitz-ds.js adds .ds-current / .ds-hdr-ready. Loaded last (after the page CSS). */
+
+/* 1. Hero facts: the wrapper draws the .ds-facts row (button on top, facts under it) until home.js builds it */
+.section-hero .container-hero-button:has(> .item-hero):is(div, #ds-x) {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 2 / span 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: none;
+  gap: 0 var(--g);
+  align-items: stretch;
+  justify-content: normal;
+  padding: 0 var(--ds-gutter) var(--ds-space-8);
+  counter-reset: fact;
+}
+.section-hero .container-hero-button:has(> .item-hero) > .wrapper-hero-button:is(div, #ds-x) {
+  order: -1;
+  grid-column: 1 / -1 !important;
+  grid-row: auto !important;
+  margin-inline: calc(-1 * var(--ds-gutter));
+  margin-bottom: var(--ds-space-8);
+}
+.section-hero .container-hero-button > .item-hero:is(div, #ds-x) {
+  order: 0;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-self: stretch;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--ds-space-6);
+  width: auto;
+  padding: var(--ds-space-3) 0 0;
+  border: 0;
+  border-top: 1px solid var(--ds-line-subtle);
+  background: none;
+  counter-increment: fact;
+}
+.section-hero .container-hero-button > .item-hero::before {
+  content: counter(fact, decimal-leading-zero);
+  color: var(--c-white-dim);
+  font-size: .75rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.section-hero .container-hero-button > .item-hero > div:last-child:is(div, #ds-x) {
+  max-width: 16rem;
+  margin: 0;
+  color: var(--ds-white);
+  font-size: var(--ds-fs-sm);
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: -.005em;
+  text-transform: none;
+}
+/* home.js turns each <br> into a space; here the <br> is drawn as an empty picture one space wide */
+.section-hero .container-hero-button > .item-hero br {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E");
+  width: .205em;
+  height: 1px;
+}
+.section-hero .container-hero-button > .item-hero br ~ br,
+.section-hero .container-hero-button > .item-hero:has(br ~ br) + .line-hero + .item-hero br { width: 0; }
+@media (max-width: 767px) {
+  .section-hero .container-hero-button:has(> .item-hero):is(div, #ds-x) {
+    order: 2;
+    grid-row: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--ds-space-6);
+    padding-bottom: var(--ds-space-6);
+  }
+  .section-hero .container-hero-button:has(> .item-hero) > .wrapper-hero-button:is(div, #ds-x) { margin-bottom: calc(var(--ds-space-4) - var(--ds-space-6)); }
+  .section-hero .container-hero-button > .item-hero:is(div, #ds-x) { gap: var(--ds-space-3); }
+}
+@media (max-width: 767px) {
+  .section-hero .cont-hero-map > div.capptalize-aa { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* 2. Button labels: the hover roll splits them into letters (no kerning); no kerning from the start */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .section-hero .wrapper-hero-button a.button, .header-2026 .cont-but-nav a.button { font-kerning: none; font-variant-ligatures: none; }
+}
+
+/* 3. Menu: the same dark glass as the finished pill, and the current page / language lit */
+@media (min-width: 992px) {
+  .header-2026 .cont-header:not(.ds-hdr-ready) > .cont-nav-menu:is(nav, #ds-x)::before {
+    background-color: var(--c-overlay);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+.header-2026.header-2026:not(:has(.ds-current)) :is(.wp-link-nav > .link-nav, .drop-link > .link-nav, .link-lang).w--current:is(a, #ds-x) { color: var(--ds-white); }
+@media (max-width: 991px) {
+  .header-2026.header-2026:not(:has(.ds-current)) .wp-nav-menu > .wp-link-nav > .link-nav.w--current:is(a, #ds-x) { color: var(--ds-accent-on-dark, #f6302f); }
+}
+
+/* 4. Up arrow: hidden until blitz-ds.js decides (.ds-at-top) */
+.header-2026:not(:has(.ds-current)) ~ .fixed-arrow:is(a, #ds-x) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+/* 5. Home crew roles: one letter spacing for every card */
+.section-crew .custom-text-crew strong:is(strong, #ds-x, #ds-y) { letter-spacing: inherit; }
+/* Webflow-only fixes, appended to blitz-ds.css by tools/build.py. */
+
+/* Home studio slider ("Wir gestalten ... Kunst"): every slide one size. The photos have different aspect ratios,
+   and Webflow sizes each by its own ratio; fill the slide frame instead (same as .slider-case). */
+.slider.about .wrapper-image-slide > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* "Unsere Stile": the four client photos are toned down in preise.css by their local folder path, which Webflow
+   asset URLs do not have; match them by file name instead (Fineline, Comic, Realismus; Dotwork = luis_w05). */
+.cont-card-cost > .card-cost .bg-card-studio img:is([src*="natali_other_img_5915"], [src*="comic_bart_img_4985"], [src*="natali_main_img_8582"], [src*="luis_w05"]) { filter: brightness(.65); }
+
+/* Blog cards: the date keeps the preview weight (600) on Webflow too. */
+.page-bl .card-blog .ds-blog-date:is(*, #ds-x, #ds-y, #ds-k) { font-weight: 600 !important; }
+
+/* ---- Denys 09.12 (also to be applied in the preview _ds files, same rules) ---- */
+/* Training card: no darkening layer on the photo (big /leistungen row and small "more services" cards) */
+.card-serv-new .bg-card-serv > .black-overlay:is(*, #ds-x) { display: none; }
+/* Service subpages: the outline "Tattoo-Termin buchen" button under the text sat under the text block (.cont-new z-index 2) */
+@media (min-width: 992px) {
+  .section.cust-tattoo:not(.study) > .wrapper-button-review:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { z-index: 3; }
+}
+/* Hero fact row: label + value start on one top line in every column (Webflow .wp-text-info pushed them to the bottom) */
+.card-info .wp-text-info:is(*, #ds-x):is(*, #ds-x) { justify-content: flex-start; }
+/* Pre-footer CTA (.section.go): heading -> text as tight as the "Unsere Stile" head (11px desktop, 15px phone, box to box).
+   One token; the head is a flex column with a 16px row gap, the margin brings it to the token. */
+:root { --ds-gap-cta-lead: 11px; }
+@media (max-width: 767px) { :root { --ds-gap-cta-lead: 15px; } }
+.section.go .cont-new.go > :is(.wp-h-team, .wp-h-go):is(div, #ds-x):is(div, #ds-x) { margin-bottom: 0; }
+.main-wrapper .section.go :is(.cont-h-team, .cont-new.go) > :is(.wp-h-team, .wp-h-go) + :is(.wp-p-team, [class*="wp-p"]):is(div, p, #ds-x):is(div, p, #ds-x):is(div, p, #ds-x) { margin-top: calc(var(--ds-gap-cta-lead) - var(--ds-space-4)); }
+/* Scar card on touch screens: leistungen.js toggles .is-scar in a loop (no hover there) */
+.card-serv-new .bg-card-serv.ds-scar-card.is-scar:is(div, #ds-x):is(div, #ds-x) { --csp: var(--sp0, 0%); }
+/* Price model cards (Ganze Sitzung / Projektpreis): no index numbers (Denys 09.12); the title moves up to the card top */
+.ds-pm-card > .ds-pm-n:is(*, #ds-x) { display: none; }
+/* Both titles on one top line at the card top (Denys 09.12 "fix the visual"): side by side (>=992px) the badge sits top right of the
+   red card, level with the title; below 992px the cards stack and the badge goes above the title. Badge in sentence case. */
+.ds-pmodel .ds-pm-card { position: relative; }
+.ds-pmodel .ds-pm-card > h3:is(h3, #ds-x):is(h3, #ds-x):is(h3, #ds-x) { margin-top: 0; }
+.ds-pmodel .ds-pm-tag:is(*, #ds-x):is(*, #ds-x) { text-transform: none; letter-spacing: 0; }
+@media (min-width: 992px) {
+  .ds-pmodel .ds-pm-card.is-hot > .ds-pm-tag:is(*, #ds-x):is(*, #ds-x) { position: absolute; top: clamp(1.5rem, 2.4vw, 2.5rem); right: clamp(1.5rem, 2.4vw, 2.5rem); left: auto; margin: 0; }
+}
+@media (max-width: 991px) {
+  .ds-pmodel .ds-pm-grid:is(div, #ds-x):is(div, #ds-x) { grid-template-columns: minmax(0, 1fr); }
+  .ds-pmodel .ds-pm-card.is-hot > .ds-pm-tag:is(*, #ds-x):is(*, #ds-x) { position: static; align-self: flex-start; margin: 0 0 var(--ds-space-4); }
+}
+
+/* Footer credit "website by OD" (Denys 09.12, from artakia): copyright left, OD mark right, one line */
+.container-footer.ds-ft-credit { position: relative; }
+.container-footer > .ds-od { position: absolute; right: 0; }
+.ds-od { display: inline-flex; align-items: center; color: var(--c-white-dim); text-decoration: none; transition: color var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
+.ds-od-logo { height: .875rem; width: auto; transition: transform .6s cubic-bezier(.34, 1.4, .64, 1), color var(--dur, .4s) var(--e-out, cubic-bezier(.25, 1, .5, 1)); }
+@media (hover: hover) and (pointer: fine) {
+  .ds-od:hover { color: var(--c-white); cursor: none; }
+  .ds-od:hover .ds-od-logo { color: var(--c-accent, #ea1010); transform: scale(1.4); }
+}
+.ds-sc { position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none; }
+.ds-sc-in { display: flex; align-items: center; gap: .4em; white-space: nowrap; color: var(--c-white); opacity: 0; transform: translate(calc(-100% - 1rem), -110%); transition: opacity .2s ease .1s; }
+.ds-sc.is-on .ds-sc-in { opacity: 1; transition-delay: 0s; }
+.ds-sc-t { font-size: .75rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.ds-sc-ch { width: .3rem; color: var(--c-accent, #ea1010); }
+/* Pre-footer CTA on phones: service subpages had no row gap there (service.css gap:0 on .section.gl-pad > .cont-new.go), so the
+   CTA token gap came out as -1px. The column gets the same 16px row gap everywhere. */
+@media (max-width: 991px) {
+  .main-wrapper .section.go > .cont-new.go:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { row-gap: var(--ds-space-4); }
+}
+/* "Mehr erfahren" card buttons: no arrow, the label sits in the middle (Denys 09.12) */
+.but-serv .ds-arr:is(span, #ds-x):is(span, #ds-x) { display: none; }
+/* Custom tattoo / custom design on phones: the side photo was only a dim background behind the text. Show it as a normal
+   photo above the text instead (Denys 09.12) */
+@media (max-width: 991px) {
+  .section.cust-tattoo:not(.study):is(section, #ds-x):is(section, #ds-x):is(section, #ds-x) { background-image: none; }
+  .section.cust-tattoo:not(.study) > .cont-new.faq:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { background-image: none; }
+  .section.cust-tattoo:not(.study) > .cont-new.faq > div:first-child:is(div, #ds-x):is(div, #ds-x) { display: block; width: 100%; aspect-ratio: 4 / 5; margin-bottom: var(--ds-space-8); border-radius: var(--ds-radius, 4px); background: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/client/photo/dsc04956.webp") 20% 0 / cover no-repeat; }
+}
+/* Studio photo sliders (home "…zeitlose Kunst", Über uns): soft parallax inside the fixed frame (wf-fixes.js sets --ds-plx) */
+.slider.about .wrapper-image-slide { overflow: hidden; }
+.slider.about .wrapper-image-slide > img { scale: 1.12; translate: 0 var(--ds-plx, 0px); will-change: translate; }
+@media (prefers-reduced-motion: reduce) { .slider.about .wrapper-image-slide > img { scale: none; translate: none; } }
+/* Header booking button (preview global.css, 09.12): at 1280-1400px the DE label touched the button edges */
+@media screen and (min-width: 1280px) { .header-2026 .cont-but-nav a.button:is(.button, #ds-x) { min-width: max-content; } }
+
+/* Footer bottom row (Denys 09.12): (c) starts on the E-Mail column (column 7 of 12), OD mark at the right edge */
+@media (min-width: 992px) {
+  .footer .container-footer:not(.mobile).ds-ft-credit > .capptalize-aa:is(div, #ds-x):is(div, #ds-x) { position: absolute; left: calc(50% + .5rem); right: auto; margin: 0; }
+}
+/* Below 992px the footer uses its own .container-footer.mobile: links, then (c) left and OD right on one line */
+@media (max-width: 991px) {
+  .footer .container-footer.mobile.ds-ft-credit:is(div, #ds-x):is(div, #ds-x) { position: relative; }
+  .footer .container-footer.mobile.ds-ft-credit .wrapper-link-footer:is(div, #ds-x):is(div, #ds-x) { justify-content: flex-start; }
+  .footer .container-footer.mobile.ds-ft-credit .wrapper-link-footer > div:is(div, #ds-x):is(div, #ds-x) { text-align: left; }
+  .container-footer.mobile > .ds-od::after { content: ""; position: absolute; inset: -15px -14px; } /* 44px tap area */
+}

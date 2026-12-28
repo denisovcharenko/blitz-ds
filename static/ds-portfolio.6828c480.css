@@ -1,0 +1,85 @@
+/* Portfolio, on top of inner.css. Composition, size, colour and motion only; text and links stay. */
+
+/* ---------- Hero: the words first on black, the photo strip as its own block underneath, nothing over a tattoo ---------- */
+.section.hero-portfolio { height: auto; min-height: 0; padding: 0 var(--ds-gutter); overflow: hidden; background-color: var(--ds-black); }
+.section.hero-portfolio > .container { display: flex; flex-direction: column; width: 100%; max-width: none; height: auto; margin: 0; padding: 0; }
+.section.hero-portfolio .cont-hero-text { order: 1; width: 100%; padding: 10rem 0 var(--ds-space-8); }
+.section.hero-portfolio .wp-hero-text-port { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: var(--ds-space-4) var(--ds-space-8); align-items: end; width: 100%; max-width: none; padding: 0; text-align: left; }
+.section.hero-portfolio h1.hero-about-p.hero-about-p {
+  width: auto;
+  margin: 0;
+  color: var(--ds-white);
+  text-align: left;
+  font-style: normal;
+  font-size: clamp(4rem, 11vw, 10rem);
+  line-height: .9;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0;
+  -webkit-text-fill-color: currentColor;
+}
+.section.hero-portfolio .wrapper-main-p.small { width: auto; max-width: 30rem; margin: 0; }
+.section.hero-portfolio .wrapper-main-p p { margin: 0; color: var(--inner-muted); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); font-weight: 400; text-transform: none; }
+.section.hero-portfolio .wrapper-hero-background.portfolio {
+  order: 2;
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: 36vw;
+  margin: 0 calc(var(--ds-gutter) * -1);
+  background-size: cover;
+  background-position: 50% 50%;
+  filter: grayscale(1);
+}
+
+/* ---------- Gallery: black, three even columns, the work in its own colours ---------- */
+.section.galery { background-color: var(--ds-black); background-image: none; color: var(--ds-white); }
+.section.galery .capptalize-aa span.text-color-black { color: var(--ds-white); }
+.section.galery .cont-galery { gap: var(--ds-space-2); }
+.section.galery .column-galery { gap: var(--ds-space-2); }
+.section.galery .column-galery > * { margin: 0; overflow: hidden; border-radius: var(--ds-radius); }
+.section.galery img { display: block; }
+
+/* ---------- Instagram: white, heading in one colour, four tiles ---------- */
+.cont-new.follow .wp-h-follow .text-color-red { color: inherit; }
+.cont-new.follow { gap: var(--ds-space-6); }
+.cont-new.follow .cont-galery { gap: var(--ds-space-2); }
+.cont-new.follow .wp-im-follow { overflow: hidden; border-radius: var(--ds-radius); }
+
+/* The hero strip was one baked image of skewed frames with a red glow, and its photos repeat in the gallery below:
+   it goes, the words stand alone on black and the gallery starts right under them. */
+.section.hero-portfolio .wrapper-hero-background.portfolio { display: none; }
+.section.hero-portfolio .cont-hero-text { padding-bottom: var(--ds-space-12); border-bottom: 1px solid var(--ds-line-subtle); }
+
+/* Gallery: the gap under a photo equals the gap beside it (the column gutter, 20px on desktop) */
+.section.galery .cont-galery:is(.cont-galery, #ds-x) { justify-content: flex-start; column-gap: var(--g, 1.25rem); }
+.section.galery .cont-galery > .column-galery:is(.column-galery, #ds-x) { flex: 1 1 0; min-width: 0; row-gap: var(--g, 1.25rem); }
+
+/* ---------- Webflow's light 1px rule under the gallery reads as a stray line on black ---------- */
+.section.galery:is(.galery, #ds-x) { border-bottom: 0; }
+
+/* ---------- Gallery start (client edit 26, 2026-12-02; no sliding column, Denys 2026-12-07): the three columns start on one
+   line and nothing slides between them. The middle column's first photo is taller, so every row below keeps the old offset.
+   In Webflow: margin-top 0 on .column-galery.second, no scroll interaction on it, this ratio on its first photo. ---------- */
+@media screen and (min-width: 768px) {
+  .section.galery .column-galery.second:is(.second, #ds-x) { margin-top: 0; }
+  .section.galery .column-galery.second > :first-child .wp-im-gal:is(div, #ds-x) { height: auto; aspect-ratio: 449 / 695; }
+  .section.galery .column-galery.second > :first-child .wp-im-gal img:is(img, #ds-x) { width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* Gallery parallax (Denys 2026-12-04, no jumps): the Webflow scroll interaction and the reveal no longer move the cells or the
+   column with "transform"; each photo moves inside its frame (global.js, gallery parallax).
+   In Webflow: remove the "while page scrolling" interaction on .wp-im-gal / .column-galery, use one scroll interaction per image. */
+.section.galery :is(.column-galery, .wp-im-gal):is(*, #ds-x, #ds-y) { transform: none !important; }
+html.ds-gal-px .section.galery .wp-im-gal:is(div, #ds-x) { overflow: hidden; }
+html.ds-gal-px .section.galery .wp-im-gal img:is(img, #ds-x) { scale: 1.25; translate: 0 var(--px, 0px); will-change: translate; }
+
+/* Phones (08.12): Webflow lays the third column out as a 2-column grid, but it sat in the left half only, so its photos were tiny.
+   It now takes the full width under the first two columns, same gaps, all photos 3:4. Webflow, mobile portrait: .column-galery.third column span 2. */
+@media screen and (max-width: 479px) {
+  .section.galery .cont-galery:is(.cont-galery, #ds-x):is(div, #ds-x) { row-gap: var(--g, 1.25rem); }
+  .section.galery .cont-galery > .column-galery.third:is(div, #ds-x):is(div, #ds-x) { grid-column: 1 / -1; gap: var(--g, 1.25rem); }
+  .section.galery .column-galery.third .wp-im-gal:is(div, #ds-x) { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+  .section.galery .column-galery.third .wp-im-gal img:is(img, #ds-x) { width: 100%; height: 100%; object-fit: cover; }
+}
