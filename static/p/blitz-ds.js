@@ -3601,7 +3601,10 @@ mo.observe(sec, { childList: true, subtree: true });
       if (w < W) { box.style.left = (box.offsetLeft + W - w).toFixed(1) + 'px'; W = w; }
       var st = im.style, x = Math.min(0, Math.max(W - w, W / 2 - t[2] * w));
       st.position = 'absolute'; st.maxWidth = 'none'; st.width = w.toFixed(1) + 'px'; st.height = h.toFixed(1) + 'px';
-      st.left = x.toFixed(1) + 'px'; st.top = (pad - t[0] * h).toFixed(1) + 'px';
+      // a tattoo smaller than the frame stands in its middle, not at its top (Denys 28.12, butterfly); 7 % spare above for the drift
+      var top = pad - t[0] * h;
+      if ((t[1] - t[0]) * h < H * .6) top = Math.max(top, Math.min(-.075 * h, H * .47 - (t[0] + t[1]) / 2 * h));
+      st.left = x.toFixed(1) + 'px'; st.top = top.toFixed(1) + 'px';
       st.setProperty('scale', '1', 'important');
     };
     if (im.complete && im.naturalWidth) fitAll(); else im.addEventListener('load', fitAll);

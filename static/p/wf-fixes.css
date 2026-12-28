@@ -475,3 +475,19 @@ html.w-mod-js .section-case:is(.home, .eng) .slider-case:is(div, #ds-x):is(div, 
   overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
   font-size: 1px !important; line-height: 1 !important; pointer-events: none;
 }
+
+/* Phones (Iryna / Denys 28.12: "too much empty space"): one distance between sections, 64 + 64. The last block of a section carried
+   its own bottom space on top of that. A photo that belongs to the text above it (Custom Tattoo, Gutschein, artist pages) stands
+   64 under the text, not 128. */
+@media screen and (max-width: 767px) {
+  .cont-h-serv.sub .w-richtext > p:last-child:is(p, #ds-x):is(p, #ds-x) { padding-bottom: 0 !important; }
+  .cont-h-serv.sub .w-richtext > p:last-child:not([class]) { display: none; } /* Walk-in: an empty paragraph */
+  .section.proc.gl-pad:is(section, #ds-x):is(section, #ds-x) { padding-bottom: 64px !important; }
+  .section.cust-tattoo:not(.study):is(section, #ds-x):is(section, #ds-x) { padding-top: 0 !important; }
+  .cont-new.centr > .wp-im-gift:is(div, #ds-x) { margin-top: -64px !important; }
+  .ds-apa-grid > .ds-apa-col:last-child:is(div, #ds-x) { margin-bottom: 0 !important; }
+  .cont-new.trust > .card-trust:last-child:is(div, a, #ds-x) { margin-bottom: 0 !important; }
+  .section-club.stroke:is(section, #ds-x) { margin-bottom: 0 !important; }
+  .section-club.last:is(section, #ds-x) { margin-top: 0 !important; }
+  .ub .ub-hero > .ub-ph { padding-top: 24px; }
+}
