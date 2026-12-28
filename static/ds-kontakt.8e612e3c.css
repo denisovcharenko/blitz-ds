@@ -1,0 +1,201 @@
+/* Kontakt, on top of inner.css. Composition, size, colour and motion only; text and links stay. */
+
+/* ---------- Hero: the word large bottom-left on the dark photo, the line under it in normal case ---------- */
+.section.contact { position: relative; height: auto; min-height: 80svh; padding: 0 var(--ds-gutter); overflow: hidden; background-color: var(--ds-black); }
+.section.contact > .container { position: static; display: flex; align-items: flex-end; width: 100%; max-width: none; min-height: 80svh; margin: 0; padding: 0; }
+.section.contact .wrapper-hero-background.contact { inset: 0; width: 100%; height: 100%; }
+.section.contact .cont-hero-text { position: relative; z-index: 1; width: auto; padding: 0 0 var(--ds-space-12); }
+.section.contact .wp-h-contact { flex-direction: column; align-items: flex-start; gap: var(--ds-space-6); width: min(100%, 44rem); }
+.section.contact h1.hero-about-p.hero-about-p {
+  margin: 0;
+  color: var(--ds-white);
+  font-style: normal;
+  font-size: clamp(4rem, 11vw, 10rem);
+  line-height: .9;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+}
+.section.contact .wp-p-contact { width: auto; max-width: 30rem; }
+.section.contact .wp-p-contact * { margin: 0; color: var(--inner-muted); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); font-weight: 400; text-transform: none; }
+
+/* ---------- Contacts and hours: one black band, two columns, hairlines, no fabric, no red photo ---------- */
+.section.social { background: var(--ds-black); color: var(--ds-white); }
+.cont-new.social { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-8); align-items: start; }
+.cont-new.social .wp-info-contact { width: auto; margin: 0; gap: var(--ds-space-4); }
+.cont-new.social .text-size-60 { margin: 0; color: var(--ds-white); font-family: Ppneuemontreal, Arial, sans-serif; font-size: var(--ds-fs-h3); line-height: var(--ds-lh-h3); font-weight: 600; letter-spacing: -.02em; text-transform: uppercase; }
+.cont-new.social .text-size-60 em { font-style: normal; }
+.cont-new.social .line-h { display: none; }
+.cont-new.social .item-info-contact { gap: var(--ds-space-3); padding-top: var(--ds-space-3); border-top: 1px solid var(--ds-line-subtle); width: 100%; }
+.cont-new.social .icone-info-contact img { filter: grayscale(1) brightness(3); }
+.cont-new.social .text-size-38 { margin: 0 0 var(--ds-space-1); color: var(--inner-muted); font-size: var(--ds-fs-xs); line-height: var(--ds-lh-xs); font-weight: 600; letter-spacing: .04em; }
+.cont-new.social a.text-color-black { color: var(--ds-white); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); }
+.cont-new.social .wp-soc-links { display: flex; gap: var(--ds-space-1); margin-top: var(--ds-space-1); }
+.cont-new.social .icone-soc {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: .75rem;
+  box-sizing: border-box;
+  border: 1px solid var(--ds-line-on-dark);
+  border-radius: 999px;
+  transition: border-color var(--ds-dur) var(--ds-ease), background-color var(--ds-dur) var(--ds-ease);
+}
+.cont-new.social .icone-soc:is(:hover, :focus-visible) { border-color: var(--ds-white); background-color: rgb(255 255 255 / .06); }
+.cont-new.social .icone-soc img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1); } /* one white, whatever colour each file has */
+.cont-new.social .wp-info-contact.hours { padding: var(--ds-space-6); background: var(--ds-surface); border-radius: var(--ds-radius); gap: 0; }
+.cont-new.social .wp-info-contact.hours .text-size-60 { margin-bottom: var(--ds-space-4); }
+.cont-new.social .wp-pane-info-style { padding: var(--ds-space-2) 0; }
+.cont-new.social .wp-pane-info-style .text-size-20 { font-size: var(--ds-fs-sm); line-height: var(--ds-lh-sm); }
+.cont-new.social .wp-pane-info-style .text-weight-regular { color: var(--inner-muted); font-variant-numeric: normal; }
+.cont-new.social .line-pane.white { background-color: var(--ds-line-on-dark); }
+
+/* ---------- Directions: heading left, three columns with hairlines, no red titles ---------- */
+.cont-new.direct { align-items: stretch; gap: var(--ds-space-8); }
+.cont-new.direct .wp-h-interest { justify-content: flex-start; width: auto; }
+.cont-new.direct h2.hero-about-p { margin: 0; text-align: left; }
+.cont-new.direct h2 em { font-style: normal; }
+.wp-directions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-4); width: 100%; }
+.wp-directions .item-directions { width: auto; margin: 0; gap: var(--ds-space-2); padding-top: var(--ds-space-3); border-top: 1px solid var(--ds-line-subtle-light); }
+.wp-directions h3.text-color-red { margin: 0; color: var(--ds-black); font-size: var(--ds-fs-h4); line-height: var(--ds-lh-h4); font-weight: 600; }
+.wp-directions .text-size-16 { margin: 0; color: var(--inner-muted-light); }
+
+/* ---------- Form: heading without the red line, the photo with soft corners ---------- */
+.cont-new.form .line-h { display: none; }
+.cont-new.form h2.text-size-90 { margin: 0 0 var(--ds-space-6); font-family: Ppneuemontreal, Arial, sans-serif; font-size: var(--ds-fs-h2); line-height: var(--ds-lh-h2); font-weight: 600; letter-spacing: -.02em; text-transform: uppercase; }
+.cont-new.form .wp-im-form { overflow: hidden; border-radius: var(--ds-radius); }
+.wp-directions { align-items: start; }
+.wp-directions .item-directions.item-directions { margin: 0; transform: none; }
+.wp-directions .icone-direction { height: 1.5rem; margin: 0 0 var(--ds-space-2); }
+.wp-directions h3.m-38 { margin: 0; }
+
+/* Icons keep their own proportions (the bike was squashed) */
+.wp-directions .icone-direction { width: auto; }
+.wp-directions .icone-direction img { width: auto; height: 100%; object-fit: contain; }
+
+/* ---------- Map: a full band on black, the map toned dark like the one in the footer ---------- */
+.section.map { height: auto; padding: 0 var(--ds-gutter) var(--inner-block); background-color: var(--ds-black); }
+.section.map .embed-map { height: clamp(20rem, 32vw, 30rem); overflow: hidden; border-radius: var(--ds-radius); }
+.section.map iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(.92) contrast(.9); }
+
+/* Phone: contacts and hours stack, the route cards too; long words wrap instead of leaving the screen */
+@media screen and (max-width: 767px) {
+  .cont-new.social, .wp-directions { grid-template-columns: minmax(0, 1fr); }
+  .cont-new.social > * { min-width: 0; }
+  .cont-new.social .text-size-60 { overflow-wrap: break-word; hyphens: auto; }
+  .cont-new.social a.text-color-black { overflow-wrap: anywhere; }
+}
+
+/* Batch 8: the form matches the home form (backup: ../kontakt.before-batch8.css) */
+.main-wrapper input.filed:is(.filed, #ds-x):is(.filed, #ds-x) { height: 2.75rem; min-height: 0; }
+.main-wrapper .wrapper-submit-button .submit:is(.submit, #ds-x):is(.submit, #ds-x) { height: 2.75rem; font-size: .9375rem; line-height: 1; font-weight: 500; letter-spacing: normal; }
+
+/* Directions: titles in the accent with the section-tag square in front */
+.wp-directions h3.text-color-red:is(h3, #ds-x) { display: flex; align-items: center; gap: .5rem; color: var(--ds-accent-on-dark, #ff2a2a); }
+.wp-directions h3.text-color-red::before { content: ""; flex: none; width: .375rem; height: .375rem; background-color: currentColor; }
+
+/* Form photo: the studio room (user, 2026-11-19: variant A) — shows the place people will come to */
+.cont-new.form .wp-im-form:is(div, #ds-x) { background-color: var(--c-black); background-image: url("https://cdn.jsdelivr.net/gh/denisovcharenko/blitz-ds@16f23cb14b84f0622b36a8b3e5cbe6310379d89b/dist/client/interior/studio_dsc04575.webp"); background-size: cover; background-repeat: no-repeat; background-position: 55% 50%; }
+
+/* "Schreib uns" 50 / 50 (Denys, 2026-12-04): form on columns 1-6, photo on 7-12; the photo starts on the heading's cap line
+   and ends with the send button. In Webflow: grid 12 x 1fr, gap 1rem; form spans 6, image spans 6. */
+@media screen and (min-width: 992px) {
+  .cont-new.form:is(div, #ds-x):is(div, #ds-x) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: stretch; }
+  .cont-new.form > .wp-form:is(div, #ds-x):is(div, #ds-x) { grid-column: 1 / span 6; width: auto; max-width: none; margin: 0; padding: 0; }
+  .cont-new.form > .wp-im-form:is(div, #ds-x):is(div, #ds-x) { grid-column: 7 / -1; width: auto; max-width: none; height: auto; margin: var(--ds-capline) 0 0; min-height: 0; }
+  .cont-new.form > .wp-im-form img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media screen and (min-width: 992px) {
+  .cont-new.form > .wp-form :is(.wrapper-form, .form, .form-block, form, .form-grid, .normal-form):is(div, form, #ds-x) { width: 100%; max-width: none; box-sizing: border-box; }
+  .cont-new.form > .wp-form .form-grid:is(div, #ds-x) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cont-new.form > .wp-form :is(input, textarea, select, .w-button, button, a.button):is(input, textarea, select, a, button, #ds-x) { width: 100%; max-width: 100%; box-sizing: border-box; }
+}
+
+/* CTAs land on the form (Denys, 2026-12-04): every button to the contact page links to #book; the form section keeps
+   clear of the fixed header when the page opens there. */
+#book { scroll-margin-top: 6rem; }
+
+/* "Schreib uns" (Denys picked B1, 2026-12-04): the photo fills the block, a white form card sits on it,
+   bottom-left, 24px in from the photo edges (desktop). In Webflow: grid 1x1, photo and form in the same cell, form white. */
+.cont-new.form:is(div, #ds-x):is(div, #ds-x) { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; }
+.cont-new.form > :is(.wp-form, .wp-im-form):is(div, #ds-x):is(div, #ds-x) { grid-area: 1 / 1; }
+.cont-new.form > .wp-im-form:is(div, #ds-x):is(div, #ds-x) { position: relative; width: auto; height: auto; min-height: 0; margin: 0; }
+.cont-new.form > .wp-form:is(div, #ds-x):is(div, #ds-x) { position: relative; z-index: 1; width: auto; max-width: none; margin: var(--ds-space-4); padding: var(--ds-space-8); border-radius: var(--ds-radius); box-sizing: border-box; }
+.cont-new.form h2.text-size-90 { margin-top: 0; }
+@media screen and (min-width: 992px) {
+  .cont-new.form:is(div, #ds-x):is(div, #ds-x) { grid-template-columns: repeat(12, minmax(0, 1fr)); min-height: clamp(40rem, 50vw, 52rem); }
+  .cont-new.form > .wp-im-form:is(div, #ds-x):is(div, #ds-x) { grid-area: 1 / 1 / 2 / -1; }
+  .cont-new.form > .wp-form:is(div, #ds-x):is(div, #ds-x) { grid-area: 1 / 1 / 2 / span 5; align-self: end; justify-self: start; margin: var(--ds-space-6); padding: var(--ds-space-12); }
+}
+.cont-new.form > .wp-form:is(div, #ds-x):is(div, #ds-x) { background-color: var(--ds-white); color: var(--ds-light-ink, #0b0b0b); }
+.cont-new.form :is(h2, label) { color: var(--ds-light-ink, #0b0b0b); }
+.cont-new.form .filed:is(.filed, #ds-x):is(.filed, #ds-x) { border-color: var(--ds-line-on-light); background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ds-light-ink, #0b0b0b); }
+.cont-new.form .filed:is(.filed, #ds-x):is(.filed, #ds-x)::placeholder { color: var(--ds-light-muted); -webkit-text-fill-color: var(--ds-light-muted); }
+.cont-new.form .filed:is(.filed, #ds-x):is(.filed, #ds-x):is(:hover, :focus) { border-color: var(--ds-light-ink, #0b0b0b); }
+
+/* variant fixes: win over the site's heading / label / submit colours */
+.cont-new.form :is(h2, h2 *, label) { color: var(--ds-light-ink, #0b0b0b) !important; -webkit-text-fill-color: currentColor !important; }
+
+/* "Schreib uns" photo (Denys 2026-12-04): edge to edge, one full screen tall, straight into the footer, with a slow parallax
+   (global.js sets --py on the photo). The white form card stays bottom-left, 24px in. In Webflow: section padding 0, photo
+   layer 130% tall moved by an interaction (scroll, -12% → 12%). */
+#book.section:has(> .cont-new.form):is(section, #ds-x):is(section, #ds-x) { padding: 0; }
+#book > .cont-new.form:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { width: 100%; max-width: none; margin: 0; min-height: 100vh; min-height: 100svh; }
+#book > .cont-new.form > .wp-im-form:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { overflow: hidden; border-radius: 0; background-size: 0 0; background-repeat: no-repeat; }
+#book > .cont-new.form > .wp-im-form::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -15%; bottom: -15%;
+  background-image: inherit; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;
+  transform: translate3d(0, var(--py, 0px), 0); will-change: transform;
+}
+#book > .cont-new.form > .wp-form:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { min-width: 0; box-sizing: border-box; }
+#book > .cont-new.form > .wp-form :is(.form-grid, .form-block, .filed) { min-width: 0; max-width: 100%; }
+@media screen and (max-width: 991px) {
+  #book > .cont-new.form > .wp-form:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { align-self: end; margin: var(--ds-space-4); }
+  #book > .cont-new.form > .wp-im-form:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { display: block; align-self: stretch; justify-self: stretch; height: auto; min-height: 100%; }
+  #book > .cont-new.form .form-grid:is(div, #ds-x):is(div, #ds-x) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { #book > .cont-new.form > .wp-im-form::before { transform: none; } }
+
+/* Denys 06.12 fluid T8: "Schreib uns" form. (a) Inputs, blocks and the button fill their grid column at every width
+   (the 100% widths were desktop-only, so at 768 the two inputs stopped ~120px short of their half columns).
+   (b) The white card on the photo is 5 columns wide but never narrower than 34rem, and its padding follows the window
+   (32px at 992 up to 48px), so at 992-1279 the Name / E-Mail placeholders show in full. At 1440+ it is the same 5 columns.
+   Webflow: form children width 100% (all breakpoints); card width min(100% - 48px, max(5 of 12 columns - 48px, 34rem)),
+   padding clamp(2rem, 3.4vw, 3rem), card grid area across the whole row, justify start. */
+.cont-new.form > .wp-form :is(.wrapper-form, .form, .form-block, form, .form-grid, .normal-form):is(div, form, #ds-x):is(div, form, #ds-x) { width: 100%; max-width: none; box-sizing: border-box; }
+.cont-new.form > .wp-form :is(input, textarea, select, .w-button, button):is(input, textarea, select, button, #ds-x):not([type="hidden"]) { width: 100%; max-width: 100%; box-sizing: border-box; }
+.cont-new.form > .wp-form .form-block > .ds-fv { width: 100%; }
+@media screen and (min-width: 992px) {
+  #book > .cont-new.form > .wp-form:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) {
+    grid-area: 1 / 1 / 2 / -1; width: min(calc(100% - 2 * var(--ds-space-6)), max(calc((100% + var(--g)) * 5 / 12 - var(--g) - 2 * var(--ds-space-6)), 34rem)); padding: clamp(var(--ds-space-8), 3.4vw, var(--ds-space-12)); }
+}
+
+/* Denys 06.12 fluid T15: the info / hours card titles ("Schmerzlevel", "Öffnungszeiten") use the DS card-title style at
+   every width. On desktop global.js tags them .ds-t-card (500); below 992 the script does not run and they inherited the
+   700 of their wrapper, so the weight jumped at the breakpoint. Same size token (--home-card-title), same weight 500.
+   Webflow: the card title (em in Text Size 60 / m-28) font-weight 500, size = the card-title variable, all breakpoints. */
+.main-wrapper .text-size-60.m-28 > em:is(em, #ds-x):is(em, #ds-x) { font-size: var(--home-card-title); line-height: 1.1; font-weight: 500; letter-spacing: -.025em; }
+
+/* Denys 06.12 fluid V6 (round 2): the white "Schreib uns" card sits on the gutter (logo line) instead of a fixed 24px
+   (left edge 21 @1024, 30 @1440, 40 @1920; below 992 the gutter too), and the Name / E-Mail columns are one DS gap
+   (--g, 16px) apart instead of 4-6px. Width keeps the T8 rule (5 columns, never under 34rem), now minus 2 gutters.
+   Webflow: form card margin-left/right = gutter (clamp 1rem / 2.08vw / 2.5rem), Form Grid column gap 1rem (all breakpoints). */
+#book > .cont-new.form > .wp-form .form-grid:is(div, #ds-x):is(div, #ds-x) { column-gap: var(--g); }
+#book > .cont-new.form > .wp-form:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) { margin-left: var(--ds-gutter); margin-right: var(--ds-gutter); }
+@media screen and (min-width: 992px) {
+  #book > .cont-new.form > .wp-form:is(div, #ds-x):is(div, #ds-x):is(div, #ds-x) {
+    width: min(calc(100% - 2 * var(--ds-gutter)), max(calc((100% + var(--g)) * 5 / 12 - var(--g) - 2 * var(--ds-gutter)), 34rem)); }
+}
+
+/* Hero without the photo (Denys, 2026-12-07): the word and the line stand under the header, contacts and hours follow on the first screen.
+   Webflow: Hero Background (contact) hidden; section and container min-height 0, padding-top 7.5rem; next section padding-top 2.5rem. */
+.section.contact .wrapper-hero-background.contact { display: none; }
+.section.contact#hero:is(.section, #ds-x):is(.section, #ds-x), .section.contact#hero > .container:is(.container, #ds-x):is(.container, #ds-x) { min-height: 0; height: auto; }
+.section.contact#hero .cont-hero-text:is(div, #ds-x) { padding: 7.5rem 0 0; }
+.section.contact#hero .wp-h-contact:is(div, #ds-x) { gap: var(--ds-space-2); }
+.section.contact#hero + .section.social:is(.section, #ds-x):is(.section, #ds-x) { padding-top: 2.5rem; }
+
+/* Form card, Denys 07.12 21:38: 28px inside on every side, desktop */
+@media screen and (min-width: 992px) { .cont-new.form .wp-form:is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k):is(*, #ds-k) { padding: 28px; } }
