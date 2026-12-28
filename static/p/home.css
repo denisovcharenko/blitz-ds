@@ -1136,9 +1136,10 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
 .ds-mos img[src*="nataly-himmelstor-treppe-home"] { --s: .48; object-position: 50% 50%; }
 .ds-mos img[src*="blitz-frauengesichter-bauch-home"] { --s: .5; object-position: 38% 60%; }
 @media (max-width: 767px) {
-  .ds-mos { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 44vw; }
+  /* All eight photos show on phones too (client 28.12: the two faces, tile 8, were hidden); the red link takes the full last row. */
+  .ds-mos { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 44vw); grid-auto-rows: 28vw; }
   .ds-mos > * { grid-area: auto !important; }
-  .ds-mos > figure:nth-child(n+8) { display: none; }
+  .ds-mos > .ds-mos-go { grid-column: 1 / -1 !important; }
 }
 
 /* Home: services block — masonry + tilt; on desktop hover the card flips to the red back (variants 16 + 9) */
