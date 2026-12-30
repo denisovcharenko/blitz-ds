@@ -1130,7 +1130,9 @@ a:hover > .arrow-crew::before, a:hover .wrapper-name-hero > .arrow-crew::before 
 /* Eye and skull sleeve (client 24.12): the photo starts at its top edge, so the whole shoulder shows from the first moment; only the
    dark bottom is cropped. The slide would hide the shoulder at one of its ends, so this photo stands still (--s 0).
    Webflow: this image without the scroll move, object-position 70% 0. */
-.ds-mos img[src*="natali_main_dsc05133"] { --s: 0; object-position: 70% 0; transform-origin: 50% 0; }
+/* Client 30.12 (her mark on a phone screenshot): the tattoo starts right under the frame's top edge, nothing of it cut. The photo is
+   lifted by 6.5% of the frame's width (= 70 of its 1600 px: only the empty strip above the shoulder); the extra height covers the bottom. */
+.ds-mos img[src*="natali_main_dsc05133"] { --s: 0; object-position: 70% 0; transform-origin: 50% 6%; height: 110%; margin-top: -6.5%; }
 /* Client 24.12: both files carry spare height for the slide (10.6 % and 11 % of the frame), so the whole tattoo stays in view
    from start to end. A faster --s would cut it. */
 .ds-mos img[src*="nataly-himmelstor-treppe-home"] { --s: .48; object-position: 50% 50%; }
